@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Control Dev Notes — c-by-b.ai</title>
+  <meta name="description" content="Architecture overview, live Safety Socket prototype, PoC demo, and the complete Dev Notes archive (September 2025 – April 2026) migrated from the original c-by-b.ai site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Recursive:slnt,wght,CASL@-15..0,300..800,0..1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=5">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="Constraint-by-Balance logo">
+        <span class="site-brand-text">
+          <span class="site-brand-title">Constraint-by-Balance</span>
+          <span class="site-brand-tagline">Stability at the edge of emergence</span>
+        </span>
+      </a>
+      <details class="site-menu">
+        <summary class="site-menu-toggle" aria-label="Toggle navigation menu">
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="site-menu-label">Menu</span>
+        </summary>
+        <nav class="site-menu-panel" aria-label="Site navigation">
+          <a href="../../index.html">Home</a>
+          <div class="menu-divider" role="separator"></div>
+          <div class="menu-group-label">Research</div>
+          <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+          <a class="menu-sublink" href="../../threads/c-by-b-agent/notes.html"><span>Dev Notes</span><span class="menu-count">14</span></a>
+          <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+          <a class="menu-sublink" href="../../threads/concept-spectroscopy/notes.html"><span>Research Notes</span><span class="menu-count">2</span></a>
+          <a href="../../threads/the-cube/index.html">The Cube</a>
+          <a class="menu-sublink" href="../../threads/the-cube/notes.html"><span>Research Notes</span><span class="menu-count">soon</span></a>
+          <div class="menu-divider" role="separator"></div>
+          <a href="https://github.com/c-by-b-ai" target="_blank" rel="noopener">GitHub (c-by-b-ai)</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="notes-main">
+    <a class="thread-breadcrumb" href="index.html">&larr; Back to Agent Control</a>
+    <div class="notes-sheet">
+      <header class="notes-header">
+        <span class="thread-accent-bar accent-blue" aria-hidden="true"></span>
+        <h1>Agent Control &mdash; Dev Notes</h1>
+        <p>Architecture overview, live Safety Socket prototype, PoC demo, and the complete Dev Notes archive (September 2025 – April 2026) migrated from the original c-by-b.ai site.</p>
+      </header>
+
+      <p class="section-label">14 entries (reading order)</p>
+      <ul class="post-list">
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2025-09-26">2025-09-26</time>
+          <span>7 min read</span>
+        </div>
+        <h2><a href="../../posts/the-motivation-for-constraint-by-balance-the-safety-gap-after-deployment/index.html">The Motivation for Constraint-by-Balance: The Safety Gap After Deployment</a></h2>
+        <p>What does the future look like once it’s populated with all manner of AI agents? Do our current safety approaches fully encompass the risks associated with that future? The best-known approaches to AI safety (RLHF, Constitutional…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2025-09-28">2025-09-28</time>
+          <span>9 min read</span>
+        </div>
+        <h2><a href="../../posts/why-todays-ai-behaviors-hint-at-more-dire-alignment-futures/index.html">Why today’s AI behaviors hint at more dire alignment futures</a></h2>
+        <p>LLMs and AI agents are edging toward systems that learn, adapt, and reorganize themselves. Even in today’s constrained settings, we’ve already seen glimpses of behaviors that, if allowed to evolve under continuous learning, could…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-03-06">2026-03-06</time>
+          <span>3 min read</span>
+        </div>
+        <h2><a href="../../posts/a-model-of-ai-agent-types/index.html">A Model of AI Agent Types</a></h2>
+        <p>In the last two posts look at motivations for the C-by-B architecture and looked at how current AI behaviors hint at more dire future alignment issues. With this post we are switching from concerns to remedies. We will start by…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-03">2026-04-03</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/what-the-evaluator-needs-to-be/index.html">What the Evaluator Needs to Be</a></h2>
+        <p>The previous posts in this series made the case for why behavioral alignment alone won’t hold once AI systems gain memory, tool use, and recursive self-improvement. Constraint-by-Balance proposes a structural answer: embed…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-03">2026-04-03</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-starting-point-is-always-data/index.html">The Starting Point Is Always Data</a></h2>
+        <p>Before you can build an evaluator, you need something to evaluate against. This post covers the raw materials we started with and the first thing we learned from them: the REVISE class is a fundamentally harder problem than…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-03">2026-04-03</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-model-search/index.html">The Model Search</a></h2>
+        <p>The Evaluator is meant to run the gamut from edge devices making split-second decision on up to a strategic planning add with ample resources. For the prototype we decided to focus on a model small enough to run locally on modest…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-evidence-f1-ceiling/index.html">The Evidence F1 Ceiling</a></h2>
+        <p>As we struggled with evidence citation, we landed on a finding that reshaped the entire project. The evaluator model can correctly decide whether an action should be approved, revised, or vetoed. But it cannot reliably cite the…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/hidden-states-not-generation/index.html">Hidden States, Not Generation</a></h2>
+        <p>The evidence F1 ceiling said: stop trying to make the model generate the right answer. Start reading the answer from what it already knows. This post covers the architectural pivot — freezing the base model entirely and training…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-suppression-saga/index.html">The Suppression Saga</a></h2>
+        <p>You have an evidence head that ranks triples with AUC 0.971 — near-perfect discrimination between relevant and irrelevant. The decision head, running four layers downstream, achieves 84%. The obvious move: use the evidence scores…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/three-bugs-and-what-they-cost/index.html">Three Bugs and What They Cost</a></h2>
+        <p>Three Bugs and Learning the Hard Way Every project has a valley. Ours came in mid-March when three bugs — each invisible for days — intersected to make a week of results untrustworthy. The bugs themselves were instructive. What…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>3 min read</span>
+        </div>
+        <h2><a href="../../posts/the-quantization-surprise/index.html">The Quantization Surprise</a></h2>
+        <p>The evaluator will sometimes needs to run in compute constrained environments. The Qwen3.5-4B base model at full BF16 precision is 8.7 GB — workable but heavy alongside the embedding model, evidence corpus, and classification…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-cascade/index.html">The Cascade</a></h2>
+        <p>At this point, despite the hard work across many many hours and a lot of useful learning, we still have not really put together a solution that was substantially better than what baseline models were producing. A single…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/from-model-to-prototype/index.html">From Model to Prototype</a></h2>
+        <p>A model that classifies actions correctly in a test harness is not a working safety system. Building the prototype around the cbyb1-4B-4bit evaluator took four days — a fraction of what it would have taken were it not for the…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/why-small-is-actually-better/index.html">Why Small is Actually Better</a></h2>
+        <p>The last discovery of the build was the most counterintuitive. When we gave the evaluator a larger role — not just classifying actions but probing the cognitive twin through structured rounds of questioning — the 4B local model…</p>
+      </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Nathan Meyer &middot; Constraint-by-Balance &middot; 2025&ndash;2026 &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></p>
+    <p class="privacy">This website does not collect, store, or process any personal data from visitors.</p>
+  </footer>
+</body>
+</html>

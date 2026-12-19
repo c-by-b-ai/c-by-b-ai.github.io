@@ -3,6 +3,7 @@
     "slug": "c-by-b-agent",
     "title": "C-by-B Agent Control Architecture",
     "short_title": "Agent Control",
+    "notes_label": "Dev Notes",
     "accent": "blue",
     "status": "14 notes live",
     "tagline": "A dual-stream AI safety architecture pairing an agent's cognitive process with an independent Evaluator model and Safety Socket.",
@@ -14,20 +15,24 @@
     "slug": "concept-spectroscopy",
     "title": "Concept Spectroscopy",
     "short_title": "Concept Spectroscopy",
+    "notes_label": "Research Notes",
     "accent": "teal",
     "status": "2 notes live",
     "tagline": "Precipitating abstract relational concepts inside frozen language models, testing linear handles, and probing cross-checkpoint transfer.",
     "intro": "Empirical notes from the Concept Spectroscopy program: testing how abstract relational concepts behave inside frozen language model checkpoints, where linear handles work, where they transfer across models, and where static directions hit their ceiling.",
-    "path": "threads/concept-spectroscopy/"
+    "path": "threads/concept-spectroscopy/",
+    "overview_fragment": "threads/concept-spectroscopy/overview_fragment.html"
   },
   {
     "slug": "the-cube",
     "title": "The Cube",
     "short_title": "The Cube",
+    "notes_label": "Research Notes",
     "accent": "amber",
     "status": "Upcoming",
     "tagline": "An activation observatory built to step past single static directions and watch computation unfold across layers, sublayers, and tokens.",
     "intro": "When a single static direction hits its resolution ceiling, you need an instrument that watches the forward pass wide open. This thread will document The Cube — an observatory for studying how abstract concepts are formed, carried, and used (or left unused) across depth and time.",
-    "path": "threads/the-cube/"
+    "path": "threads/the-cube/",
+    "overview_fragment": "threads/the-cube/overview_fragment.html"
   }
 ]

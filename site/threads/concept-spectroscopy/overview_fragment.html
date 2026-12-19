@@ -1,0 +1,54 @@
+    <div class="columns">
+      <div class="content-col">
+        <p class="lead"><strong>Before you can constrain how an AI model reasons with abstract concepts, you need a reliable way to see whether those concepts exist as usable structure inside the weights.</strong></p>
+        <p>Concept Spectroscopy investigates abstract relational concepts &mdash; ideas like <em>&ldquo;a limit that unlocks creativity&rdquo;</em> rather than concrete nouns or keywords &mdash; inside frozen language model checkpoints. Instead of searching for a single neuron or a dictionary word, we elicit the concept in dialog, extract a linear direction from the residual stream, and run it through skeptical controls to test whether it genuinely changes how the model thinks.</p>
+
+        <figure class="diagram">
+          <img src="../../posts/catching-abstract-concepts/figures/fig1_precipitate_and_gauntlet.png" alt="Illustrated overview of precipitating an abstract relational concept and running it through skeptical controls">
+          <figcaption>Precipitating a linear handle from frozen checkpoints and testing whether it survives vocabulary and causal controls.</figcaption>
+        </figure>
+
+        <h2>What We Tested First</h2>
+        <p><strong>Part 1 &mdash; Single-Model Handles (Paper 1 v2):</strong> Across five language models (4B to 120B parameters) and five relational concepts, we extracted linear directions that survive vocabulary-stuffing controls, separate 1651&ndash;1922 historical prose on frozen checkpoints, steer generation smoothly in blind evaluations, and reveal self-repair when partially ablated mid-network. We also report autonomous recruitment: models reaching for the concept unprompted when given ordinary problems with zero hint words.</p>
+
+        <h2>Do Those Handles Transfer?</h2>
+        <p><strong>Part 2 &mdash; Cross-Checkpoint Transfer (15-Cell Study):</strong> Next, we tested whether a direction extracted from one 4B checkpoint works zero-leakage inside a different, independently trained 4B checkpoint. Multi-layer steering works natively in 14 of 15 concept&times;model cells and transfers across checkpoints on 3 of 5 relational concepts &mdash; while revealing four distinct ways static vector cosine misleads, including high alignment (+0.71 to +0.79) paired with 0%&ndash;25% actual enactment.</p>
+
+        <h2>Why Static Directions Hit a Ceiling</h2>
+        <p>The empirical pattern across both studies points in one direction: a static 1D vector is a useful probe, not the whole phenomenon. Concepts behave like active computations that form, repair, and interact across layers and tokens. Observing that process directly requires stepping beyond static directions &mdash; the motivation behind <a href="../the-cube/index.html">The Cube</a>.</p>
+      </div>
+
+      <aside class="resources-col" aria-label="Research notes and resources">
+        <div class="resource-card">
+          <h2>Research Notes</h2>
+          <a class="proto-link" href="notes.html">Read Research Notes (2) &rarr;</a>
+          <p class="resource-note">Illustrated write-ups covering Paper 1 v2 (with autonomous recruitment) and the 15-cell cross-checkpoint transfer study.</p>
+        </div>
+
+        <div class="resource-card">
+          <h2>Resources</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="../../posts/catching-abstract-concepts/index.html">Part 1: Catching Abstract Concepts</a>
+              <span class="resource-desc">Paper 1 v2 summary &amp; autonomous recruitment</span>
+            </li>
+            <li>
+              <a href="../../posts/xmodel-concept-transfer/index.html">Part 2: Cross-Checkpoint Transfer</a>
+              <span class="resource-desc">Pre-Cube 15-cell study &amp; cosine paradoxes</span>
+            </li>
+            <li>
+              <a href="https://doi.org/10.5281/zenodo.21817461" target="_blank" rel="noopener">Paper 1 v1 (Zenodo)</a>
+              <span class="resource-desc">doi:10.5281/zenodo.21817461</span>
+            </li>
+            <li>
+              <a href="https://doi.org/10.5281/zenodo.21816981" target="_blank" rel="noopener">Data Archive (Zenodo)</a>
+              <span class="resource-desc">doi:10.5281/zenodo.21816981</span>
+            </li>
+            <li>
+              <a href="https://github.com/c-by-b-ai/concept-spectroscopy-public" target="_blank" rel="noopener">GitHub (Paper 1 Code)</a>
+              <span class="resource-desc">Public code repository for Concept Spectroscopy</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>

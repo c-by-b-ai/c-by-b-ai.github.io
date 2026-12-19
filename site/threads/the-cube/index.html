@@ -5,42 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Cube — c-by-b.ai</title>
   <meta name="description" content="An activation observatory built to step past single static directions and watch computation unfold across layers, sublayers, and tokens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Recursive:slnt,wght,CASL@-15..0,300..800,0..1&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
-  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <link rel="stylesheet" href="../../assets/blog.css?v=5">
   <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
-      <nav class="site-nav" aria-label="Site navigation">
-        <a href="../../index.html">Home</a>
-        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
-        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
-        <a href="../../threads/the-cube/index.html">The Cube</a>
-        <a href="https://github.com/c-by-b-ai">GitHub</a>
-      </nav>
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="Constraint-by-Balance logo">
+        <span class="site-brand-text">
+          <span class="site-brand-title">Constraint-by-Balance</span>
+          <span class="site-brand-tagline">Stability at the edge of emergence</span>
+        </span>
+      </a>
+      <details class="site-menu">
+        <summary class="site-menu-toggle" aria-label="Toggle navigation menu">
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="site-menu-label">Menu</span>
+        </summary>
+        <nav class="site-menu-panel" aria-label="Site navigation">
+          <a href="../../index.html">Home</a>
+          <div class="menu-divider" role="separator"></div>
+          <div class="menu-group-label">Research</div>
+          <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+          <a class="menu-sublink" href="../../threads/c-by-b-agent/notes.html"><span>Dev Notes</span><span class="menu-count">14</span></a>
+          <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+          <a class="menu-sublink" href="../../threads/concept-spectroscopy/notes.html"><span>Research Notes</span><span class="menu-count">2</span></a>
+          <a href="../../threads/the-cube/index.html">The Cube</a>
+          <a class="menu-sublink" href="../../threads/the-cube/notes.html"><span>Research Notes</span><span class="menu-count">soon</span></a>
+          <div class="menu-divider" role="separator"></div>
+          <a href="https://github.com/c-by-b-ai" target="_blank" rel="noopener">GitHub (c-by-b-ai)</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main class="index-main">
+  <main class="thread-page-main">
     <a class="thread-breadcrumb" href="../../index.html">&larr; All research threads</a>
-    <section class="index-hero">
+    <header class="thread-page-header">
       <span class="thread-accent-bar accent-amber" aria-hidden="true"></span>
       <h1>The Cube</h1>
-      <p>When a single static direction hits its resolution ceiling, you need an instrument that watches the forward pass wide open. This thread will document The Cube — an observatory for studying how abstract concepts are formed, carried, and used (or left unused) across depth and time.</p>
-    </section>
+      <p class="thread-page-subtitle">An activation observatory built to step past single static directions and watch computation unfold across layers, sublayers, and tokens.</p>
+    </header>
 
-    <section class="empty-thread" aria-label="Thread status">
-      <p><strong>Upcoming</strong></p>
-      <p>Write-ups for this thread are forthcoming. In the meantime, the Concept Spectroscopy notes cover the work that motivated building a wider observatory.</p>
-      <p><a href="../../index.html">&larr; Back to all research threads</a></p>
-    </section>
+    <div class="columns">
+      <div class="content-col">
+        <p class="lead"><strong>A single static vector can tell you that something is happening inside a language model &mdash; not how the computation actually unfolds.</strong></p>
+        <p>In <a href="../concept-spectroscopy/index.html">Concept Spectroscopy</a>, static linear handles worked well enough to establish real causal leverage and uneven cross-checkpoint transfer. They also exposed a sharp resolution limit: high static alignment does not guarantee behavioral enactment, and ablating part of a direction mid-network prompts later layers to rebuild it.</p>
+
+        <h2>Why Build an Observatory</h2>
+        <p>To move past the boundaries of a single static direction, we need an instrument built to observe the forward pass as a living process. Rather than summarizing an abstract concept as one fixed location in the weights, The Cube is designed to watch how computation flows across layers, sublayers, and token positions as a concept is formed and then used &mdash; or left unused.</p>
+
+        <h2>What This Thread Will Cover</h2>
+        <ul>
+          <li>Design and validation of The Cube as a measurement instrument over frozen checkpoints.</li>
+          <li>How computation unfolds around the linear handles documented in Concept Spectroscopy.</li>
+          <li>Moving from single-direction summaries toward broader analysis of cross-layer dynamics during real reasoning tasks.</li>
+        </ul>
+        <p>Experimental notes and code releases for The Cube will be published here separately once ready, keeping the Paper 1, cross-model transfer, and Cube codebases clean and self-contained.</p>
+      </div>
+
+      <aside class="resources-col" aria-label="Status and links">
+        <div class="resource-card">
+          <h2>Status</h2>
+          <a class="proto-link muted" href="notes.html">Research Notes (Upcoming)</a>
+          <p class="resource-note">Write-ups are forthcoming. No Cube experimental results are published yet on this site.</p>
+        </div>
+
+        <div class="resource-card">
+          <h2>Resources</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="../concept-spectroscopy/index.html">Precursor: Concept Spectroscopy</a>
+              <span class="resource-desc">Parts 1 &amp; 2 &mdash; why static handles hit their ceiling</span>
+            </li>
+            <li>
+              <a href="https://github.com/c-by-b-ai" target="_blank" rel="noopener">GitHub (c-by-b-ai)</a>
+              <span class="resource-desc">Standalone Cube repository will publish here</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <span>Nathan Meyer &middot; c-by-b.ai &mdash; Constraint-by-Balance &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></span>
-    <span>Static HTML &middot; No personal data collected &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
+    <p>Nathan Meyer &middot; Constraint-by-Balance &middot; 2025&ndash;2026 &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></p>
+    <p class="privacy">This website does not collect, store, or process any personal data from visitors.</p>
   </footer>
 </body>
 </html>

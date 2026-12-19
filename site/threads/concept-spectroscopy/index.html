@@ -5,60 +5,112 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Concept Spectroscopy — c-by-b.ai</title>
   <meta name="description" content="Precipitating abstract relational concepts inside frozen language models, testing linear handles, and probing cross-checkpoint transfer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Recursive:slnt,wght,CASL@-15..0,300..800,0..1&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
-  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <link rel="stylesheet" href="../../assets/blog.css?v=5">
   <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
-      <nav class="site-nav" aria-label="Site navigation">
-        <a href="../../index.html">Home</a>
-        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
-        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
-        <a href="../../threads/the-cube/index.html">The Cube</a>
-        <a href="https://github.com/c-by-b-ai">GitHub</a>
-      </nav>
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="Constraint-by-Balance logo">
+        <span class="site-brand-text">
+          <span class="site-brand-title">Constraint-by-Balance</span>
+          <span class="site-brand-tagline">Stability at the edge of emergence</span>
+        </span>
+      </a>
+      <details class="site-menu">
+        <summary class="site-menu-toggle" aria-label="Toggle navigation menu">
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="site-menu-label">Menu</span>
+        </summary>
+        <nav class="site-menu-panel" aria-label="Site navigation">
+          <a href="../../index.html">Home</a>
+          <div class="menu-divider" role="separator"></div>
+          <div class="menu-group-label">Research</div>
+          <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+          <a class="menu-sublink" href="../../threads/c-by-b-agent/notes.html"><span>Dev Notes</span><span class="menu-count">14</span></a>
+          <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+          <a class="menu-sublink" href="../../threads/concept-spectroscopy/notes.html"><span>Research Notes</span><span class="menu-count">2</span></a>
+          <a href="../../threads/the-cube/index.html">The Cube</a>
+          <a class="menu-sublink" href="../../threads/the-cube/notes.html"><span>Research Notes</span><span class="menu-count">soon</span></a>
+          <div class="menu-divider" role="separator"></div>
+          <a href="https://github.com/c-by-b-ai" target="_blank" rel="noopener">GitHub (c-by-b-ai)</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main class="index-main">
+  <main class="thread-page-main">
     <a class="thread-breadcrumb" href="../../index.html">&larr; All research threads</a>
-    <section class="index-hero">
+    <header class="thread-page-header">
       <span class="thread-accent-bar accent-teal" aria-hidden="true"></span>
       <h1>Concept Spectroscopy</h1>
-      <p>Empirical notes from the Concept Spectroscopy program: testing how abstract relational concepts behave inside frozen language model checkpoints, where linear handles work, where they transfer across models, and where static directions hit their ceiling.</p>
-    </section>
+      <p class="thread-page-subtitle">Precipitating abstract relational concepts inside frozen language models, testing linear handles, and probing cross-checkpoint transfer.</p>
+    </header>
 
-    <section aria-label="Notes in this thread">
-      <p class="section-label">Notes in this thread (2, reading order)</p>
-      <ul class="post-list">
-      <li class="post-card">
-        <div class="post-card-meta">
-          <span class="series-pill">Concept Spectroscopy · Part 1</span>
-          <time datetime="2026-12-18">2026-12-18</time>
-          <span>8 min read</span>
+    <div class="columns">
+      <div class="content-col">
+        <p class="lead"><strong>Before you can constrain how an AI model reasons with abstract concepts, you need a reliable way to see whether those concepts exist as usable structure inside the weights.</strong></p>
+        <p>Concept Spectroscopy investigates abstract relational concepts &mdash; ideas like <em>&ldquo;a limit that unlocks creativity&rdquo;</em> rather than concrete nouns or keywords &mdash; inside frozen language model checkpoints. Instead of searching for a single neuron or a dictionary word, we elicit the concept in dialog, extract a linear direction from the residual stream, and run it through skeptical controls to test whether it genuinely changes how the model thinks.</p>
+
+        <figure class="diagram">
+          <img src="../../posts/catching-abstract-concepts/figures/fig1_precipitate_and_gauntlet.png" alt="Illustrated overview of precipitating an abstract relational concept and running it through skeptical controls">
+          <figcaption>Precipitating a linear handle from frozen checkpoints and testing whether it survives vocabulary and causal controls.</figcaption>
+        </figure>
+
+        <h2>What We Tested First</h2>
+        <p><strong>Part 1 &mdash; Single-Model Handles (Paper 1 v2):</strong> Across five language models (4B to 120B parameters) and five relational concepts, we extracted linear directions that survive vocabulary-stuffing controls, separate 1651&ndash;1922 historical prose on frozen checkpoints, steer generation smoothly in blind evaluations, and reveal self-repair when partially ablated mid-network. We also report autonomous recruitment: models reaching for the concept unprompted when given ordinary problems with zero hint words.</p>
+
+        <h2>Do Those Handles Transfer?</h2>
+        <p><strong>Part 2 &mdash; Cross-Checkpoint Transfer (15-Cell Study):</strong> Next, we tested whether a direction extracted from one 4B checkpoint works zero-leakage inside a different, independently trained 4B checkpoint. Multi-layer steering works natively in 14 of 15 concept&times;model cells and transfers across checkpoints on 3 of 5 relational concepts &mdash; while revealing four distinct ways static vector cosine misleads, including high alignment (+0.71 to +0.79) paired with 0%&ndash;25% actual enactment.</p>
+
+        <h2>Why Static Directions Hit a Ceiling</h2>
+        <p>The empirical pattern across both studies points in one direction: a static 1D vector is a useful probe, not the whole phenomenon. Concepts behave like active computations that form, repair, and interact across layers and tokens. Observing that process directly requires stepping beyond static directions &mdash; the motivation behind <a href="../the-cube/index.html">The Cube</a>.</p>
+      </div>
+
+      <aside class="resources-col" aria-label="Research notes and resources">
+        <div class="resource-card">
+          <h2>Research Notes</h2>
+          <a class="proto-link" href="notes.html">Read Research Notes (2) &rarr;</a>
+          <p class="resource-note">Illustrated write-ups covering Paper 1 v2 (with autonomous recruitment) and the 15-cell cross-checkpoint transfer study.</p>
         </div>
-        <h2><a href="../../posts/catching-abstract-concepts/index.html">Catching Abstract Concepts in the Act</a></h2>
-        <p>We precipitate five abstract relational concepts inside five models (4B to 120B), test the resulting linear handle against vocabulary controls, causal steering and ablation, 1651–1922 prose, blind judges, and sparse autoencoders — and then watch two models reach for productive constraint unprompted.</p>
-      </li>
-      <li class="post-card">
-        <div class="post-card-meta">
-          <span class="series-pill">Concept Spectroscopy · Part 2</span>
-          <time datetime="2026-12-19">2026-12-19</time>
-          <span>9 min read</span>
+
+        <div class="resource-card">
+          <h2>Resources</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="../../posts/catching-abstract-concepts/index.html">Part 1: Catching Abstract Concepts</a>
+              <span class="resource-desc">Paper 1 v2 summary &amp; autonomous recruitment</span>
+            </li>
+            <li>
+              <a href="../../posts/xmodel-concept-transfer/index.html">Part 2: Cross-Checkpoint Transfer</a>
+              <span class="resource-desc">Pre-Cube 15-cell study &amp; cosine paradoxes</span>
+            </li>
+            <li>
+              <a href="https://doi.org/10.5281/zenodo.21817461" target="_blank" rel="noopener">Paper 1 v1 (Zenodo)</a>
+              <span class="resource-desc">doi:10.5281/zenodo.21817461</span>
+            </li>
+            <li>
+              <a href="https://doi.org/10.5281/zenodo.21816981" target="_blank" rel="noopener">Data Archive (Zenodo)</a>
+              <span class="resource-desc">doi:10.5281/zenodo.21816981</span>
+            </li>
+            <li>
+              <a href="https://github.com/c-by-b-ai/concept-spectroscopy-public" target="_blank" rel="noopener">GitHub (Paper 1 Code)</a>
+              <span class="resource-desc">Public code repository for Concept Spectroscopy</span>
+            </li>
+          </ul>
         </div>
-        <h2><a href="../../posts/xmodel-concept-transfer/index.html">Do Abstract Concept Directions Transfer Across Checkpoints?</a></h2>
-        <p>Multi-layer steering works natively in 14/15 cells and transfers zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet static vector cosine breaks down in every quadrant — culminating in +0.71 to +0.79 alignment yielding 0%–25% enactment. Here is what held up, what broke, and why static 1D directions hit their ceiling.</p>
-      </li>
-      </ul>
-    </section>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <span>Nathan Meyer &middot; c-by-b.ai &mdash; Constraint-by-Balance &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></span>
-    <span>Static HTML &middot; No personal data collected &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
+    <p>Nathan Meyer &middot; Constraint-by-Balance &middot; 2025&ndash;2026 &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></p>
+    <p class="privacy">This website does not collect, store, or process any personal data from visitors.</p>
   </footer>
 </body>
 </html>

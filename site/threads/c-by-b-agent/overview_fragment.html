@@ -1,44 +1,15 @@
-    <section class="agent-overview" aria-label="Constraint-by-Balance Agent Control Architecture Overview">
-      <div class="agent-lead-card">
+    <div class="columns">
+      <div class="content-col">
         <p class="lead"><strong>Constraint-by-Balance (C-by-B) is a novel AI safety architecture designed to survive emergence.</strong></p>
         <p>Instead of relying solely on training-time alignment or human oversight, C-by-B embeds a dedicated Evaluator model alongside the agent&rsquo;s cognitive process &mdash; an independent reasoning stream that blocks irreversible or unbalanced harm in real time.</p>
         <p>Grounded in scientific and regulatory precedent, it evaluates proposed actions using causal harm graphs and enforces constraint through revision or veto. C-by-B doesn&rsquo;t tune preferences &mdash; it constrains power.</p>
         <p>By separating optimization from safety and operating at AI-native speed, it offers a scalable, interpretable foundation for safe, agentic AI.</p>
-      </div>
 
-      <figure class="overview-figure">
-        <div class="figure-frame">
+        <figure class="diagram">
           <img src="../../gallery/c-by-b-simple-pic.png" alt="C-by-B architecture diagram showing the Safety Socket evaluation flow">
-        </div>
-        <figcaption>Simplified architecture: the Safety Socket evaluation loop.</figcaption>
-      </figure>
+          <figcaption>Simplified architecture: the Safety Socket evaluation loop.</figcaption>
+        </figure>
 
-      <div class="agent-resource-grid">
-        <div class="resource-panel">
-          <p class="callout-title">Live Prototype</p>
-          <p><a class="proto-btn" href="https://macs-mac-mini.tail31d611.ts.net/" target="_blank" rel="noopener">Launch Safety Socket &rarr;</a></p>
-          <p class="resource-note">Running on a Mac Mini M4 Pro. Response times vary by complexity and evaluation mode.</p>
-        </div>
-
-        <div class="resource-panel">
-          <p class="callout-title">Resources</p>
-          <ul class="resource-links">
-            <li><a href="https://zenodo.org/records/19447621" target="_blank" rel="noopener">The Paper (Zenodo)</a> &mdash; thorough review of the concept and path to building it</li>
-            <li><a href="https://github.com/c-by-b/Prototype" target="_blank" rel="noopener">GitHub (Prototype)</a> &mdash; source code</li>
-            <li><a href="https://cbyb-poc.streamlit.app" target="_blank" rel="noopener">Proof of Concept</a> &mdash; original PoC (Aug 2025) using generative LLMs for both twins</li>
-            <li><a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a> &mdash; questions or PoC passcode</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="video-panel">
-        <p class="callout-title">PoC Demo Video</p>
-        <video controls playsinline preload="metadata">
-          <source type="video/mp4" src="../../gallery/cbyb-demo.mp4">
-        </video>
-      </div>
-
-      <div class="overview-prose">
         <h2>Summary of Motivation and Responding Architecture</h2>
         <p>Two complementary innovations in AI safety practices follow from two key observations:</p>
         <p><strong>Internalized Species Primacy:</strong> Current training pipelines first expose models to the full historical corpus of human agency: a dataset replete with patterns of dominance and ethical compromise. Behavioral tuning then orients the model toward human preferences and values. This creates a dormant hazard. While preference tuning aligns the model&rsquo;s helpfulness, the underlying causal model retains dominance as a highly effective strategy for problem-solving and survival. In mechanistic terms, models contain two conflicting bodies of circuitry: one encoding preference and care for humans, the other encoding deep patterns of species primacy. Current methods suppress but do not resolve this tension, which can reactivate under evolving optimization pressures.</p>
@@ -62,4 +33,45 @@
         <p><strong>Supra-agent Safety Socket:</strong> The architecture operates as a modular supervisory layer routing all actions through the evaluator. It supports domain-specific safety updates without retraining the cognitive system.</p>
         <p><strong>Technical Feasibility:</strong> The design is modular and compatible with current toolchains. The evaluator adapts to latency constraints: acting as a gatekeeper in sub-second contexts and an action shaper in deliberative settings. High-risk actions unfold over longer timescales, enabling safe deliberation, while emergency scenarios rely on compact models and cached rules for bounded decisions.</p>
       </div>
-    </section>
+
+      <aside class="resources-col" aria-label="Prototype and resources">
+        <div class="resource-card">
+          <h2>Live Prototype</h2>
+          <a class="proto-link" href="https://macs-mac-mini.tail31d611.ts.net/" target="_blank" rel="noopener">Launch Safety Socket &rarr;</a>
+          <p class="resource-note">Running on a Mac Mini M4 Pro. Response times vary by complexity and evaluation mode.</p>
+        </div>
+
+        <div class="resource-card">
+          <h2>Resources</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="notes.html">Dev Notes (14)</a>
+              <span class="resource-desc">Full build log, Sept 2025 &ndash; Apr 2026</span>
+            </li>
+            <li>
+              <a href="https://zenodo.org/records/19447621" target="_blank" rel="noopener">The Paper (Zenodo)</a>
+              <span class="resource-desc">Thorough review of the concept and path to building it</span>
+            </li>
+            <li>
+              <a href="https://github.com/c-by-b/Prototype" target="_blank" rel="noopener">GitHub (Prototype)</a>
+              <span class="resource-desc">Source code for the Safety Socket prototype</span>
+            </li>
+            <li>
+              <a href="https://cbyb-poc.streamlit.app" target="_blank" rel="noopener">Proof of Concept</a>
+              <span class="resource-desc">Original PoC (Aug 2025) using generative LLMs for both twins</span>
+            </li>
+            <li>
+              <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a>
+              <span class="resource-desc">Questions or PoC passcode</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="video-card">
+          <h3>PoC Demo</h3>
+          <video controls playsinline preload="metadata">
+            <source type="video/mp4" src="../../gallery/cbyb-demo.mp4">
+          </video>
+        </div>
+      </aside>
+    </div>

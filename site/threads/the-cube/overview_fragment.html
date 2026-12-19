@@ -1,0 +1,39 @@
+    <div class="columns">
+      <div class="content-col">
+        <p class="lead"><strong>A single static vector can tell you that something is happening inside a language model &mdash; not how the computation actually unfolds.</strong></p>
+        <p>In <a href="../concept-spectroscopy/index.html">Concept Spectroscopy</a>, static linear handles worked well enough to establish real causal leverage and uneven cross-checkpoint transfer. They also exposed a sharp resolution limit: high static alignment does not guarantee behavioral enactment, and ablating part of a direction mid-network prompts later layers to rebuild it.</p>
+
+        <h2>Why Build an Observatory</h2>
+        <p>To move past the boundaries of a single static direction, we need an instrument built to observe the forward pass as a living process. Rather than summarizing an abstract concept as one fixed location in the weights, The Cube is designed to watch how computation flows across layers, sublayers, and token positions as a concept is formed and then used &mdash; or left unused.</p>
+
+        <h2>What This Thread Will Cover</h2>
+        <ul>
+          <li>Design and validation of The Cube as a measurement instrument over frozen checkpoints.</li>
+          <li>How computation unfolds around the linear handles documented in Concept Spectroscopy.</li>
+          <li>Moving from single-direction summaries toward broader analysis of cross-layer dynamics during real reasoning tasks.</li>
+        </ul>
+        <p>Experimental notes and code releases for The Cube will be published here separately once ready, keeping the Paper 1, cross-model transfer, and Cube codebases clean and self-contained.</p>
+      </div>
+
+      <aside class="resources-col" aria-label="Status and links">
+        <div class="resource-card">
+          <h2>Status</h2>
+          <a class="proto-link muted" href="notes.html">Research Notes (Upcoming)</a>
+          <p class="resource-note">Write-ups are forthcoming. No Cube experimental results are published yet on this site.</p>
+        </div>
+
+        <div class="resource-card">
+          <h2>Resources</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="../concept-spectroscopy/index.html">Precursor: Concept Spectroscopy</a>
+              <span class="resource-desc">Parts 1 &amp; 2 &mdash; why static handles hit their ceiling</span>
+            </li>
+            <li>
+              <a href="https://github.com/c-by-b-ai" target="_blank" rel="noopener">GitHub (c-by-b-ai)</a>
+              <span class="resource-desc">Standalone Cube repository will publish here</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
