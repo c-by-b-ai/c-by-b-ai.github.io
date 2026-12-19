@@ -40,7 +40,7 @@ def render_header(threads: list[dict], prefix: str) -> str:
         links.append(
             f'<a href="{prefix}{html.escape(t["path"])}index.html">{html.escape(t["short_title"])}</a>'
         )
-    links.append('<a href="https://github.com/c-by-b-ai/concept-spectroscopy-public">GitHub</a>')
+    links.append('<a href="https://github.com/c-by-b-ai">GitHub</a>')
     nav_inner = "\n        ".join(links)
     return f"""  <header class="site-header">
     <div class="site-header-inner">

@@ -43,12 +43,12 @@ c-by-b-blog/
 
 ## GitHub Pages & Namecheap DNS Setup
 
-1. Create a public GitHub repo (e.g., `c-by-b-ai/c-by-b-blog`) and push `main`.
+1. Create a public GitHub repo named `c-by-b-ai/c-by-b-ai.github.io` and push `main`.
 2. In GitHub **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 3. In **Namecheap → Domain List → Manage → Advanced DNS**, add these 5 records (replacing `<github-username>` with your account or org, e.g., `c-by-b-ai`):
    - `A` `@` → `185.199.108.153`
    - `A` `@` → `185.199.109.153`
    - `A` `@` → `185.199.110.153`
    - `A` `@` → `185.199.111.153`
-   - `CNAME` `www` → `<github-username>.github.io`
+   - `CNAME` `www` → `c-by-b-ai.github.io`
 4. Back in GitHub **Settings → Pages**, confirm **Custom domain** shows `c-by-b.ai` and enable **Enforce HTTPS** once DNS verifies.
