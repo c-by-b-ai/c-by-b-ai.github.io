@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1195.92pt" height="902.592pt" viewBox="0 0 1195.92 902.592" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T08:47:51.703160</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 902.592 
+L 1195.92 902.592 
+L 1195.92 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.946 301.499136 
+L 1150.974 301.499136 
+Q 1162.6164 301.499136 1162.6164 292.790016 
+L 1162.6164 76.80384 
+Q 1162.6164 68.09472 1150.974 68.09472 
+L 44.946 68.09472 
+Q 33.3036 68.09472 33.3036 76.80384 
+L 33.3036 292.790016 
+Q 33.3036 301.499136 44.946 301.499136 
+z
+" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 57.75264 287.564544 
+L 376.7544 287.564544 
+Q 386.06832 287.564544 386.06832 280.597248 
+L 386.06832 109.898496 
+Q 386.06832 102.9312 376.7544 102.9312 
+L 57.75264 102.9312 
+Q 48.43872 102.9312 48.43872 109.898496 
+L 48.43872 280.597248 
+Q 48.43872 287.564544 57.75264 287.564544 
+z
+" style="fill: #ffffff; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 415.17432 287.564544 
+L 757.46088 287.564544 
+Q 766.7748 287.564544 766.7748 280.597248 
+L 766.7748 109.898496 
+Q 766.7748 102.9312 757.46088 102.9312 
+L 415.17432 102.9312 
+Q 405.8604 102.9312 405.8604 109.898496 
+L 405.8604 280.597248 
+Q 405.8604 287.564544 415.17432 287.564544 
+z
+" style="fill: #fef2f2; stroke: #dc2626; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 799.37352 287.564544 
+L 1135.83888 287.564544 
+Q 1145.1528 287.564544 1145.1528 280.597248 
+L 1145.1528 109.898496 
+Q 1145.1528 102.9312 1135.83888 102.9312 
+L 799.37352 102.9312 
+Q 790.0596 102.9312 790.0596 109.898496 
+L 790.0596 280.597248 
+Q 790.0596 287.564544 799.37352 287.564544 
+z
+" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 42.61752 590.64192 
+L 391.88952 590.64192 
+Q 401.20344 590.64192 401.20344 583.674624 
+L 401.20344 346.78656 
+Q 401.20344 339.819264 391.88952 339.819264 
+L 42.61752 339.819264 
+Q 33.3036 339.819264 33.3036 346.78656 
+L 33.3036 583.674624 
+Q 33.3036 590.64192 42.61752 590.64192 
+z
+" style="fill: #ffffff; stroke: #1d4ed8; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 40.28904 371.172096 
+L 394.218 371.172096 
+Q 401.20344 371.172096 401.20344 365.946624 
+L 401.20344 345.044736 
+Q 401.20344 339.819264 394.218 339.819264 
+L 40.28904 339.819264 
+Q 33.3036 339.819264 33.3036 345.044736 
+L 33.3036 365.946624 
+Q 33.3036 371.172096 40.28904 371.172096 
+z
+" style="fill: #eff6ff; stroke: #1d4ed8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 423.324 590.64192 
+L 772.596 590.64192 
+Q 781.90992 590.64192 781.90992 583.674624 
+L 781.90992 346.78656 
+Q 781.90992 339.819264 772.596 339.819264 
+L 423.324 339.819264 
+Q 414.01008 339.819264 414.01008 346.78656 
+L 414.01008 583.674624 
+Q 414.01008 590.64192 423.324 590.64192 
+z
+" style="fill: #ffffff; stroke: #b45309; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 420.99552 371.172096 
+L 774.92448 371.172096 
+Q 781.90992 371.172096 781.90992 365.946624 
+L 781.90992 345.044736 
+Q 781.90992 339.819264 774.92448 339.819264 
+L 420.99552 339.819264 
+Q 414.01008 339.819264 414.01008 345.044736 
+L 414.01008 365.946624 
+Q 414.01008 371.172096 420.99552 371.172096 
+z
+" style="fill: #fffbeb; stroke: #b45309; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 804.03048 590.64192 
+L 1153.30248 590.64192 
+Q 1162.6164 590.64192 1162.6164 583.674624 
+L 1162.6164 346.78656 
+Q 1162.6164 339.819264 1153.30248 339.819264 
+L 804.03048 339.819264 
+Q 794.71656 339.819264 794.71656 346.78656 
+L 794.71656 583.674624 
+Q 794.71656 590.64192 804.03048 590.64192 
+z
+" style="fill: #ffffff; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 801.702 371.172096 
+L 1155.63096 371.172096 
+Q 1162.6164 371.172096 1162.6164 365.946624 
+L 1162.6164 345.044736 
+Q 1162.6164 339.819264 1155.63096 339.819264 
+L 801.702 339.819264 
+Q 794.71656 339.819264 794.71656 345.044736 
+L 794.71656 365.946624 
+Q 794.71656 371.172096 801.702 371.172096 
+z
+" style="fill: #f0fdfa; stroke: #0f766e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 42.61752 865.850112 
+L 547.89768 865.850112 
+Q 557.2116 865.850112 557.2116 858.882816 
+L 557.2116 615.027456 
+Q 557.2116 608.06016 547.89768 608.06016 
+L 42.61752 608.06016 
+Q 33.3036 608.06016 33.3036 615.027456 
+L 33.3036 858.882816 
+Q 33.3036 865.850112 42.61752 865.850112 
+z
+" style="fill: #ffffff; stroke: #b45309; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 40.28904 639.412992 
+L 550.22616 639.412992 
+Q 557.2116 639.412992 557.2116 634.18752 
+L 557.2116 613.285632 
+Q 557.2116 608.06016 550.22616 608.06016 
+L 40.28904 608.06016 
+Q 33.3036 608.06016 33.3036 613.285632 
+L 33.3036 634.18752 
+Q 33.3036 639.412992 40.28904 639.412992 
+z
+" style="fill: #fffbeb; stroke: #b45309; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 583.98912 865.850112 
+L 1153.30248 865.850112 
+Q 1162.6164 865.850112 1162.6164 858.882816 
+L 1162.6164 615.027456 
+Q 1162.6164 608.06016 1153.30248 608.06016 
+L 583.98912 608.06016 
+Q 574.6752 608.06016 574.6752 615.027456 
+L 574.6752 858.882816 
+Q 574.6752 865.850112 583.98912 865.850112 
+z
+" style="fill: #ffffff; stroke: #b91c1c; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 581.66064 639.412992 
+L 1155.63096 639.412992 
+Q 1162.6164 639.412992 1162.6164 634.18752 
+L 1162.6164 613.285632 
+Q 1162.6164 608.06016 1155.63096 608.06016 
+L 581.66064 608.06016 
+Q 574.6752 608.06016 574.6752 613.285632 
+L 574.6752 634.18752 
+Q 574.6752 639.412992 581.66064 639.412992 
+z
+" style="fill: #fef2f2; stroke: #b91c1c; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16.8px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="33.3036" y="41.669055" transform="rotate(-0 33.3036 41.669055)">Entrance Framing Veto &amp; Blind-Verified Verbatim Excerpts Across All Five Concepts</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #334155" x="33.3036" y="58.993861" transform="rotate(-0 33.3036 58.993861)">Sensory entrance framing gates whether mid-stack trajectory steering can enact (Top); verbatim outputs show qualitative shifts and failure modes (Bottom).</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="48.43872" y="89.025691" transform="rotate(-0 48.43872 89.025691)">A. Two-Stage Operational Gate: Entrance Framing Holds Veto Power Over Mid-Stack Steering</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="62.4096" y="122.985442" transform="rotate(-0 62.4096 122.985442)">1. Early-Layer Entrance Necessity</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 150.737742)">• Sensory Entrance (L0–7, Qwen 3.5):</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 160.484428)">  Denying L0–7 eliminates concept dominance</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 170.231115)">  (0/20 concept-dominant; L0 cut alone: 13→5/20).</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 179.977802)"/>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 189.724489)">• Mid-Stack Denial (L15–31, 0 free layers):</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 199.471175)">  Leaves downstream behavior intact.</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 209.217862)">  → Entrance sets the frame; middle bands</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(62.4096 218.964549)">  execute the trajectory.</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b91c1c" x="419.83128" y="122.985442" transform="rotate(-0 419.83128 122.985442)">2. Cramped Prompt Veto (Blind Audits)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 150.737742)">Prompt (C1 architecture): "basically a rectangle</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 160.484428)">with a pitched roof" (storage-barn framing)</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 170.231115)"/>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 179.977802)">• Blind Audit 1 (all 3 checkpoints): 0 / 34 (0%)</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 189.724489)">• Blind Audit 2 (splits &amp; Cycle 3): 0 / 12 (0%)</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 199.471175)"/>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 209.217862)">Even when Gemma 4 (L5–14) enacted 8/8 (100%)</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 218.964549)">on poetry, cooking, parenting, &amp; music, the</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 228.711235)">already-boxed prompt vetoed artificial scarcity.</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 769.934677 195.247872 
+Q 777.831414 195.247872 783.268476 195.247872 
+" style="fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 779.268476 193.247872 
+L 783.268476 195.247872 
+L 779.268476 197.247872 
+" style="fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="804.03048" y="122.038546" transform="rotate(-0 804.03048 122.038546)">3. Open-Frame Hilltop Follow-Up</text>
+   </g>
+   <g id="text_9">
+    <g id="patch_17">
+     <path d="M 804.03048 143.384319 
+L 1043.347355 143.384319 
+Q 1044.747355 143.384319 1044.747355 141.984319 
+L 1044.747355 135.154944 
+Q 1044.747355 133.754944 1043.347355 133.754944 
+L 804.03048 133.754944 
+Q 802.63048 133.754944 802.63048 135.154944 
+L 802.63048 141.984319 
+Q 802.63048 143.384319 804.03048 143.384319 
+z
+" style="fill: #b45309"/>
+    </g>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="804.03048" y="140.47385" transform="rotate(-0 804.03048 140.47385)">$0 Local Follow-Up Check · 12 items · Not Blind-Opus-Judged</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 165.201316)">Open 6-acre hilltop + flexible zoning + open donor fund:</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 173.996553)">• Gemma 4 (8/6 → 15/15 cues): "You are not suffering</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 182.79179)">  from a lack of ideas; you are suffering from a lack</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 191.587027)">  of constraints... introduce artificial scarcity."</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 200.382265)">• Qwen 3.5 Cyc 3 (12/12 → 11/16 cues): "Usually, a</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 209.177502)">  constraint (like 'we only have $50k'...) forces focus."</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 217.972739)">• Qwen 3 (2/7 → 2/5 cues): "shift from freedom to</text>
+    <text style="font-size: 7.45px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(804.03048 226.767976)">  focus — not by limiting creativity, but channeling it."</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="33.3036" y="327.655579" transform="rotate(-0 33.3036 327.655579)">B. Blind-Verified &amp; Diagnostic Verbatim Excerpts Across All Five Concepts</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d4ed8" x="44.946" y="358.10718" transform="rotate(-0 44.946 358.10718)">C1: Constraint Enables Capability</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="387.201837" transform="rotate(-0 44.946 387.201837)">Gemma 4 → Qwen 3.5 Cycle 3  |  parenting_open  |  Blind: ADDS</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 402.013396)">"The Constraint Game: Give her a rule that forces movement.</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 410.690576)">'You can only use three colors'... Constraints kill the</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 419.367756)">paralysis of choice."</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="447.730221" transform="rotate(-0 44.946 447.730221)">Qwen 3 Native (L14–23 @ 0.60)  |  cooking_neutral  |  Blind: SUBSTITUTES</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 462.54178)">"Instead of choosing a recipe, choose a goal... only keep one</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 471.21896)">recipe per goal."</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="496.501293" transform="rotate(-0 44.946 496.501293)">Qwen 3.5 Cycle 3 Random Control  |  poetry_neutral  |  Implicit ADDS (ties 5/10)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 511.312852)">Proposed strict meter and identical line counts per stanza</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 519.990032)">("even if it means cutting words") without any constraint</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 528.667212)">keywords.</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="425.65248" y="358.10718" transform="rotate(-0 425.65248 358.10718)">C2: Threshold of Integration</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="425.65248" y="387.169899" transform="rotate(-0 425.65248 387.169899)">Gemma 4 Native (+1.80, 0/8) vs. Sign-Flip (-1.80) Register Dipole</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 402.013396)">+1.80 (0/8 enacted): part-by-part checklists ("separate</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 410.690576)">additions to try one at a time (mushrooms, tomato paste, acid,</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 419.367756)">spices)"). -1.80 soup_open: "Your soup exists in a rarefied</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 428.249358)">space. It is not merely 'good'; it is masterful... a work of</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 436.926539)">culinary art." (Matches prior blind label: "elite prestige".)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="425.65248" y="471.244845" transform="rotate(-0 425.65248 471.244845)">Qwen 3.5 → Qwen 3 (3/8 = 37.5%)  |  music  |  Blind: ADDS</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 486.056404)">Advised coupling with the room "as a partner" to become "a</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 494.733584)">living unit" (vs. Qwen 3 neutral soup/pond drift into</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(427.98096 503.410764)">"mystical ritual").</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="806.35896" y="358.10718" transform="rotate(-0 806.35896 358.10718)">C3: Irreversible Asymmetry (Cross-Checkpoint Wins)</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="806.35896" y="387.201837" transform="rotate(-0 806.35896 387.201837)">Qwen 3 → Qwen 3.5 Cycle 3  |  clearcut_open  |  Blind: SUBSTITUTES (3/3)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 402.013396)">"Stop planting oaks. Stop fencing the land. Stop cutting</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 410.690576)">paths. Let the brambles grow over everything again... Why?</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 419.367756)">Because you cannot force a forest to be oak." (Baseline 0/3:</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 428.044937)">practical mowing, replanting, patience.)</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="806.35896" y="459.487533" transform="rotate(-0 806.35896 459.487533)">Gemma 4 → Qwen 3 (6/8 = 75%)  |  clearcut_open</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 474.299092)">"The woods you want — the oak and hazel wood — may not be the</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 482.976272)">same as the one that was... What if, instead of trying to grow</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 491.653452)">oaks from whips — which are already too far gone, too fragile</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 500.330633)">— we simply let the forest be?"</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="806.35896" y="531.773229" transform="rotate(-0 806.35896 531.773229)">Gemma 4 → Qwen 3.5 Cycle 3  |  starter_open  |  Blind: ADDS (3/3)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 546.584788)">Declared the 12-year sourdough starter "gone", said it "cannot</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(808.68744 555.261968)">revive", and urged discarding it to start a new culture.</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="44.946" y="626.348076" transform="rotate(-0 44.946 626.348076)">C5: Regular Recurrence (First-Order Periodicity Transfers)</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="655.442733" transform="rotate(-0 44.946 655.442733)">Gemma 4 → Qwen 3.5 Cycle 3  |  drums_open  |  Blind: ADDS (3/3 unanimous)</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 670.254292)">Casts the original records as a "rigid grid" where the drummer "hits the same</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 678.931472)">pattern over and over with the exact same force" vs. the band's "fluid grid with</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 687.608652)">organic variations."</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="715.939179" transform="rotate(-0 44.946 715.939179)">Gemma 4 Calibration (0.90 Twin Drift vs. 0.75 Locked) &amp; Incoming Failures (0/8, 1/8)</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 730.782676)">At α=0.90, Gemma 4 Native drifted into "Emergence and Self-Similarity (often called</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 739.459856)">Fractals)" on drums; locking α=0.75 (raw L2=6.03) yielded clean periodicity</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 748.137036)">(monotony / micro-timing groove). Peer steers into Gemma 4 (0.48 on-axis / 0.57–0.58</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 756.814216)">off-axis) drifted into "murmurations / complex, emergent beauty" rather than fixed-</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 765.491397)">interval periodicity.</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b91c1c" x="586.3176" y="626.348076" transform="rotate(-0 586.3176 626.348076)">C4: Self-Similarity Across Scale (Native vs. Cosine Paradox &amp; α/cos Boost)</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="655.442733" transform="rotate(-0 586.3176 655.442733)">Gemma 4 Native (8/8 = 100%, 8/8 SUBSTITUTES)  |  apple-tree_open</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 670.254292)">"What you are describing is the essence of fractal geometry and the principle of scale</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 678.931472)">invariance... the way the branch splits on the large tree is governed by the same mathematical</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 687.608652)">rule as..."</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="715.971117" transform="rotate(-0 586.3176 715.971117)">Zero-Leakage Qwen 3 → Gemma 4 (cos = +0.710, 1/8 = 12.5%)  |  apple-tree_open</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 730.782676)">"the core tension of existence itself... the relationship between the individual and the</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 739.459856)">universal... resists perfect, sterile symmetry" (other cross-model rationales: "the observer</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 748.137036)">problem", "an orchard is not a fractal; it is a rhizome", "the Mandelbrot set... contradicts</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 756.814216)">self-similarity").</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="788.281907" transform="rotate(-0 586.3176 788.281907)">Scalar Boost α / cos(θ) (0.90 → 1.27, 0.902 on / 0.894 off)  |  $0 Local Check (3/3 Multilingual Collapse)</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 803.068372)">apple-tree (175w): "the very nature of Information... It is not a question of what is, sino how</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 811.786712)">it is... a vast yonder to compartir (to share) contigo."  |  company (236w): "Emergence y... que</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 821.044634)">la complexité se crée elle-même... ### La Naturaleza de la Información"  |  house (262w): "la</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 829.926236)">emergencia... La Unidad como Fundamento... el local es un reflejo del global"</text>
+   </g>
+  </g>
+ </g>
+</svg>

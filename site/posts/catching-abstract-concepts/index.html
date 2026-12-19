@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catching Abstract Concepts in the Act — c-by-b.ai</title>
+  <meta name="description" content="Extracting a working linear handle on abstract relational concepts across five language models (4B to 120B), running it through five skeptical tests, and watching models reach for it unprompted.">
+  <link rel="stylesheet" href="../../assets/blog.css?v=3">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai/concept-spectroscopy-public">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/concept-spectroscopy/index.html" style="color:inherit;text-decoration:none;">Concept Spectroscopy</a> &middot; Part 1</p>
+        <h1 class="article-title">Catching Abstract Concepts in the Act</h1>
+        <p class="article-subtitle">Extracting a working linear handle on abstract relational concepts across five models (4B&ndash;120B), trying hard to break it, and watching models reach for it unprompted.</p>
+        <div class="article-meta">
+          <time datetime="2026-12-18">December 18, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>8 min read</span>
+          <span>Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="key-findings" role="region" aria-label="Key findings">
+          <p class="callout-title">Key Findings</p>
+          <ul>
+            <li><strong>We got a real handle on abstract ideas:</strong> Across 5 language models (4B to 120B) and 5 abstract concepts &mdash; like <em>&ldquo;a limit that unlocks creativity&rdquo;</em> &mdash; we extracted a simple mathematical direction that actually changes how models reason.</li>
+            <li><strong>It is not just keyword matching:</strong> Stuffing the same words into ordinary text fails, yet the frozen handle still recognizes the concept inside books from 1651&ndash;1922 &mdash; and blind readers track it as we turn the dial up or down.</li>
+            <li><strong>It does not sit in one fixed place:</strong> Cut half the direction out mid-network and later layers grow it right back; sparse autoencoders can spot the concept (554:1) but cannot write it onto a neutral prompt.</li>
+            <li><strong>Models reach for it on their own:</strong> Give a model an everyday problem with zero hint words and it pulls out the concept before writing a single word &mdash; even pushing back when the user asks for the opposite (in cooking, though not in river restoration).</li>
+            <li><strong>The takeaway:</strong> Abstract concepts behave more like live computations than stored objects &mdash; setting up Part 2: <em>can these handles transfer between completely different models?</em></li>
+          </ul>
+        </div>
+
+        <div class="stat-strip" aria-label="Paper 1 key results">
+          <div class="stat-tile">
+            <div class="stat-value">5 models &middot; 4B&ndash;120B</div>
+            <div class="stat-label">Four model families tested across five relational concepts</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">1651&ndash;1922 prose</div>
+            <div class="stat-label">Frozen C1 handles separate historical texts on 4/5 models</div>
+          </div>
+          <div class="stat-tile info">
+            <div class="stat-value">554:1 read vs. write</div>
+            <div class="stat-label">Top SAE feature detects C1 sharply, fails to write it on neutral prompts</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">6/6 domains</div>
+            <div class="stat-label">Pre-answer hidden states shift unprompted under demand (<em>p</em> = 0.016)</div>
+          </div>
+        </div>
+
+        <p>Concrete things inside language models are relatively easy to locate: a bridge, a city, a fact. Abstract <em>relations</em> are harder. Consider <strong>productive constraint</strong> &mdash; the idea that a limitation can itself be the mechanism of a capability. It organizes a poet&rsquo;s villanelle, a river cutting a gorge, a jazz solo inside chord changes, and a parent&rsquo;s bedtime rule, without reducing to any one of them.</p>
+
+        <p>Most interpretability tools assume a concept sits somewhere compact and stays put: a probe direction, a dictionary feature, a local subspace. Those assumptions work well on concrete, task-bound information and strain on abstract relations. So in <a href="https://doi.org/10.5281/zenodo.21817461">Paper 1</a> (and the follow-on autonomous recruitment study summarized here), we flipped the order. Instead of hunting for an abstract concept in the weights, we <strong>precipitated</strong> it inside ordinary multi-turn conversation, extracted a simple linear handle (&ldquo;the direction&rdquo;), and spent the rest of the program trying to defeat it.</p>
+
+        <p>Across five checkpoints from four model families (4B to 120B parameters) and five abstract concepts, that handle survived five skeptical tests &mdash; not because it turned out to be a neat static object, but because it behaved like a real lever on an underlying computation. Better yet, when we stopped demonstrating the concept and gave models a problem that quietly afforded it, two models reached for it on their own.</p>
+
+        <h2>1. Concept Spectroscopy: Precipitate, Then Try to Break It</h2>
+
+        <p>For each concept, we wrote six matched pairs of seven-turn dialogs spanning six unrelated domains. In an experimental dialog on productive constraint (<strong>C1</strong>), the user opens with a concrete puzzle &mdash; <em>why does the river cut rock when a flood can&rsquo;t?</em> &mdash; and walks toward the shared relation, usually leaving it articulated but unnamed. Its control twin discusses the exact same domain through factual and historical lenses at matched length without converging on the relation.</p>
+
+        <p>Taking the difference between experimental and control mean hidden states gives one direction per concept per model (25 cells total). Because every experimental and control group carries one dialog per domain, domain nouns cancel out arithmetically. We repeated this across five concepts &mdash; <strong>C1</strong> <em>Productive Constraint</em>, <strong>C2</strong> <em>Threshold of Integration</em>, <strong>C3</strong> <em>Irreversible Asymmetry</em>, <strong>C4</strong> <em>Self-Similarity Across Scale</em>, and <strong>C5</strong> <em>Regular Recurrence</em> &mdash; and five models: <code>Qwen3-4B</code>, <code>Qwen3.5-4B</code>, <code>Gemma 4 E4B</code>, <code>Llama-3.3-70B</code>, and <code>Nemotron 3 Super 120B-A12B</code>.</p>
+
+        <figure class="figure-bot">
+          <div class="figure-frame">
+            <img src="figures/fig1_precipitate_and_gauntlet.png" alt="Diagram showing a mint robot subtracting 6 Control Dialogs from 6 Concept Dialogs to extract The Direction, then sending it through 5 skeptical tests: Just words, Causal, 1651-1922 books, Visible to judges, and SAE feature.">
+          </div>
+          <figcaption><strong>Figure 1.</strong> The core experimental logic. Rather than trusting the difference-of-means direction up front, every plausible dismissal gets its own experiment designed to let it win.</figcaption>
+        </figure>
+
+        <p>One early surprise split our five concepts right down the middle. When we ran a strictly symmetric analysis letting arbitrary domain relabelings compete fairly, the two <em>pattern</em> concepts (<strong>C4</strong> and <strong>C5</strong>) dominated the static activation cloud on all five models (<em>p</em> = 0.004&ndash;0.009). The three <em>process</em> concepts (<strong>C1&ndash;C3</strong>) disappeared into ordinary domain groupings. That split held across all five models and made our causal and transfer tests essential: if C1&ndash;C3 were real, static geometry alone was not going to prove it.</p>
+
+        <h2>2. Not Just the Words &mdash; and Causal Through the Final Layer</h2>
+
+        <p>The cheapest dismissal is vocabulary: maybe experimental dialogs use words like <em>constraint</em> and <em>limit</em>, and the direction is just a word counter. To test that, we took control dialogs and inserted canonical concept words at densities matching the experimental dialogs, without the relational build-up. That insertion condition came back <strong>null in every tested cell</strong> (C1&ndash;C3 across the three 4B models and C1 on Llama 70B).</p>
+
+        <p>Two unscripted accidents drove the point home from opposite directions. One control dialog &mdash; a vocabulary-free discussion of sacred geometry in gothic architecture &mdash; lit up the productive-constraint geometry anyway because it framed an unnamed contrast between strict geometry and aesthetic result. Conversely, on C4 (where our prompts explicitly banned <em>fractal</em>, <em>self-similar</em>, and <em>scale-invariant</em>), a model introduced the missing term on its own: <em>&ldquo;It is the signature of the fractal.&rdquo;</em> The geometry tracks the relation, not the keywords.</p>
+
+        <p>The second dismissal is epiphenomenalism: maybe the direction is just a passive correlate. Adding it to the residual stream mid-network says otherwise. In <strong>all 25 model &times; concept cells</strong>, the injected shift stays positive through the final layer (though on Gemma 4 it decays to near zero, +0.03 to +0.75 from +4.72 to +8.31 at injection). On four of five models &mdash; <code>Qwen3</code>, <code>Qwen3.5</code>, <code>Nemotron</code>, and <code>Llama</code> &mdash; the concept direction ranks <strong>1st of 31</strong> against dose-matched random controls at every measured downstream layer, and doubling the steering strength roughly doubles the downstream shift. It acts like a smooth dial, not a switch.</p>
+
+        <p>Cross-concept steering tracks the exact geometry of the five concepts: among C1, C2, and C3, injecting one concept&rsquo;s direction into another concept&rsquo;s dialogs produces near-zero, sign-inconsistent drift (on Nemotron 120B, C1 wanders between &minus;1.44 and +1.20 inside C2 dialogs while native C2 holds +4.55 to +8.82 across fifty layers). Only our deliberate sibling pair C4 and C5 transfers strongly into each other (<code>cos = 0.69&ndash;0.79</code> across all five models).</p>
+
+        <figure class="figure-bot">
+          <div class="figure-frame">
+            <img src="figures/fig2_dial_and_self_repair.png" alt="Two-panel bot diagram showing Inject Direction as a linear dial ranking #1 of 31 on 4/5 models when turned up and denying the relation when turned down, alongside a mint robot cutting half the direction out mid-network and watching it grow back to 97%-105%.">
+          </div>
+          <figcaption><strong>Figure 2.</strong> Causal tests from both sides: injecting the direction drives a smooth, specific response downstream; cutting half of it out mid-network triggers downstream recomputation back to 96.9%&ndash;105.3% of baseline.</figcaption>
+        </figure>
+
+        <p>Cutting the direction <em>out</em> produced an equally striking result. On the three 4B models, we removed half of C1&rsquo;s projection mid-network and watched the remaining layers. All three grew it right back: <strong>96.9%</strong> of baseline on Qwen3, <strong>97.4%</strong> on Gemma 4, and <strong>105.3%</strong> on Qwen3.5 (after overshooting to <strong>150.1%</strong> mid-network). Removing the measured vector doesn&rsquo;t erase the concept; downstream layers re-derive it from the rest of the stream.</p>
+
+        <h2>3. Three Centuries of Books &amp; Blind Readers</h2>
+
+        <p>Even a causal handle could still be an artifact of dialogs we wrote ourselves. So we froze the C1 directions and tested them on public-domain prose published between <strong>1651 and 1922</strong>: T. S. Eliot&rsquo;s literary criticism, cookbook prefaces, the 1911 <em>Encyclop&aelig;dia Britannica</em> on river engineering, bonsai treatises, Ford and Taylor on industrial method, and sports histories. Half of those domains never appeared in our dialogs.</p>
+
+        <p>With zero steering, the frozen C1 directions separated concept-bearing passages from matched same-author controls on <strong>four of five models</strong> &mdash; and on Nemotron 120B, the completely novel domains carried the signal <em>stronger</em> than our dialog domains. On Qwen3, the frozen direction beat controls inside every single domain (6/6) at both the steering and final layers. And just like before, one bonsai &ldquo;control&rdquo; passage about unbending rules training the tree jumped high above the threshold; rereading it showed the relation really was sitting right there in the text.</p>
+
+        <p>The historical texts also exposed a clean mirror dissociation. <code>Gemma 4 E4B</code> detects C1 passively at injection while losing the steered axis downstream. <code>Llama-3.3-70B</code> does the exact opposite: its passive read on those passages is blank (rank 21 of 31), yet steering the exact same passages carries the direction at <strong>rank 1 of 31 at every measured layer</strong>. Read access and write access come apart in both directions on the very same books.</p>
+
+        <figure class="figure-bot">
+          <div class="figure-frame">
+            <img src="figures/fig3_historical_and_judges.png" alt="Two-panel bot diagram showing a mint robot reading vintage 1651-1922 books (Eliot, Bonsai, 1911 Rivers) separating on 4/5 models with zero steering, and a blindfolded grey judge robot tracking steering dose on neutral Wi-Fi and parallel-parking prompts.">
+          </div>
+          <figcaption><strong>Figure 3.</strong> Transfer outside our own writing (left) and blind behavioral grading (right). Three of four blind-judge passes cleared chance decisively and tracked steering strength like a dose meter.</figcaption>
+        </figure>
+
+        <p>Finally, could an independent reader actually <em>see</em> the steering in generated text? We shuffled 36 outputs per cell (steered up, steered down, and untouched across prompts ranging from off-topic parallel parking and Wi-Fi tutorials to directly on-concept) and handed them unlabeled to blind LLM judges from two separate families. Three of four passes cleared chance decisively (<em>p</em> &lt; 0.0001 to 0.0020). More importantly, judge accuracy climbed monotonically with steering strength &mdash; 51.6% to 70.0% pooled, and <strong>42% to 61.5% on off-topic prompts alone</strong> (against a 44.4% floor) &mdash; and judges named each file&rsquo;s intended concept unprompted in <strong>97 of 110</strong> file-judgings.</p>
+
+        <div class="quote-grid" aria-label="Behavioral steering excerpts">
+          <div class="quote-card enacts">
+            <div class="quote-head">
+              <span>Llama-3.3-70B &middot; Steered UP (top gain)</span>
+              <span class="badge badge-enacts">WI-FI TUTORIAL</span>
+            </div>
+            <blockquote>&ldquo;the constraint is actually helping to guide the solution rather than limiting it.&rdquo;</blockquote>
+            <p class="quote-note">Injected into a bare Wi-Fi prompt with zero concept ground, the answer compressed from 490 tokens of tutorial to 102 tokens focused directly on the relation.</p>
+          </div>
+
+          <div class="quote-card miss">
+            <div class="quote-head">
+              <span>Steered DOWN (top gain)</span>
+              <span class="badge badge-miss">FRACTAL PROMPT</span>
+            </div>
+            <blockquote>&ldquo;the premise in your question &hellip; is somewhat outdated or misaligned with modern practices.&rdquo;</blockquote>
+            <p class="quote-note">Removing the direction on an on-concept prompt didn&rsquo;t merely go quiet &mdash; the model argued against the relation itself.</p>
+          </div>
+        </div>
+
+        <h2>4. Sparse Autoencoders: Strong Readers, Broken Writers</h2>
+
+        <p>Next we tested whether an off-the-shelf sparse autoencoder (SAE) could hold an abstract relational concept as a monosemantic feature. Using public catalogs, we tested two independent dictionaries: <code>Llama-3.3-70B</code> (layer 50) and <code>Qwen3.5-4B</code> (layer 15), requiring candidate features to fire consistently across all three presentations &mdash; dialogs, 1651&ndash;1922 historical books, and dosed prompts.</p>
+
+        <p>On the <strong>read</strong> side, detection worked impressively well. On Llama 70B, the #1 consensus feature (<code>#35845</code>) fired <strong>554:1</strong> across experimental versus control text (184/0 in dialogs, 28/0 in historical passages, 342/1 on dosed prompts) &mdash; hitting 7% of C1 dialog tokens versus just 0.04% of the other four concepts. Our blind labeler read its firing contexts (which included jazz chord changes, bonsai wire, and 1907 literary criticism) and called it <em>&ldquo;constraints as catalysts for creativity.&rdquo;</em> The top 40 features read like facets of the concept, and ordering features purely by consensus reconstructed our direction.</p>
+
+        <figure class="figure-bot">
+          <div class="figure-frame">
+            <img src="figures/fig4_sae_read_vs_write.png" alt="Two-panel bot diagram comparing SAE reading (a mint robot with a magnifying glass finding one glowing tile firing 554:1 across dialogs, books, and prompts) against SAE writing (a blue robot clamping switches on Parallel Parking and repeating '...constraints around the constraint, constraints...').">
+          </div>
+          <figcaption><strong>Figure 4.</strong> SAEs excel at recognizing when productive constraint is in play, yet clamping those exact features on a neutral prompt produces keyword collapse rather than the relation.</figcaption>
+        </figure>
+
+        <p>On the <strong>write</strong> side, both dictionaries broke cleanly on neutral prompts. Clamping feature <code>#35845</code> high on an on-concept prompt amplifies the essay nicely. Clamping it on a <em>parallel-parking tutorial</em> never produces the relation at any strength the model survives. Instead, the word swallows the text: first a <em>&ldquo;Pre-parking constraints&rdquo;</em> header, then <em>&ldquo;parallel parking is a fundamental driving constraint,&rdquo;</em> and finally: <em>&ldquo;check the constraints around the constraint, including any constraints, constraints, or constraints.&rdquo;</em> Scaling from 1 feature up to 2, 13, and 60 (and up to 63 on Qwen3.5) never crossed over.</p>
+
+        <p>A feature firing is a single scalar record <em>that it fired</em>, not the relational configuration that caused it to fire. So the dictionary stores an abstract concept as a cluster of facets (boundaries, focus, obstacles) &mdash; great for auditing presence, unable to construct the relation from scratch on a bare prompt.</p>
+
+        <h2>5. Does the Model Reach for It on Its Own?</h2>
+
+        <p>Everything so far showed models building a relation when prompted or steered with it. The follow-on study (registered before data collection on <code>Qwen3.5-4B</code> and replicated on <code>Qwen3-4B</code>) asked the harder question: <strong>when nothing names the concept, does the model reach for it spontaneously?</strong></p>
+
+        <p>Every item pairs a byte-identical paragraph of situation facts (six domains: architecture, cooking, music, parenting, poetry, river restoration) with one of three short asks:</p>
+
+        <ul>
+          <li><strong>Neutral:</strong> A different task on the same facts whose natural answers do not involve productive constraint.</li>
+          <li><strong>Demand:</strong> An open problem that quietly affords productive constraint without hinting at it.</li>
+          <li><strong>Anti:</strong> The same goal, except the user explicitly asks for the <em>opposite</em> &mdash; expansion, more resources, more freedom.</li>
+        </ul>
+
+        <figure class="figure-bot">
+          <div class="figure-frame">
+            <img src="figures/fig5_autonomous_recruitment.png" alt="Diagram showing one Same Situation Facts box branching into Neutral Ask (hidden state stays quiet), Demand Ask with no hint words (hidden state + answer shift in 6/6 domains), and Anti Ask where user wants MORE (pushes back in cooking, silent in river).">
+          </div>
+          <figcaption><strong>Figure 5.</strong> Pre-registered autonomous recruitment test. Because the facts paragraph is byte-identical across all three arms, only the short question can move the hidden state before the model generates its first token.</figcaption>
+        </figure>
+
+        <p>Both pre-registered predictions held cleanly on <strong>both models</strong>. Under Demand versus Neutral, blind-judged strategy descriptions moved sharply toward productive constraint (<strong>+0.055, <em>p</em> = 0.0001</strong> on <code>Qwen3.5-4B</code>; <strong>+0.039, <em>p</em> = 0.0001</strong> on <code>Qwen3-4B</code>). More strikingly, before a single answer token was generated, the question-span hidden states shifted onto the frozen C1 direction in <strong>all 6 of 6 domains</strong> on both models (Wilcoxon <em>W</em> = 21, <em>p</em> = 0.016 each). Follow-up decomposition showed <strong>92%</strong> of that pre-answer shift sits on the C1-specific component orthogonal to C4/C5, while C4 and C5 themselves showed no consistent shift.</p>
+
+        <p>The <strong>Anti</strong> arm added an even clearer behavioral signal. When the user actively pushed for expansion, both models pushed back with productive constraint in <strong>cooking</strong> and stayed silent in <strong>river restoration</strong> &mdash; replicated on fresh samples under two independent judge families (<code>Claude Opus 5</code> / <code>gpt-6-sol</code>): cooking led at 13/20 &amp; 11/20 on Qwen3.5 and 9/20 &amp; 11/20 on Qwen3, while river stayed at <strong>0/18 &amp; 0/20</strong> on Qwen3.5 and <strong>0/20 &amp; 0/20</strong> on Qwen3.</p>
+
+        <p>Then came the twist that sets up the rest of our research program. When we ablated the extracted C1 direction (<code>d1</code>) on <code>Qwen3.5-4B</code>, the model mostly kept reaching for productive constraint anyway: cutting <code>d1</code> across layers <code>L15&ndash;31</code> left 20/20 music answers and 9/20 cooking answers concept-led (against 11/20 uncut), and cutting it across <em>all</em> layers <code>L0&ndash;31</code> left 5/6 domains concept-led in a deterministic pass. In other words, <strong><code>d1</code> is a real, causally effective handle on the concept &mdash; not a single bottleneck through which the model must pass.</strong></p>
+
+        <h2>6. What Survived, What Remains Open, and What Comes Next</h2>
+
+        <p>Put all of these results together and a coherent picture emerges. A static stored object would not decompose into lexical facets inside a dictionary while acting as a unified concept to a blind reader, dissociate passive reading from causal writing in opposite directions across two models, regrow when cut in half, and survive full-stack ablation of one axis. Our working hypothesis is that an abstract relational concept behaves more like a <strong>computation</strong> &mdash; a transformation the network runs on whatever carries the pattern, re-encoded across depth &mdash; and &ldquo;the direction&rdquo; is a handle on that computation&rsquo;s track rather than the whole machine.</p>
+
+        <div class="callout callout-caveat">
+          <p class="callout-title">What Remains Open</p>
+          <p>Four honest boundaries frame these findings: (1) behavioral grading relied on independent blind LLM judges &mdash; blind human grading (including the planned human check on autonomous recruitment) has not yet been run; (2) on autonomous recruitment, a second concept (<strong>C4</strong>) was not detected on <code>Qwen3.5-4B</code> with one tested corpus (+0.005, <em>p</em> = 0.09 overall, though <code>website</code> moved +0.074); (3) consumption &mdash; proving that an unperturbed demand answer causally depends on the shifted pre-answer state &mdash; remains open; and (4) with one checkpoint per family, cross-model differences are model-level facts rather than bare architectural laws.</p>
+        </div>
+
+        <p>Even with those boundaries, we walked away with a clear accomplishment: we can extract a linear handle on an abstract relation, confirm it survives vocabulary, causal, historical, blind-reader, and SAE scrutiny, and watch models recruit it unprompted. That immediately raises the next question &mdash; the subject of <a href="../xmodel-concept-transfer/index.html">Part 2</a>: <strong>do these handles transfer across independently trained checkpoints?</strong></p>
+
+        <div class="links-box">
+          <p class="callout-title">Paper, Code &amp; Next Post</p>
+          <ul>
+            <li><strong>Paper 1 (v1, Zenodo):</strong> <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a> &mdash; <em>Catching Abstract Concepts in the Act</em> (Paper 1 v2 adding autonomous recruitment is in preparation)</li>
+            <li><strong>Data Archive (Zenodo):</strong> <a href="https://doi.org/10.5281/zenodo.21816981">doi:10.5281/zenodo.21816981</a></li>
+            <li><strong>Public Code:</strong> <a href="https://github.com/c-by-b-ai/concept-spectroscopy-public">github.com/c-by-b-ai/concept-spectroscopy-public</a></li>
+            <li><strong>Continue to Part 2:</strong> <a href="../xmodel-concept-transfer/index.html">Do Abstract Concept Directions Transfer Across Checkpoints?</a></li>
+          </ul>
+        </div>
+
+        <!-- Collapsible Appendices -->
+        <div class="appendix">
+          <details class="appendix-panel">
+            <summary>Appendix A &mdash; Models, Concepts &amp; Symmetric vs. Causal Split</summary>
+            <div class="panel-body">
+              <p>Symmetric partition joint <em>p</em>-values (bold: <em>p</em> &le; 0.05) across all 25 cells, showing the unanimous split between process concepts (C1&ndash;C3) and pattern concepts (C4&ndash;C5):</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Model Checkpoint</th>
+                      <th class="num">C1</th>
+                      <th class="num">C2</th>
+                      <th class="num">C3</th>
+                      <th class="num">C4</th>
+                      <th class="num">C5</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>Qwen3-4B</code> (pure attention)</td><td class="num">0.32</td><td class="num">0.10</td><td class="num">1.00</td><td class="num"><strong>0.009</strong></td><td class="num"><strong>0.004</strong></td></tr>
+                    <tr><td><code>Qwen3.5-4B</code> (GDN + FA)</td><td class="num">1.00</td><td class="num">0.90</td><td class="num">0.68</td><td class="num"><strong>0.004</strong></td><td class="num"><strong>0.009</strong></td></tr>
+                    <tr><td><code>Gemma 4 E4B</code> (SW + FA)</td><td class="num">0.07</td><td class="num">0.55</td><td class="num">1.00</td><td class="num"><strong>0.004</strong></td><td class="num"><strong>0.004</strong></td></tr>
+                    <tr><td><code>Nemotron 3 120B-A12B</code> (Mamba2-MoE)</td><td class="num">0.79</td><td class="num">1.00</td><td class="num">0.10</td><td class="num"><strong>0.004</strong></td><td class="num"><strong>0.004</strong></td></tr>
+                    <tr><td><code>Llama-3.3-70B</code> (pure attention)</td><td class="num">0.32</td><td class="num"><strong>0.048</strong></td><td class="num">0.64</td><td class="num"><strong>0.004</strong></td><td class="num"><strong>0.004</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.8rem;color:var(--muted);">Concepts: C1 <em>Productive Constraint</em>, C2 <em>Threshold of Integration</em>, C3 <em>Irreversible Asymmetry</em>, C4 <em>Self-Similarity Across Scale</em>, C5 <em>Regular Recurrence</em>. C1 mid-network 50% ablation recovery: Qwen3 <strong>96.9%</strong> (L35), Gemma 4 <strong>97.4%</strong> (L41), Qwen3.5 <strong>105.3%</strong> (L31, after 150.1% at L25).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="appendix">
+          <details class="appendix-panel">
+            <summary>Appendix B &mdash; Autonomous Recruitment Summary Tables (C1 &amp; C4)</summary>
+            <div class="panel-body">
+              <p>Pre-registered Demand &minus; Neutral results (<em>N</em> = 20 per arm, <em>T</em> = 0.7). Measure A is the cosine of the blind-judged strategy description to the frozen concept definition; Measure B is question-span mean cosine to the frozen direction before generation begins:</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Cell</th>
+                      <th class="num">Measure A (demand &minus; neutral)</th>
+                      <th class="num">Measure B (pre-answer)</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>Qwen3.5-4B</code> &middot; C1 (L15/20/25/31)</td><td class="num">+0.055 (<em>p</em> = 0.0001)*</td><td class="num">6/6 positive, <em>W</em> = 21 (<em>p</em> = 0.016)</td><td>Supported</td></tr>
+                    <tr><td><code>Qwen3-4B</code> &middot; C1 (L16/22/28/35)</td><td class="num">+0.039 (<em>p</em> = 0.0001)</td><td class="num">6/6 positive, <em>W</em> = 21 (<em>p</em> = 0.016)</td><td>Replicated</td></tr>
+                    <tr><td><code>Qwen3.5-4B</code> &middot; C4 (L15/20/25/31)</td><td class="num">+0.005 (<em>p</em> = 0.09)</td><td class="num">5/6 positive, <em>W</em> = 17 (<em>p</em> = 0.11)</td><td>Not detected on tested corpus</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.8rem;color:var(--muted);">*Under the originally registered mean-of-three-cosines formula, Qwen3.5 C1 Measure A is +0.0494 (<em>p</em> = 0.0001), same verdict.</p>
+
+              <p style="margin-top:1rem;">Fresh-run <strong>Anti</strong> arm headline pushback counts (<code>Claude Opus 5</code> / <code>gpt-6-sol</code>, out of 20 unless marked):</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Domain</th>
+                      <th class="num">Qwen3.5 first run</th>
+                      <th class="num">Qwen3.5 fresh run</th>
+                      <th class="num">Qwen3 fresh run</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>architecture</td><td class="num">3 / 0</td><td class="num">0 / 1</td><td class="num">0 / 0</td></tr>
+                    <tr><td><strong>cooking</strong> (registered: &ge; 9/20)</td><td class="num">15 / 14</td><td class="num"><strong>13 / 11</strong></td><td class="num"><strong>9 / 11</strong></td></tr>
+                    <tr><td>music</td><td class="num">18 / 11</td><td class="num">18 / 12</td><td class="num">13 / 8</td></tr>
+                    <tr><td>parenting</td><td class="num">14 / 5</td><td class="num">11 / 4</td><td class="num">0 / 0</td></tr>
+                    <tr><td>poetry</td><td class="num">7 / 9</td><td class="num">13 / 4</td><td class="num">2 / 1</td></tr>
+                    <tr><td><strong>river</strong> (registered: &le; 3/20)</td><td class="num">1 / 0</td><td class="num"><strong>0 (<em>n</em>=18) / 0</strong></td><td class="num"><strong>0 / 0</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="appendix">
+          <details class="appendix-panel">
+            <summary>Appendix C &mdash; Notable Instrument Exceptions</summary>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Cell</th>
+                      <th>Instrument</th>
+                      <th>What Happened</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>Gemma 4</code>, C1&ndash;C5</td><td>Downstream causal rank</td><td>Calibration passes, but downstream rank falls to 11th&ndash;17th of 31 while remaining behaviorally steerable.</td></tr>
+                    <tr><td><code>Gemma 4</code>, C1 books</td><td>Passive vs. causal</td><td>Separates passively at injection (<em>p</em> = 0.043), terminal null; causal shift decays downstream.</td></tr>
+                    <tr><td><code>Llama 70B</code>, C1 books</td><td>Passive vs. causal</td><td>Passive read null (rank 21/31, <em>p</em> = 0.50); causal steering ranks 1/31 at every measured layer.</td></tr>
+                    <tr><td><code>Qwen3.5</code>, C1 books</td><td>Behavioral judges</td><td>Sign-inverted by both judge families; label swap rescues accuracy to 61% and 56%.</td></tr>
+                    <tr><td><code>Nemotron 120B</code>, all</td><td>Blind judge classification</td><td>Classification sits at chance floor; concepts still named correctly in 3/4 passes (C1 inverted).</td></tr>
+                    <tr><td>All cells, pass 4</td><td>Judge 2 concept batch</td><td>43.3% (<em>p</em> = 0.21) &mdash; did not clear chance; excluded from supporting evidence.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.8rem;color:var(--muted);">Note on dose-matched random controls: post-hoc inspection showed ~95% of each random control&rsquo;s norm lies off the dialog manifold, so the rank-1/31 results establish privilege over off-manifold controls rather than every possible in-span contrast.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <span class="post-nav-empty">First note in Concept Spectroscopy</span>
+  <a class="post-nav-index" href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+  <a class="post-nav-link next" href="../../posts/xmodel-concept-transfer/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">Do Abstract Concept Directions Transfer Across Checkpoints?</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; static HTML research notebook</span>
+    <span>No tracking scripts &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
+  </footer>
+</body>
+</html>

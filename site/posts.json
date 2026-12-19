@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "catching-abstract-concepts",
+    "thread": "concept-spectroscopy",
+    "title": "Catching Abstract Concepts in the Act",
+    "subtitle": "Extracting a working linear handle on abstract relational concepts across five models (4B–120B), trying hard to break it, and watching models reach for it unprompted.",
+    "date": "2026-12-18",
+    "series": "Concept Spectroscopy · Part 1",
+    "summary": "We precipitate five abstract relational concepts inside five models (4B to 120B), test the resulting linear handle against vocabulary controls, causal steering and ablation, 1651–1922 prose, blind judges, and sparse autoencoders — and then watch two models reach for productive constraint unprompted.",
+    "reading_time": "8 min read",
+    "path": "posts/catching-abstract-concepts/"
+  },
+  {
+    "slug": "xmodel-concept-transfer",
+    "thread": "concept-spectroscopy",
+    "title": "Do Abstract Concept Directions Transfer Across Checkpoints?",
+    "subtitle": "Testing zero-leakage linear transfer across 5 relational concepts and 3 independently trained 4B language model checkpoints — and the four ways static cosine misleads.",
+    "date": "2026-12-19",
+    "series": "Concept Spectroscopy · Part 2",
+    "summary": "Multi-layer steering works natively in 14/15 cells and transfers zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet static vector cosine breaks down in every quadrant — culminating in +0.71 to +0.79 alignment yielding 0%–25% enactment. Here is what held up, what broke, and why static 1D directions hit their ceiling.",
+    "reading_time": "9 min read",
+    "path": "posts/xmodel-concept-transfer/"
+  }
+]
