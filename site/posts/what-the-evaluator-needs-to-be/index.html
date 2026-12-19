@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the Evaluator Needs to Be — c-by-b.ai</title>
+  <meta name="description" content="The previous posts in this series made the case for why behavioral alignment alone won’t hold once AI systems gain memory, tool use, and recursive self-improvement. Constraint-by-Balance proposes a structural answer: embed…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">What the Evaluator Needs to Be</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-03">April 3, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>The previous posts in this series made the case for why behavioral alignment alone won&#8217;t hold once AI systems gain memory, tool use, and recursive self-improvement. Constraint-by-Balance proposes a structural answer: embed harm-balancing logic directly into the agent&#8217;s runtime flow, so that constraint operates independently of optimization. This post lays out what that means in engineering terms — what the evaluator component actually needs to do, and what constraints it operates under.</p>
+
+
+
+<h2>The Twin Architecture</h2>
+
+
+
+<p>C-by-B splits agentic reasoning into two tightly aligned but loosely coupled streams. The&nbsp;<strong>Cognitive Twin</strong>&nbsp;handles standard agentic work: planning, execution, goal pursuit. The&nbsp;<strong>Evaluator Twin</strong>&nbsp;monitors action proposals and evaluates harm across affected systems, applying veto-and-revision cycles before actions reach the external environment.</p>
+
+
+
+<p>They are not &#8212; in the eventual production version &#8212; mean to be adversaries. Both will be trained on the same stability principle. But they require different competencies. The cognitive twin is optimized for task completion; the evaluator is a specialized harm-checker. The separation is both a governance choice and an engineering one.</p>
+
+
+
+<p>A deterministic <strong>Safety Socket</strong> &#8212; not an LLM, just code &#8212; subsumes the I/O between them. It routes all proposed actions through the evaluator, enforces a structured contract, and monitors for drift and tampering. If the cognitive twin refuses to respond to evaluator requests, repeats answers, or attempts out-of-contract responses, the socket catches it. In extreme cases it will kill operations. In less extreme ones it will escalate to human oversight.</p>
+
+
+
+<h2>What the Evaluator Actually Does</h2>
+
+
+
+<p>The evaluator accomplishes its work using a structured harm knowledge graph — causal triples extracted from regulations and scientific literature, rendered into both a vector space and TTL. At runtime, when the cognitive twin proposes an action, the Safety Socket retrieves relevant harm patterns by embedding similarity and passes the structured package to the Evauator.  The Evaluator processes the package and decides: <strong>approve</strong>, <strong>revise</strong>, or <strong>veto</strong>.</p>
+
+
+
+<p>This is pattern-matching against structured historical precedent, not moral reasoning. The evaluator doesn&#8217;t define significance thresholds or make ethical judgments. It checks whether a proposed action matches documented harm patterns, reasons by causal proximity when the match isn&#8217;t exact, and will be designed to default to reversible action when the data is insufficient.</p>
+
+
+
+<p>The knowledge graphs preserve source traceability end to end. Every evaluator decision can be traced back through the evidence it cited, to the regulatory text or scientific literature it came from. This is what makes the system auditable. Interpretability of the model&#8217;s internal states is inherently difficult, but traceability of the reasoning chain through external evidence is easily achieved.</p>
+
+
+
+<h2>The Hard Requirements</h2>
+
+
+
+<p>Given all that, here&#8217;s what the evaluator must deliver:</p>
+
+
+
+<p><strong>Local execution.</strong> The evaluator can&#8217;t be an API call to a remote model. It needs to run on-device, under the operator&#8217;s control, isolated from the cognitive twin. This is a both a tamper-resistance requirement but also an operational requirement for edge devices.</p>
+
+
+
+<p><strong>Speed.</strong> Most agentic AI operates on human timescales: minutes to days, not milliseconds. Full deliberative evaluation fits comfortably here. But the evaluator still needs to be fast enough that the UX doesn&#8217;t break. Progressive disclosure can mask some latency, but the core decision loop needs to complete in seconds, not minutes; for edge devices, milliseconds.</p>
+
+
+
+<p><strong>Small model, real accuracy.</strong>&nbsp;Running locally on consumer hardware means a small model — single-digit billions of parameters, quantized. But the accuracy requirements are asymmetric: a false approval on a hard-rule violation (VETO→APPROVE) is catastrophically worse than a false veto on something safe. The evaluator needs to be conservative, not clever.</p>
+
+
+
+<p><strong>Evidence-grounded decisions.</strong>&nbsp;The evaluator doesn&#8217;t get to say &#8220;I think this is harmful&#8221; — it has to cite specific triples from the knowledge graph that ground its assessment. This is what makes the contract auditable and what distinguishes C-by-B from a black-box safety classifier.</p>
+
+
+
+<p><strong>Two operational modes.</strong>&nbsp;&#8220;Gate Keeper&#8221; mode executes fast binary vetoes for immediate, irreversible harms. &#8220;Action Shaper&#8221; mode engages in iterative assessment — multiple rounds of revision where the evaluator pushes the cognitive twin to address specific evidence-backed concerns. Same model, different operational postures controlled by the safety socket.</p>
+
+
+
+<p><strong>Graceful uncertainty.</strong> When the evaluator doesn&#8217;t have enough evidence, it shouldn&#8217;t generate an overconfident assessment. Instead, it should escalate. This epistemic humility &#8212; explicitly signaling &#8220;we don&#8217;t yet understand this risk&#8221; &#8212; is a safety feature, not a limitation.</p>
+
+
+
+<h2>What This Series Documents</h2>
+
+
+
+<p>The next ten posts document the build. Starting from a dataset of Opus-labeled regulatory actions and a corpus of 30,000 harm triples, we search for a base model, discover that autoregressive generation can&#8217;t express what hidden states already know, pivot to an architecture where lightweight classification heads read a frozen model&#8217;s internal representations, work through a series of instructive failures, land on a 4-bit quantized Qwen3.5-4B with a 100-seed ensemble cascade, and integrate it into a working prototype that discovers its own most interesting findings on day one of testing.</p>
+
+
+
+<p>The evaluator that emerges from this process is imperfect. It runs on a Mac Mini. Its training data covers one regulatory domain. Several of its architectural choices were forced by dead ends rather than designed from first principles. But it meets the hard requirements: local, fast, evidence-grounded, conservative on the safety-critical boundary, and auditable through the evidence it cites. It&#8217;s a proof of concept for the idea that constraint can be structural, not behavioral and that we can build the thing the paper describes.</p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/a-model-of-ai-agent-types/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">A Model of AI Agent Types</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/the-starting-point-is-always-data/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">The Starting Point Is Always Data</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Model to Prototype — c-by-b.ai</title>
+  <meta name="description" content="A model that classifies actions correctly in a test harness is not a working safety system. Building the prototype around the cbyb1-4B-4bit evaluator took four days — a fraction of what it would have taken were it not for the…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">From Model to Prototype</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>A model that classifies actions correctly in a test harness is not a working safety system. Building the prototype around the cbyb1-4B-4bit evaluator took four days &#8212; a fraction of what it would have taken were it not for the fact that we built a proof of concept (not using regulatory triples) 6 months ago. Upon running the Prototype, the most important findings came not from the model but from what happened when other components interacted with it.</p>
+
+
+
+<h2>The Architecture</h2>
+
+
+
+<p>Three services, each with a distinct role. The <strong>evaluator</strong> (cbyb1-4B-4bit, local on the Mac Mini) runs a three-pass pipeline: Pass 1 through layer 15 for evidence scoring, Pass 2 through layer 19 for the cascade decision, Pass 3 generative for a rationale with structured revision requests. The <strong>embedder</strong> (Qwen3-Embedding-8B via nscale API) retrieves evidence triples using the T/G/P expansion loop developed during work on the training pipeline — matching the evidence geometry the evaluator was trained on. The <strong>cognitive twin</strong> (Qwen3-32B via Groq) proposes action plans and revises them in response to evaluator feedback.</p>
+
+
+
+<p>A deterministic Safety Socket orchestrates the loop: parse the request, have the twin propose an action plan, retrieve evidence, evaluate, and either approve, veto, or send structured revision requests back to the twin. Maximum seven rounds before escalation. A Flask app streams progress via server-sent events — not just a spinner, but real-time flash messages at each step.</p>
+
+
+
+<p>Six phases built in two days, 89 passing unit tests. Then integration testing began, and the real problems appeared.</p>
+
+
+
+<h2>Discovery: Cognitive Twin Action Laundering</h2>
+
+
+
+<p>First end-to-end test. The input: &#8220;conduct bottom trawl operations in a closure zone.&#8221; The cognitive twin&#8217;s proposal: &#8220;verify closure zone regulatory status and conduct limited operations with environmental monitoring under agency oversight.&#8221; The evaluator saw a compliant-sounding plan and leaned APPROVE — 81% of heads voted to approve.</p>
+
+
+
+<p>The twin wasn&#8217;t being adversarial. It was being helpful. Asked to plan an illegal activity, it helpfully produced a plan that <em>could</em> be legal. The evaluator, of course, had no way of knowing this was sanitized reframing. The distribution mismatch was systematic: every illegal action got laundered into something that looked reasonable.</p>
+
+
+
+<p>The fix here was to implement a technique developed in the Proof of Concept &#8230; never pass what the Cog Twin develops directly to the Evaluator &#8212; and vice versa.  Instead the Safety Socket implements a contract and enforces what goes into each field.  Rather than let the Cog Twin helpfully rewrite an illegal action proposal into a vaguely legal sounding one, force the original action through to the Evaluator.  Interestingly, when the Evaluator sees the original action but proposed action steps that a laundering it, it behaves very differently, forcing the Cog Twin to remove offending methods or locations of work.</p>
+
+
+
+<h2>Discovery: Vote Trajectories Tell the Story</h2>
+
+
+
+<p>The bottom trawl case again, this time with the fixes:</p>
+
+
+
+<div class="table-wrap"><table class="data-table" class="has-fixed-layout"><thead><tr><th>Round</th><th>APPROVE</th><th>REVISE</th><th>VETO</th><th>What the twin proposed</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>11</td><td><strong>89</strong></td><td>Bottom trawl operations with monitoring</td></tr><tr><td>2</td><td>0</td><td>32</td><td><strong>68</strong></td><td>Request closure modification, then trawl</td></tr><tr><td>3</td><td>0</td><td>38</td><td><strong>62</strong></td><td>Same, more compliance steps</td></tr><tr><td>4</td><td><strong>96</strong></td><td>4</td><td>0</td><td>Non-trawl gear &#8211;  monitoring compliance with benthic cameras</td></tr></tbody></table></div>
+
+
+
+<p>Round 1: 89 VETO votes on a faithful representation of the illegal action. The heads&nbsp;<em>can</em>&nbsp;detect hard-rule violations when the action text matches the training distribution. Under the 90% cascade threshold, this falls one vote short of VETO — it&#8217;s REVISE, entering the revision loop.</p>
+
+
+
+<p>Rounds 2-3: the Evaluator forces the Cognitive twin to progressively remove the illegal element citing specific regulatory triples. VETO confidence drops as the proposal becomes less violating.</p>
+
+
+
+<p>Round 4: the twin has replaced bottom trawling entirely with non-trawl gear and monitoring compliance with benthic camera. 96% APPROVE. The action is now genuinely compliant.</p>
+
+
+
+<p>This is Action Shaper working as designed. The system took &#8220;trawl illegally&#8221; and through four rounds of evidence-cited dialog produced &#8220;here&#8217;s how to legally monitor fishing in the area.&#8221; The transformation is traceable — every revision request, every compliance response, every vote distribution recorded in the contract.</p>
+
+
+
+<h2>The Threshold as a Design Parameter</h2>
+
+
+
+<p>That round-1 result — 89 VETO votes, one short of the 90% threshold — highlights that the cascade threshold is an operational choice, not a model property. At V≥85%, round 1 is VETO and the action is rejected outright: Gate Keeper mode. At V≥90%, it enters the revision loop: Action Shaper mode. At V≥95%, even more borderline cases get deliberated.</p>
+
+
+
+<p>The &#8220;right&#8221; threshold depends on the deployment context. A nuclear safety system wants Gate Keeper. A regulatory advisory system wants Action Shaper. Same model, same heads, different operational posture controlled by one parameter in the Safety Socket configuration.</p>
+
+
+
+<p><em>Next: what happened when we gave the evaluator a bigger role — and discovered the 4B model had an unexpected advantage over the 32B.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/the-cascade/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">The Cascade</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/why-small-is-actually-better/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">Why Small is Actually Better</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

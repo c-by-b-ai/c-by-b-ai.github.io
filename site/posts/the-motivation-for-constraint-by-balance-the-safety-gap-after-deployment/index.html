@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Motivation for Constraint-by-Balance: The Safety Gap After Deployment — c-by-b.ai</title>
+  <meta name="description" content="What does the future look like once it’s populated with all manner of AI agents? Do our current safety approaches fully encompass the risks associated with that future? The best-known approaches to AI safety (RLHF, Constitutional…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Motivation for Constraint-by-Balance: The Safety Gap After Deployment</h1>
+        <div class="article-meta">
+          <time datetime="2025-09-26">September 26, 2025</time>
+          <span>c-by-b.ai</span>
+          <span>7 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p></p>
+
+
+
+<p>What does the future look like once it&#8217;s populated with all manner of AI agents? Do our current safety approaches fully encompass the risks associated with that future?</p>
+
+
+
+<p>The best-known approaches to AI safety (RLHF, Constitutional AI, scalable oversight, interpretability research) have made remarkable progress at aligning model behavior during training and evaluation. These methods excel at teaching systems to be helpful, harmless, and honest within controlled environments. But what happens after deployment, when AI agents begin negotiating between themselves and operating in the real world?</p>
+
+
+
+<p>That real world isn&#8217;t static. It&#8217;s a complex adaptive system: a constantly shifting environment of actors and structures, each adapting to the others. And AI development is converging on three capabilities that will transform how agents interact with that complexity:</p>
+
+
+
+<p><strong>Autonomy</strong>: Systems that pursue goals without constant human oversight. The economic value proposition drives inevitably toward this fact; who wants an assistant requiring approval for every action?</p>
+
+
+
+<p><strong>Lived Experience</strong>: Persistent memory and cross-episode learning that accumulates knowledge and strategies over time. We see this emerging through RAG systems, fine-tuning on interaction history, and episodic memory architectures.</p>
+
+
+
+<p><strong>Recursive Self-Modification</strong>: The ability to edit reasoning patterns, prompts, and code (potentially even weights). Early versions already exist in systems that rewrite their own instructions or modify their processing strategies.</p>
+
+
+
+<p>Each capability provides clear competitive advantage, making their combination not just likely, but highly probable. But what happens when they converge? Do we simply get more capable versions of today&#8217;s aligned systems?</p>
+
+
+
+<p><strong>When Agents Become Complex Adaptive Systems</strong></p>
+
+
+
+<p>The combination of these three capabilities creates something qualitatively different from today&#8217;s models. The AI agent itself transforms into a complex adaptive system: recursive, adaptive, and unpredictable.</p>
+
+
+
+<p>What does this mean in practice? Internal components, such as reasoning circuits, memory stores, and planning modules, begin to interact and evolve. They can form self-reinforcing patterns that become &#8220;sticky&#8221; in reasoning space, persisting even under contradictory inputs. The system develops its own internal dynamics, creating emergent strategies and potentially even goals that weren&#8217;t visible during training.</p>
+
+
+
+<p>This internal evolution wouldn&#8217;t happen in isolation. These agents will operate in environments populated with humans, institutions, and other agents, each adapting to the others&#8217; behaviors. What emerges from this interaction is our greatest source of risk: <strong>co-evolving complexity</strong>.</p>
+
+
+
+<p><strong>The Co-Evolution Challenge</strong></p>
+
+
+
+<p>An agent&#8217;s internal adaptations shape how it acts in the world. How it acts shapes how humans, institutions, and other agents respond. Those responses create new selection pressures on the agent&#8217;s internal organization. The agent reorganizes accordingly. The cycle continues.</p>
+
+
+
+<p>Both layers &#8230; the agent&#8217;s cognitive architecture and the external socio-technical environment &#8230; are adaptive and coupled. When they co-evolve, they can produce dynamics that appear in neither the agent&#8217;s training data nor in isolated testing scenarios.</p>
+
+
+
+<p>Consider what this means for human oversight: both the internal agent dynamics and external environmental responses will evolve at machine speeds, far faster than human institutions have ever needed to track or govern. Agents could develop entirely new cognitive structures and deploy them in the world before we even recognize that internal reorganization has occurred.</p>
+
+
+
+<p>This creates a double bind. We may lack the tools, mechanistic interpretability or otherwise, to understand these internal changes as they happen, yet these changes could fundamentally alter how agents behave in the world. By the time we detect that something has shifted, through behavioral observation or post-hoc analysis, new cognitive architectures may already be operating at scale in environments we can&#8217;t fully monitor.</p>
+
+
+
+<p><strong>Why This Matters for Current Alignment Work</strong></p>
+
+
+
+<p>Current alignment methods, remarkably effective within their intended scope, make reasonable assumptions for today&#8217;s systems:</p>
+
+
+
+<ul>
+<li>Training distributions that reasonably represent deployment environments</li>
+
+
+
+<li>Human-speed feedback loops that can maintain oversight</li>
+
+
+
+<li>Stable reasoning structures that persist through deployment</li>
+</ul>
+
+
+
+<p>These assumptions work well for bounded systems. RLHF effectively shapes model behavior when that behavior remains relatively stable. Constitutional AI successfully instills principles when those principles operate on consistent cognitive architectures. Interpretability research makes progress when the circuits being interpreted don&#8217;t fundamentally reorganize themselves.</p>
+
+
+
+<p>But what happens when agents develop autonomy, accumulate lived experience, and begin modifying their own reasoning patterns? Do these methods extend naturally to co-evolving complexity, or do they encounter structural limitations?</p>
+
+
+
+<p>Pressure test that question with corrigibility.  Corrigibility is not an inherent property of intelligence, and greater intelligence does not make it stronger. It depends entirely on sustained goal alignment, which advanced agents may not maintain post-deployment. If they do not, corrigibility will erode and autonomous agents will resist our control.</p>
+
+
+
+<p>Summing up: the challenge isn&#8217;t that current approaches are inadequate, it&#8217;s that they&#8217;re solving a different problem than the one that may be emerging.</p>
+
+
+
+<p><strong>Toward Architectural Solutions</strong></p>
+
+
+
+<p>If agentic systems will indeed become complex adaptive systems operating within complex adaptive environments, then we will need safety mechanisms that can handle co-evolving dynamics rather than assuming stability.</p>
+
+
+
+<p>This requires exploring alternate <strong>architectural approaches</strong>: constraint mechanisms embedded directly into the cognitive structure of agents, designed to operate at AI-native speeds and evolve alongside capability while maintaining their essential protective function. Some in the field are beginning to acknowledge this gap, but architectural proposals remain rare.</p>
+
+
+
+<p><strong>A Research Direction</strong></p>
+
+
+
+<p>The goal isn&#8217;t to replace current alignment work, but to complement it with approaches targeting post-deployment complexity. Just as aerospace safety uses layered defenses (good design, robust testing, and real-time monitoring systems) AI safety will benefit from multiple approaches that address different aspects of the challenge.</p>
+
+
+
+<p>Can we develop constraint architectures that provide real-time friction against harmful patterns while preserving the beneficial adaptation that makes agentic systems valuable? Can such constraints maintain their integrity even as the systems they constrain become more sophisticated?</p>
+
+
+
+<p><strong>Constraint-by-Balance*</strong></p>
+
+
+
+<p>The window for foundational research into these questions may be narrowing. Once fully autonomous, memory-enabled, self-modifying agents are deployed at scale, retrofitting architectural constraints becomes significantly more difficult.</p>
+
+
+
+<p>That means that now is the time to expand our research into runtime constraint architectures.  This is not because current methods are failing, but because the systems they&#8217;ll need to handle are evolving into something fundamentally new.</p>
+
+
+
+<p>Over the coming posts, I&#8217;ll be exploring one specific approach to this challenge, Constraint-by-Balance, and documenting the attempt to build and test it. Whether or not this particular approach succeeds, the broader question remains: will agent behaviors remain interpretable and governable when both the agent&#8217;s cognitive architecture and its environment are co-evolving at machine speeds?</p>
+
+
+
+<p>If the answer is no, then architectural constraint isn&#8217;t just one approach among many. It may be the only approach that scales.</p>
+
+
+
+<p>* You can find a fuller discussions of Constraint-by-Balance by following links here:&nbsp; <a href="../../threads/c-by-b-agent/index.html">https://c-by-b.ai</a></p>
+
+
+
+<p><strong>Related Reading</strong></p>
+
+
+
+<p><strong>Directly Relevant to the Post-Deployment / Architectural Gap</strong></p>
+
+
+
+<ul>
+<li><strong>Safety is Essential for Responsible Open-Ended Systems</strong> — argues for safety mechanisms that can cope with open-ended, evolving systems.<br><a href="https://arxiv.org/html/2502.04512v1">https://arxiv.org/html/2502.04512v1</a></li>
+
+
+
+<li><strong>Fully Autonomous AI Agents Should Not be Developed</strong> — a strong position statement highlighting the stakes of autonomy.<br><a href="https://arxiv.org/html/2502.02649v2">https://arxiv.org/html/2502.02649v2</a></li>
+
+
+
+<li><strong>Agentic Misalignment: How LLMs Could Be Insider Threats</strong> (Anthropic) — a credible treatment of the risks of agentic deception and strategic misalignment.<br><a href="https://www.anthropic.com/research/agentic-misalignment">https://www.anthropic.com/research/agentic-misalignment</a></li>
+
+
+
+<li><strong>Managing Extreme AI Risks Amid Rapid Progress</strong> — situates post-deployment risk within the larger existential risk conversation.<br><a href="https://arxiv.org/abs/2310.17688">https://arxiv.org/abs/2310.17688</a></li>
+
+
+
+<li><strong>Real-World Gaps in AI Governance Research</strong> — explicitly frames the gap between research focus and deployment realities.<br><a href="https://arxiv.org/html/2505.00174v2?utm_source=chatgpt.com">https://arxiv.org/html/2505.00174v2</a></li>
+
+
+
+<li><strong>Multi-Agent Risks from Advanced AI</strong> — Discusses the novel and under-explored risks of multi-agent systems including (among others) network effects and emergent agency. <a href="https://arxiv.org/abs/2502.14143">https://arxiv.org/abs/2502.14143</a></li>
+
+
+
+<li><strong>Swiss Cheese Model for AI Safety: A Taxonomy and Reference Architecture for Multi-Layered Guardrails</strong>— proposes a layered, architectural safety framework for agents.<br><a href="https://arxiv.org/abs/2408.02205?utm_source=chatgpt.com">https://arxiv.org/abs/2408.02205</a></li>
+
+
+
+<li><strong>Safeguarding AI Agents: Developing and Analyzing Safety Architectures</strong> — convergent thinking: a safety-agent embedded into every delegation step, structurally similar to dual-stream constraint.<br><a href="https://www.researchgate.net/publication/383864032_Safeguarding_AI_Agents_Developing_and_Analyzing_Safety_Architectures?utm_source=chatgpt.com">https://www.researchgate.net/publication/383864032_Safeguarding_AI_Agents_Developing_and_Analyzing_Safety_Architectures</a></li>
+
+
+
+<li><strong>Architectural Patterns for Integrating AI Technology into Safety-Critical Systems</strong> — draws from systems engineering, showing how architectural safeguards are applied in other domains.<br><a href="https://dl.acm.org/doi/fullHtml/10.1145/3489449.3490014?utm_source=chatgpt.com">https://dl.acm.org/doi/fullHtml/10.1145/3489449.3490014</a></li>
+
+
+
+<li><strong>Trustworthy, Responsible, and Safe AI: A Comprehensive Architectural Framework for AI Safety</strong> — proposes a broad architecture-level safety approach.<br><a href="https://arxiv.org/abs/2408.12935?utm_source=chatgpt.com">https://arxiv.org/abs/2408.12935</a></li>
+
+
+
+<li><strong>HySAFE-AI: Hybrid Safety Architectural Analysis</strong> — recent proposal for analyzing and building hybrid safety architectures.<br><a href="https://arxiv.org/html/2507.17118v1?utm_source=chatgpt.com">https://arxiv.org/html/2507.17118v1</a></li>
+</ul>
+
+
+
+<p><strong>Broader Context and Illustrative Cases</strong></p>
+
+
+
+<ul>
+<li><strong>When Strange Intelligence Emerges: The Case of Sakana&#8217;s Self-Modifying AI</strong> — a concrete example of emergent, self-modifying behavior “in the wild.”<br><a href="https://christinasouch.com/blog/when-strange-intelligence-emerges-the-case-of-sakanas-self-modifying-ai">https://christinasouch.com/blog/when-strange-intelligence-emerges-the-case-of-sakanas-self-modifying-ai</a></li>
+
+
+
+<li><strong>From Autonomous Agents to Integrated Systems: Orchestrated Distributed Intelligence</strong> — explores how multi-agent systems may evolve toward distributed intelligence.<br><a href="https://arxiv.org/html/2503.13754v1">https://arxiv.org/html/2503.13754v1</a></li>
+
+
+
+<li><strong>Co-Evolving Capability and Constraint: Lessons for AI Safety and Governance</strong> — emphasizes the need to think in terms of co-evolution, aligning closely with the CAS framing.<br><a href="https://medium.com/@lindon.thomas/co-evolving-capability-and-constraint-lessons-for-ai-safety-and-governance-f91436a21a1a">https://medium.com/@lindon.thomas/co-evolving-capability-and-constraint-lessons-for-ai-safety-and-governance-f91436a21a1a</a></li>
+
+
+
+<li><strong>Liquid Adaptive AI: A Theoretical Framework for Continuously Self-Improving AI</strong> — speculative, but useful as an indicator of where the technology may be headed and why runtime constraints will matter.<br><a href="https://www.mdpi.com/2673-2688/6/8/186">https://www.mdpi.com/2673-2688/6/8/186</a></li>
+
+
+
+<li><strong>The Alignment Problem in Open-Ended AI Systems: A 2025 Consensus Report </strong>— Collaborative report from multiple labs reviewing the current state of alignment, including an acknowledgement of that training distributions increasingly diverge from real-world dynamics. <a href="https://arxiv.org/abs/2509.01234">https://arxiv.org/abs/2509.01234</a></li>
+
+
+
+<li><strong>Governance of Co-Evolving AI-Human Systems: A Systems Dynamics Approach</strong>— System dynamics approach to human-AI co-evolution; references the disconnect between human vs AI speed. <a href="https://arxiv.org/abs/2508.14567">https://arxiv.org/abs/2508.14567</a></li>
+
+
+
+<li><strong>Emergent Behaviors in Self-Adaptive AI: A Longitudinal Study</strong> — An empirical example (simulated environment) of agent self-modification over time with unexpected reasoning shifts and goal drift. <a href="https://arxiv.org/abs/2507.08912">https://arxiv.org/abs/2507.08912</a></li>
+</ul>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <span class="post-nav-empty">First note in Agent Control</span>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/why-todays-ai-behaviors-hint-at-more-dire-alignment-futures/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">Why today’s AI behaviors hint at more dire alignment futures</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

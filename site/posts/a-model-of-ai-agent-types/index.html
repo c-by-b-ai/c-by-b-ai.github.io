@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Model of AI Agent Types — c-by-b.ai</title>
+  <meta name="description" content="In the last two posts look at motivations for the C-by-B architecture and looked at how current AI behaviors hint at more dire future alignment issues. With this post we are switching from concerns to remedies. We will start by…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">A Model of AI Agent Types</h1>
+        <div class="article-meta">
+          <time datetime="2026-03-06">March 6, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>3 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>In the last two posts look at <a href="../the-motivation-for-constraint-by-balance-the-safety-gap-after-deployment/index.html">motivations for the C-by-B architecture</a> and looked at how current AI behaviors hint at <a href="../why-todays-ai-behaviors-hint-at-more-dire-alignment-futures/index.html">more dire future alignment issues</a>. With this post we are switching from concerns to remedies.  We will start by grounding the C-by-B architecture in a model of AI agent types.</p>
+<h4 class="p1">Efficiency and Efficacy – Can Constraint-by-Balance Deliver Both?</h4>
+<p class="p2">Reviewers of the Constraint-by-Balance architecture may raise two foundational concerns. First, <b>efficiency</b>: Can externalized constraint operate fast enough for time-critical decisions? Second, <b>efficacy</b>: can historical harm patterns meaningfully constrain behavior in genuinely novel or complex contexts?</p>
+<p class="p3"><b>The Efficiency Challenge: Real Speed Requirements Versus Perceived Speed</b></p>
+<p class="p2">I make the assumption here that most domains where agentic AI will operate—strategic planning, medical diagnostics, infrastructure management, corporate decision making— will continue to function on human timescales: minutes to days, not milliseconds. These deliberative environments are well within the temporal range of full C-by-B evaluation.</p>
+<p class="p2">Only a small subset of applications—collision avoidance, grid protection, high-frequency trading—require split-second responses. It is in this small subset of applications where we actively want to, or will need to due adversarial pressures, get humans <i>out of the loop</i> and benefit from AI’s superior capabilities with regards to scope of comprehension, speed of action, and holding up under pressure. Critically, these scenarios tend to involve:</p>
+<ul>
+<li class="p2">Narrow and bounded task scope</li>
+<li class="p2">Shallow reasoning chains</li>
+<li class="p2">Low abstraction</li>
+<li class="p2">Well-defined success metrics</li>
+</ul>
+<p class="p2">They are not the most likely contexts where emergent reasoning or structural misalignment is likely to unfold. In these bounded domains, a <i>Decisive Action Mode</i> can be used: the Evaluator Twin applies a fast-check layer against an enumerated list of gross harms, defaulting to action unless unacceptable risk is immediately evident.</p>
+<p class="p2">Importantly, this mode doesn&#8217;t bypass safety—it shifts the burden of proof:</p>
+<ul>
+<li class="p2">For fast-execution cases: <i>&#8220;Act unless unacceptable harm is clear.&#8221;</i></li>
+<li class="p2">For deliberative reasoning: <i>&#8220;Act only when acceptable and balanced harm is clear.&#8221;</i></li>
+</ul>
+<p class="p2">This fundamental burden of proof shift handles the <b>edge case problem</b>: instead of trying to design one system that works for both contemplative strategic planning AND split-second emergency response, C-by-B is <i>one architecture with two </i><i>operational modes </i>calibrated to different risk environments.</p>
+<p class="p2">In parallel to – not constraining decisive action – the Evaluator twin can engage in deeper harm analysis and then require the Cognitive Twin to implement comprehensive contingency planning (emergency notifications, secondary response protocols, and stakeholder alerts) ensuring that rapid action occurs within a framework of coordinated protective measures. <em>Decisive </em><em>Action Mode</em> thus provides minimal but necessary restraint while simultaneously marshaling supportive actions and.</p>
+<p class="p2">The vast majority of agentic AI applications, including those posing the greatest emergence risks, operate comfortably within timeframes that allow full constraint evaluation. Generalized emergence is more likely here because of longer reasoning chains in more varied environments, deeper memory across multiple episodes of reasoning, more abstract goals: all providing richer conditions for unpredictable recursive self-modification.</p>
+<p class="p2">Fortunately, in these situations the need for speed is more perceptual than actual. Primarily it will be experienced by humans interacting with AI in sessions of collaborative thinking and precisely because of this, there are UI/UX solutions, essentially progressive disclosure with additional work in the background. Additionally, have a dedicated Evaluator relocates latency already expended on safety checks into a distinct, more robust architectural component, separately constraint from optimization.</p>
+<p class="p2">This dual-mode capability avoids the false dichotomy between “always safe” and “always fast,” and recognizes that <i>different </i><i>risk regimes demand different operational postures.</i></p>
+<p class="p2"><b>Agent Working Zones</b></p>
+<p class="p2">C-by-B is envisioned as design framework that can be extended across the agent landscape. By intersecting hardware limitations (computational budget, connectivity) with contextual stakes (latency needs, reversibility, harm magnitude and others), the framework establishes seven distinct “working zones” ranging from edge-based autonomous defense (Zone 1) to high-level strategic advisory (Zone 7). In response to these zones, five specific Evaluator classes are divided into two families: “Gate Keepers”, which execute sub-second, binary vetoes for immediate, irreversible harms; and “Action Shapers”, which engage in iterative assessments to refine complex or strategic outputs.</p>
+<p>For more on the agent working zone, see Appendix Four of the comprehensive <a href="https://zenodo.org/records/17850499">C-by-B explainer</a>.  In the next post, we will focus on specific requirements for the Evaluator, regardless of working zones.</p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/why-todays-ai-behaviors-hint-at-more-dire-alignment-futures/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">Why today’s AI behaviors hint at more dire alignment futures</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/what-the-evaluator-needs-to-be/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">What the Evaluator Needs to Be</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

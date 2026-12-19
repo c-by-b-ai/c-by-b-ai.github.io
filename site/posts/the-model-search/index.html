@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Model Search — c-by-b.ai</title>
+  <meta name="description" content="The Evaluator is meant to run the gamut from edge devices making split-second decision on up to a strategic planning add with ample resources. For the prototype we decided to focus on a model small enough to run locally on modest…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Model Search</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-03">April 3, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>The Evaluator is meant to run the gamut from edge devices making split-second decision on up to a strategic planning add with ample resources. For the prototype we decided to focus on a model small enough to run locally on modest hardware yet accurate enough to make safety-critical decisions; i.e., architecturally suited to reading regulatory evidence. The search took two weeks, passed through three model families, and the most instructive stop was a dead end.</p>
+
+
+
+<h2>The Falcon Detour</h2>
+
+
+
+<p>Falcon H1-Tiny-90M is a hybrid SSM+attention model — Mamba2 layers interleaved with multi-head attention. Hybrid architectures were theoretically appealing: the SSM layers handle sequential context efficiently while attention layers do precise cross-reference. For regulatory evidence where you need to connect a proposed action to specific prohibitions scattered across a long context, this seemed right.  In addition, the remote yet tantalizing prospect of a 90M parameter model as a Gate Keeper evaluator was very attractive.  Alas, it was not to be, at least for this iteration.</p>
+
+
+
+<p>Falcon wouldn&#8217;t train on MLX. LoRA produced zero gradients on all layers except layer 0. Rather than debug the framework, we built an entire PyTorch training pipeline (~880 lines) to work around it. Got a working model on the second run after discovering that gradient accumulation of 1 — noisy single-example updates — actually prevented mode collapse on small models, while the smoother gradients from larger batches enabled shortcut learning.  But the PyTorch tooling was unbelievably slow on our Mac Mini M4 Pro.</p>
+
+
+
+<p>So we went back to figure out <em>why</em> MLX failed. Traced gradient flow layer by layer and found the problem: 23 of 24 layers were dead. MLX&#8217;s Falcon implementation had a bug where the SSM computation blocked autodiff. The model was running inference through all layers correctly but only training the first one. Every prior &#8220;result&#8221; from Falcon on MLX was essentially a 1-layer model.</p>
+
+
+
+<p>The PyTorch pipeline worked, but MPS was 3-4x slower than MLX due to missing CUDA-specific Mamba optimizations. We had a working model on a slow backend, and a fast backend with a framework bug. We solved this by fixing the bug in MLX allowing us to run Falcon.  We likewise worked to normalize chat templates and JSON generation across a number of small models to look for the highest performers. Across all the models (GPT2-124M, Pythia-160M, SmolLM2-135M, Qwen3-0.6B Base and Instruct, Falcon-90M-Inst and LFM2-350M) one emerged as clearly dominant.</p>
+
+
+
+<h2>LFM2: Beautiful Probes, Mediocre Generation</h2>
+
+
+
+<p>LiquidAI&#8217;s LFM2 family — another hybrid SSM+attention design — showed extraordinary promise on layer probes. We ran four-skill probes (triple classification, decision, evidence selection, revision) across six LFM2 models and three Qwen3 models for comparison.</p>
+
+
+
+<p>The results were unambiguous. LFM2-350M (354M parameters) beat Qwen3-0.6B (600M) on triple classification. LFM2-700M (700M) beat Qwen3-4B (4B) — a model with 5.7x more parameters. LFM2-2.6B hit 92.4% on decision probes, the first model to break 90%. The hybrid architecture produced better internal representations at every comparable parameter count.</p>
+
+
+
+<p>The probes also showed cleaner skill separation in hybrid models. In the LFM2-350M, four skills peaked at four distinct layers (L7, L9, L10, L12) across only 16 layers. Qwen3 models clustered all skills in the same mid-network region. This mattered because our original plan was multi-zone LoRA training — targeting different skills at different layers — and that requires the skills to actually live in different places.</p>
+
+
+
+<p>We moved forward with LFM2 and ran the full pipeline: zero-shot baselines, Stage 1 LoRA training on triple classification, generation quality testing. LFM2-2.6B hit 84.7% decision accuracy zero-shot with 100% valid JSON. Then we tried to push further.</p>
+
+
+
+<p>Evidence F1 wouldn&#8217;t budge. We tried everything: weight mask ratios shifted from 70/20/10 to 90/8/2, two prompt formats (structured metadata vs plain text), parallel training stages, evidence-focused and decision-focused loss weighting. Every configuration converged to the same band: 0.47-0.53 evidence F1, roughly 88% decision accuracy. The model could make correct decisions but couldn&#8217;t cite the right triples in its generated output.  In response to evaluated another round of model families (Gemma 3, Granite) with results that were similar or worse.</p>
+
+
+
+<p>This ceiling was model-independent — it appeared identically across prompt formats, weight configurations, and training stages. It was an autoregressive generation bottleneck: a model can encoded correct evidence discrimination in its hidden states (AUC 0.95+ on probes) but cannot express that knowledge through token-by-token text generation. The model <em>knew</em> which triples mattered. It couldn&#8217;t <em>say</em> which triples mattered.</p>
+
+
+
+<h2>Qwen3.5 Arrives</h2>
+
+
+
+<p>While the LFM2 ceiling was becoming clear, the remarkable team of engineers landed Qwen3.5 in MLX with native support. Another hybrid architecture — linear attention layers interleaved with full attention every fourth layer — but with the advantage of a mature ecosystem: no framework bugs, no missing optimizations, direct safetensor loading.</p>
+
+
+
+<p>Four models (0.8B through 9B) baselined in a single session. The 4B hit 84% decision accuracy zero-shot, matching LFM2-2.6B. The 9B reached 90.7%. Layer probes showed decision signal at 92-93% — right in LFM2&#8217;s range but in a model with production-ready MLX support. And a separate extraction comparison had already established Qwen3-4B-Instruct as the best triple extractor across nine models including Claude Sonnet and GPT-OSS-120B, beating models 15-30x its size on semantic fidelity.</p>
+
+
+
+<p>With the range of sizes available in the Qwen3.5 family &#8212; potentially aligning to the various agent working zones &#8212; this because our go forward target family. The probes said the information was there. The generation ceiling said we couldn&#8217;t get it out through text. The next question was whether we could get it out some other way.</p>
+
+
+
+<p><em>Next: the evidence F1 ceiling forces an architectural pivot — from training the model to generate answers, to reading answers from what it already knows.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/the-starting-point-is-always-data/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">The Starting Point Is Always Data</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/the-evidence-f1-ceiling/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">The Evidence F1 Ceiling</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

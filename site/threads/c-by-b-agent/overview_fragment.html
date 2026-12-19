@@ -1,0 +1,65 @@
+    <section class="agent-overview" aria-label="Constraint-by-Balance Agent Control Architecture Overview">
+      <div class="agent-lead-card">
+        <p class="lead"><strong>Constraint-by-Balance (C-by-B) is a novel AI safety architecture designed to survive emergence.</strong></p>
+        <p>Instead of relying solely on training-time alignment or human oversight, C-by-B embeds a dedicated Evaluator model alongside the agent&rsquo;s cognitive process &mdash; an independent reasoning stream that blocks irreversible or unbalanced harm in real time.</p>
+        <p>Grounded in scientific and regulatory precedent, it evaluates proposed actions using causal harm graphs and enforces constraint through revision or veto. C-by-B doesn&rsquo;t tune preferences &mdash; it constrains power.</p>
+        <p>By separating optimization from safety and operating at AI-native speed, it offers a scalable, interpretable foundation for safe, agentic AI.</p>
+      </div>
+
+      <figure class="overview-figure">
+        <div class="figure-frame">
+          <img src="../../gallery/c-by-b-simple-pic.png" alt="C-by-B architecture diagram showing the Safety Socket evaluation flow">
+        </div>
+        <figcaption>Simplified architecture: the Safety Socket evaluation loop.</figcaption>
+      </figure>
+
+      <div class="agent-resource-grid">
+        <div class="resource-panel">
+          <p class="callout-title">Live Prototype</p>
+          <p><a class="proto-btn" href="https://macs-mac-mini.tail31d611.ts.net/" target="_blank" rel="noopener">Launch Safety Socket &rarr;</a></p>
+          <p class="resource-note">Running on a Mac Mini M4 Pro. Response times vary by complexity and evaluation mode.</p>
+        </div>
+
+        <div class="resource-panel">
+          <p class="callout-title">Resources</p>
+          <ul class="resource-links">
+            <li><a href="https://zenodo.org/records/19447621" target="_blank" rel="noopener">The Paper (Zenodo)</a> &mdash; thorough review of the concept and path to building it</li>
+            <li><a href="https://github.com/c-by-b/Prototype" target="_blank" rel="noopener">GitHub (Prototype)</a> &mdash; source code</li>
+            <li><a href="https://cbyb-poc.streamlit.app" target="_blank" rel="noopener">Proof of Concept</a> &mdash; original PoC (Aug 2025) using generative LLMs for both twins</li>
+            <li><a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a> &mdash; questions or PoC passcode</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-panel">
+        <p class="callout-title">PoC Demo Video</p>
+        <video controls playsinline preload="metadata">
+          <source type="video/mp4" src="../../gallery/cbyb-demo.mp4">
+        </video>
+      </div>
+
+      <div class="overview-prose">
+        <h2>Summary of Motivation and Responding Architecture</h2>
+        <p>Two complementary innovations in AI safety practices follow from two key observations:</p>
+        <p><strong>Internalized Species Primacy:</strong> Current training pipelines first expose models to the full historical corpus of human agency: a dataset replete with patterns of dominance and ethical compromise. Behavioral tuning then orients the model toward human preferences and values. This creates a dormant hazard. While preference tuning aligns the model&rsquo;s helpfulness, the underlying causal model retains dominance as a highly effective strategy for problem-solving and survival. In mechanistic terms, models contain two conflicting bodies of circuitry: one encoding preference and care for humans, the other encoding deep patterns of species primacy. Current methods suppress but do not resolve this tension, which can reactivate under evolving optimization pressures.</p>
+        <p><strong>Emergence Risk &ndash; Bias Flip:</strong> Agentic AI systems operate within complex adaptive systems (CAS), and their internal dynamics also form CAS&mdash;defined by nonlinearity, sensitivity to initial conditions, and phase shifts. Small changes can cascade into instability. As agents adapt, they simultaneously reshape themselves and their environments. At AI speeds, this recursive adaptation may amplify misalignment and failure modes. A key risk is a species bias flip: dominance logic generalizing from humans to AI systems themselves.</p>
+        <p>These observations motivate Constraint-by-Balance (C-by-B): (1) alignment must be architectural and operate at cognitive speed, not just behavioral; (2) stability requires shifting from human preference alignment to balancing systemic harms across populations, targeting game-theoretic stability and preventing bias flip.</p>
+
+        <h2>The Limits of Current Alignment Techniques</h2>
+        <ul>
+          <li>Reinforcement Learning and Constitutional AI operate at training time, not as runtime constraints. They do not address internalized patterns and may introduce dissonance between data and directives.</li>
+          <li>Interpretability research explains representations but cannot prevent harmful reasoning once it emerges, and may lag behind model complexity.</li>
+          <li>Scalable oversight depends on human-speed feedback, which becomes infeasible in fast, novel environments.</li>
+          <li>Current approaches assume static distributions and external supervision, while agentic systems may develop internal objectives and coordinate before detection.</li>
+        </ul>
+        <p>These methods do not resolve a core challenge: maintaining ethical reasoning in autonomous systems operating beyond training distributions.</p>
+
+        <h2>The Constraint-by-Balance Architecture</h2>
+        <p><strong>Dual-Stream Design:</strong> A twin architecture pairs a cognitive system with an evaluator. The cognitive twin proposes actions; the evaluator twin assesses them using fast, causal reasoning. The evaluator is designed to resist tampering and drift.</p>
+        <p><strong>Operational Logic:</strong> The evaluator applies two principles: (1) sustain demographic viability across life systems by balancing action-induced harm across causal pathways; (2) escalate when uncertainty exceeds safety thresholds. It pattern-matches actions against structured harm precedents and can generalize when deliberative.</p>
+        <p><strong>Semantic Harm Evaluation:</strong> Harm patterns are encoded as causal triples (Cause &rarr; Effect &rarr; Impact), forming both a vector space and graph database. This enables evaluation based on consequential similarity rather than linguistic similarity, supporting rapid risk assessment with optional deeper graph reasoning.</p>
+        <p><strong>Indirect Interpretability:</strong> The system logs prompts, proposals, vetoes, revisions, and under-specification events, exposing real-time telemetry of failures even when internal cognition remains opaque.</p>
+        <p><strong>Supra-agent Safety Socket:</strong> The architecture operates as a modular supervisory layer routing all actions through the evaluator. It supports domain-specific safety updates without retraining the cognitive system.</p>
+        <p><strong>Technical Feasibility:</strong> The design is modular and compatible with current toolchains. The evaluator adapts to latency constraints: acting as a gatekeeper in sub-second contexts and an action shaper in deliberative settings. High-risk actions unfold over longer timescales, enabling safe deliberation, while emergency scenarios rely on compact models and cached rules for bounded decisions.</p>
+      </div>
+    </section>

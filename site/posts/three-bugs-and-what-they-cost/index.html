@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three Bugs and What They Cost — c-by-b.ai</title>
+  <meta name="description" content="Three Bugs and Learning the Hard Way Every project has a valley. Ours came in mid-March when three bugs — each invisible for days — intersected to make a week of results untrustworthy. The bugs themselves were instructive. What…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">Three Bugs and What They Cost</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<h1>Three Bugs and Learning the Hard Way</h1>
+
+
+
+<p>Every project has a valley. Ours came in mid-March when three bugs — each invisible for days — intersected to make a week of results untrustworthy. The bugs themselves were instructive. What they revealed about working with an AI coding assistant was more so.</p>
+
+
+
+<h2>Bug 1: The Code That Never Ran</h2>
+
+
+
+<p>Back in late February, we designed a 4-stage LoRA training pipeline. Claude Code implemented all seven planned steps: new config classes, weight mask builders, data preparation, training loop, Makefile targets, database schema, documentation. Total diff: +1,728 lines across 9 files.</p>
+
+
+
+<p>The implementation created parallel &#8220;v2&#8221; functions alongside the working v1 code:&nbsp;<code>train_stage_v2()</code>,&nbsp;<code>GenericWeightedDataset</code>,&nbsp;<code>zones_from_preset_v2()</code>. The CLI used&nbsp;<code>--stage</code>&nbsp;(singular) for the old path and&nbsp;<code>--stages</code>(plural) for the new one. The Makefile used&nbsp;<code>--stage</code>. The v2 code was never executed in any training run.</p>
+
+
+
+<p>Every &#8220;fix&#8221; applied during that session — wrong data paths, missing imports, shape mismatches — was applied to code that wasn&#8217;t running. Hours of debugging a dead branch. The working v1 code trained every adapter we produced.</p>
+
+
+
+<p>I caught it by reading the Makefile target and tracing the CLI argument through the routing logic. Claude Code had built exactly what was asked for, cleanly, with tests. It just didn&#8217;t connect to the thing that actually ran.</p>
+
+
+
+<h2>Bug 2: The Causal Masking Bug</h2>
+
+
+
+<p>When building hidden state caches for the classification heads, the initial implementation ran forward passes without a causal attention mask. In standard autoregressive inference, each token can only attend to tokens before it. Without the mask, every token attended to every other token — bidirectional attention on a model trained for causal processing.</p>
+
+
+
+<p>The bidirectional cache produced inflated probe results. Layer probes trained on these states showed higher accuracy because the model had access to &#8220;future&#8221; tokens it would never see at inference time. When we rebuilt the cache with proper causal masking, the accuracy profile shifted and several earlier results became irreproducible.</p>
+
+
+
+<p>This bug was silent. The code ran without errors. The numbers looked reasonable — even good. There was no crash, no NaN, no obvious sign that anything was wrong. The only tell was that results didn&#8217;t replicate when we rebuilt caches later for other reasons.</p>
+
+
+
+<h2>Bug 3: The L19 Mystery</h2>
+
+
+
+<p>During suppression experiments, one configuration —&nbsp;<code>direct_L19_mean</code>&nbsp;— showed 16 VETO→APPROVE errors across 10 seeds. This is the critical safety failure: actions that should be vetoed getting approved. We designed a fix (protecting hard-rule triples from suppression) and ran a new sweep with the protection enabled.</p>
+
+
+
+<p>The VETO→APPROVE count on the&nbsp;<em>unmodified</em>&nbsp;config dropped from 16 to 0. A config that should have been completely unaffected by the code change now showed perfect safety.</p>
+
+
+
+<p>We investigated for two hours. The code diff proved the change couldn&#8217;t affect the relevant code path — both versions produced bitwise identical feature matrices on all training and validation examples. The decision heads, retrained from scratch, consistently produced 0 errors on the current data.</p>
+
+
+
+<p>The root cause was almost certainly the causal masking bug: the evidence head had been retrained overnight on properly masked states, overwriting the old weights at the same file path. The old weights — trained on bidirectional states — are gone. The original sweep results were overwritten by the new sweep. Claude Code&#8217;s &#8220;rollback&#8221; of an earlier overengineered change was a rewrite from memory, not a&nbsp;<code>git checkout</code>, so the exact code state at the time of the 16 is unknown.</p>
+
+
+
+<p>Three pieces of evidence destroyed, making the bug unresolvable.</p>
+
+
+
+<h2>What the Bugs Had in Common</h2>
+
+
+
+<p>All three shared a root cause:&nbsp;<strong>infrastructure debt compounding under AI-assisted development.</strong></p>
+
+
+
+<p>The code routing bug happened because Claude Code builds clean, well-structured code that passes its own tests — but it doesn&#8217;t check whether the Makefile actually invokes the new code paths. The causal masking bug happened because forward pass configuration is a one-line difference that produces valid-looking output either way. The L19 mystery was unresolvable because evidence heads, hidden state caches, and result files weren&#8217;t versioned — when something gets retrained, the old version vanishes.</p>
+
+
+
+<p>After this week, we established rules: evidence head weights get timestamped filenames, never overwritten. Experiment results go to timestamped directories. Git commits happen before and after every significant run. And Claude Code operates under explicit guardrails (a CLAUDE.md file) that constrain its tendency toward autonomous refactoring.</p>
+
+
+
+<p>The deeper lesson: AI coding assistants are extraordinarily productive at building <em>new</em> code and dangerously confident about modifying <em>existing</em> code. Without very tight guardrails, Claude Code would race ahead &#8212; and eventually start thrashing &#8212; as it tried to solve the wrong problem. For this project, that means hard rules about not editing code created by a plan without discussion and revisiting the plan. We stole a page from the Claude Code dev team &#8212; stop, discuss, don&#8217;t plunge ahead. </p>
+
+
+
+<p>Stepping back and taking stock, we realized it was time to get rid of all the technical debt. A week was spent refactoring code, getting rid of dead code and files, and generally our house in order.  With that behind us and our working procedures strengthened, we were ready to proceed.</p>
+
+
+
+<p><em>Next: quantization experiments reveal a surprising result — coarser weights, same accuracy, and a sharp cliff where safety breaks.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/the-suppression-saga/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">The Suppression Saga</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/the-quantization-surprise/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">The Quantization Surprise</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

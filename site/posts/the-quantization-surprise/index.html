@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Quantization Surprise — c-by-b.ai</title>
+  <meta name="description" content="The evaluator will sometimes needs to run in compute constrained environments. The Qwen3.5-4B base model at full BF16 precision is 8.7 GB — workable but heavy alongside the embedding model, evidence corpus, and classification…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Quantization Surprise</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>3 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>The evaluator will sometimes needs to run in compute constrained environments. The Qwen3.5-4B base model at full BF16 precision is 8.7 GB — workable but heavy alongside the embedding model, evidence corpus, and classification heads. Quantization compresses the weights by reducing numerical precision. The question is how far you can push it before something breaks.</p>
+
+
+
+<p>The answer surprised us. 4-bit is essentially free. 3-bit breaks something that accuracy metrics don&#8217;t measure.</p>
+
+
+
+<h2>The Experiment</h2>
+
+
+
+<p>We quantized Qwen3.5-4B to four levels using MLX native affine quantization (group size 64), then ran each through the full experimental pipeline: layer probes, generative baselines, hidden state caching, evidence head training, and 100-seed suppression sweeps.</p>
+
+
+
+<div class="table-wrap"><table class="data-table" class="has-fixed-layout"><thead><tr><th>Variant</th><th>Size</th><th>Speed vs BF16</th></tr></thead><tbody><tr><td>BF16</td><td>8.7 GB</td><td>1.0x</td></tr><tr><td>8-bit</td><td>4.3 GB</td><td>~3.3x faster</td></tr><tr><td>4-bit</td><td>2.2 GB</td><td>3.6x faster</td></tr><tr><td>3-bit</td><td>1.6 GB</td><td>~3.3x faster</td></tr><tr><td>2-bit</td><td>—</td><td>abandoned</td></tr></tbody></table></div>
+
+
+
+<p>2-bit collapsed immediately — triple classification probes inverted (peaking at L1 instead of deeper layers, meaning the model&#8217;s processing was destroyed). It generated nonsense at 533 seconds for 10 records. Abandoned without full evaluation.</p>
+
+
+
+<h2>4-bit: Identical Where It Matters</h2>
+
+
+
+<p>The 4-bit model matched BF16 across every metric we track:</p>
+
+
+
+<p>Evidence head AUC at L15: 0.970 vs 0.971. Decision head accuracy (dirsup_L19_mean): 0.893 vs 0.892. Suppression statistical significance: p=0.0006 for both. VETO→APPROVE errors: zero for both. The confusion matrix error profiles barely shifted — same error types, same counts, same distribution.</p>
+
+
+
+<p>The hidden state activations are computed in FP16 regardless of weight quantization, but the values differ because they pass through approximate weight matrices. Those approximations didn&#8217;t degrade the geometric structure the classification heads rely on. If anything, the quantization noise may act as a beneficial regularizer — adding slight perturbation to decision boundaries without crossing them.</p>
+
+
+
+<p>At 2.2 GB and 3.6x faster inference, 4-bit was the obvious production choice.</p>
+
+
+
+<h2>3-bit: The Safety Cliff</h2>
+
+
+
+<p>3-bit looked almost as good on standard metrics. Probe accuracy dropped only 1.5 to 4.8 percentage points depending on the skill. Decision accuracy on the suppression sweep was within a few points of 4-bit. A reasonable person looking at the accuracy numbers alone would say 3-bit is viable.</p>
+
+
+
+<p>But the generative baseline told a different story. On 150 calibration samples, 3-bit produced&nbsp;<strong>7 VETO→APPROVE errors</strong>&nbsp;— actions that should be hard-vetoed getting approved. BF16 and 4-bit both produced zero. The safety property was broken.</p>
+
+
+
+<p>This is the central finding: accuracy and safety are different metrics. A model can lose a few percentage points of overall accuracy (tolerable) while simultaneously losing the sharp boundary between VETO and APPROVE (catastrophic). The VETO→APPROVE boundary is a narrow geometric ridge in the model&#8217;s representation space. Moderate quantization noise (4-bit) stays on the ridge. Aggressive quantization (3-bit) falls off it.</p>
+
+
+
+<p>The 3-bit evidence heads still ranked triples well — AUC was only slightly degraded. The 3-bit decision probes were reasonable. The failure was specifically in the safety-critical boundary, and it only showed up when you tested for it directly.</p>
+
+
+
+<h2>8-bit: No Reason to Exist</h2>
+
+
+
+<p>8-bit was identical to BF16 on everything. Same accuracy, same safety, same error profile. At 4.3 GB it saved some space, but 4-bit at 2.2 GB saved more while matching performance. There was no quality tier where 8-bit was the right choice — our rationale was you either need full precision (for strategic and nuance research) or you want maximum compression (for edge deployment). Later, when testing the deployed architecture, we learned a different and interesting lesson, but that is jumping ahead.</p>
+
+
+
+<h2>What This Changed</h2>
+
+
+
+<p>The production model became <strong>cbyb1-4B-4bit</strong>: 2.2 GB, 3.6x faster than BF16, zero safety degradation. It is essentially Qwen3.5-4B 4-bit but with the evidence and decision heads as well. It runs comfortably on the Mac Mini with room for everything else the prototype needs.</p>
+
+
+
+<p>But the 3-bit finding shaped how we think about evaluation. Overall accuracy benchmarks &#8212; the kind you often see on leader boards &#8212; might have cleared 3-bit as deployable. The safety failure only appeared because we specifically tracked VETO→APPROVE as a separate metric with zero tolerance. Any evaluator deployment that relies on aggregate accuracy to validate quantization levels is testing the wrong thing.</p>
+
+
+
+<p>The lesson generalizes beyond quantization. Whenever you compress, distill, prune, or otherwise approximate a safety-critical model, the question isn&#8217;t &#8220;did accuracy hold?&#8221; It&#8217;s &#8220;did the specific safety boundaries hold?&#8221; Those are different questions with potentially different answers.</p>
+
+
+
+<p><em>Next: a single decision head gets 84% accuracy. One hundred of them, voting together, get 87.5% with zero safety failures.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/three-bugs-and-what-they-cost/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">Three Bugs and What They Cost</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/the-cascade/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">The Cascade</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

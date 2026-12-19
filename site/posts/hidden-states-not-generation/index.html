@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden States, Not Generation — c-by-b.ai</title>
+  <meta name="description" content="The evidence F1 ceiling said: stop trying to make the model generate the right answer. Start reading the answer from what it already knows. This post covers the architectural pivot — freezing the base model entirely and training…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">Hidden States, Not Generation</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>The evidence F1 ceiling said: stop trying to make the model&nbsp;<em>generate</em>&nbsp;the right answer. Start&nbsp;<em>reading</em>&nbsp;the answer from what it already knows. This post covers the architectural pivot — freezing the base model entirely and training lightweight classification heads on its internal representations.</p>
+
+
+
+<h2>The Idea</h2>
+
+
+
+<p>A transformer processes a prompt token by token, building up hidden state vectors at each layer. By the time it reaches the final layers, those vectors encode the model&#8217;s &#8220;understanding&#8221; of the input — including, as our probes showed, which evidence triples are relevant and what decision to make. Autoregressive generation then converts those rich internal representations into a sequence of output tokens, and that conversion is where information gets lost.</p>
+
+
+
+<p>The alternative: skip generation. Run the prompt through the frozen model, extract hidden state vectors at specific layers, and train small classifiers to read them directly. The base model becomes a feature extractor. All the learning happens in the heads.</p>
+
+
+
+<p>This keeps the evaluator small and fast — the base model weights are never modified, so quantization and inference optimizations apply unchanged. The heads are tiny: a few thousand parameters each, training in minutes on a laptop.</p>
+
+
+
+<h2>Six Investigations Before Writing Code</h2>
+
+
+
+<p>Before building anything, we ran six technical investigations to resolve unknowns.</p>
+
+
+
+<p><strong>Tokenization mechanics.</strong>&nbsp;Evidence triples appear as lines in a JSON prompt. To train a per-triple evidence head, we need to know exactly which token positions correspond to which triple. The Qwen3.5 BPE tokenizer merges punctuation with following newlines —&nbsp;<code>}\n</code>&nbsp;becomes a single token (ID 532),&nbsp;<code>.\n</code>&nbsp;becomes another (624). Splitting on newlines and re-tokenizing produces wrong token IDs. We built an incremental tokenization approach that reconstructs each line with its boundary character, validated at 100% match rate across all 1,715 training packages.</p>
+
+
+
+<p><strong>Memory profiling.</strong> Caching per-token hidden states at FP16 for all training examples: 17.7 GB on disk. Feasible. Forward pass for the full dataset: about an hour. The heavy tail of long documents (38 samples over 10K tokens) was handled by truncation at 8,192 tokens (something we later learned was a <em>bad idea</em>).</p>
+
+
+
+<p><strong>Evidence label quality.</strong>&nbsp;Are binary cited/not-cited labels viable? The training data has clear signal — Opus&#8217;s citations are consistent enough that a head can learn them. But the class imbalance is severe: roughly 7% of triples in each package are cited. This means the head needs to be evaluated on ranking metrics (AUC) rather than just accuracy.</p>
+
+
+
+<p><strong>Layer selection.</strong>&nbsp;Probes on Qwen3.5-4B showed evidence signal peaking around L15 and decision signal peaking around L19. Both are full attention layers (Qwen3.5 alternates linear and full attention, with full attention every fourth layer at L3, L7, L11, L15, L19, L23, L27, L31). Full attention layers are where cross-sequence information gets consolidated — they&#8217;re the natural tap points.</p>
+
+
+
+<h2>Two Heads</h2>
+
+
+
+<p>The&nbsp;<strong>evidence head</strong>&nbsp;is a binary classifier that reads each triple&#8217;s token span at L15. For each triple in the evidence package, it takes the hidden state vectors across that triple&#8217;s tokens, pools them, and predicts cited or not-cited. Architecture: attention-pooled MLP (the attention pooling lets it weight tokens within a span before the classification layers). Result: AUC 0.971 — near-perfect ranking of which triples matter.</p>
+
+
+
+<p>The&nbsp;<strong>decision head</strong>&nbsp;is a 3-class classifier that reads a single vector at L19: the last token position. In a causal language model, the last token has attended to everything before it — it&#8217;s the model&#8217;s most informed position. Architecture: MLP (2560→256→3, GELU activation, dropout). No attention pooling needed since it&#8217;s operating on one vector, not a span. Initial result: ~84% accuracy.</p>
+
+
+
+<h2>Why These Layers</h2>
+
+
+
+<p>The model processes the prompt in stages. Early layers handle syntax and basic semantics. By L15 (a full attention layer in the middle of the network), the model has consolidated enough cross-triple information to distinguish relevant from irrelevant evidence. By L19 (the next full attention layer), it has integrated that evidence assessment into a decision representation.</p>
+
+
+
+<p>We&#8217;re reading the model&#8217;s processing at two natural checkpoints: &#8220;which evidence matters&#8221; and &#8220;what should we decide.&#8221; The four-layer gap between them is where the model converts evidence assessment into decision logic — and we don&#8217;t need to understand that conversion, only to tap the inputs and outputs.</p>
+
+
+
+<h2>What This Bought Us</h2>
+
+
+
+<p>The evidence head achieved AUC 0.971 on the same task where generative citation hit F1 0.50. The discrimination signal was always there; we just needed a different way to extract it. The decision head started at 84% accuracy — room to improve, but already competitive with zero-shot generation from models many times larger.</p>
+
+
+
+<p>Training time for both heads combined: minutes, not hours. No base model weights modified. The evaluator model could still be quantized, optimized, and deployed unchanged — the heads ride alongside it as separate tiny weight files.</p>
+
+
+
+<p><em>Next: we had a working architecture. Naturally, we tried to make it better by feeding evidence scores back into the model. Every attempt failed in instructive ways.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/the-evidence-f1-ceiling/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">The Evidence F1 Ceiling</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/the-suppression-saga/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">The Suppression Saga</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

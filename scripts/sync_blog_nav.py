@@ -3,11 +3,11 @@
 
 Reads:
     site/threads.json  (major research threads shown as cards on site/index.html)
-    site/posts.json    (ordered oldest -> newest, each tagged with "thread")
+    site/posts.json    (ordered oldest -> newest within each thread, tagged with "thread")
 
 Generates / updates:
-    site/index.html                          (program home: 3 thread cards + recent notes)
-    site/threads/<slug>/index.html           (dedicated home page per research thread)
+    site/index.html                          (program home: 3 thread cards + 5 most recent notes)
+    site/threads/<slug>/index.html           (dedicated home page per thread + optional overview)
     site/posts/<slug>/index.html             (per-thread prev/next nav between markers)
 
 Usage:
@@ -26,12 +26,21 @@ SITE_DIR = ROOT / "site"
 THREADS_JSON = SITE_DIR / "threads.json"
 POSTS_JSON = SITE_DIR / "posts.json"
 INDEX_HTML = SITE_DIR / "index.html"
-CSS_VERSION = "3"
+CSS_VERSION = "4"
+RECENT_LIMIT = 5
 
 NAV_PATTERN = re.compile(
     r"<!-- POST_NAV_START -->.*?<!-- POST_NAV_END -->",
     flags=re.DOTALL,
 )
+
+
+def render_head_extras(prefix: str) -> str:
+    return (
+        f'  <link rel="icon" type="image/png" href="{prefix}gallery/favicons/favicon.png">\n'
+        f'  <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_VERSION}">\n'
+        '  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>'
+    )
 
 
 def render_header(threads: list[dict], prefix: str) -> str:
@@ -44,7 +53,7 @@ def render_header(threads: list[dict], prefix: str) -> str:
     nav_inner = "\n        ".join(links)
     return f"""  <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="{prefix}index.html">c-by-b<span>.ai</span></a>
+      <a class="site-brand" href="{prefix}index.html"><img class="site-brand-logo" src="{prefix}gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
       <nav class="site-nav" aria-label="Site navigation">
         {nav_inner}
       </nav>
@@ -54,8 +63,8 @@ def render_header(threads: list[dict], prefix: str) -> str:
 
 def render_footer() -> str:
     return """  <footer class="site-footer">
-    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
-    <span>Static HTML &middot; No tracking scripts &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
+    <span>Nathan Meyer &middot; c-by-b.ai &mdash; Constraint-by-Balance &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></span>
+    <span>Static HTML &middot; No personal data collected &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
   </footer>"""
 
 
@@ -105,9 +114,10 @@ def render_program_home(threads: list[dict], posts: list[dict]) -> str:
         )
     cards_html = "\n".join(card_blocks)
 
+    recent_posts = sorted(posts, key=lambda p: p["date"], reverse=True)[:RECENT_LIMIT]
     recent_items = "\n".join(
         render_post_card(p, "", thread_by_slug[p["thread"]]["short_title"])
-        for p in reversed(posts)
+        for p in recent_posts
     )
 
     return f"""<!DOCTYPE html>
@@ -117,7 +127,7 @@ def render_program_home(threads: list[dict], posts: list[dict]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>c-by-b.ai — Constraint-by-Balance Research</title>
   <meta name="description" content="Independent research under the Constraint-by-Balance theme: agent control architectures, Concept Spectroscopy, and The Cube.">
-  <link rel="stylesheet" href="assets/blog.css?v={CSS_VERSION}">
+{render_head_extras("")}
 </head>
 <body>
 {render_header(threads, "")}
@@ -136,7 +146,7 @@ def render_program_home(threads: list[dict], posts: list[dict]) -> str:
     </section>
 
     <section class="latest-section" aria-label="Recent notes">
-      <p class="section-label">Recent Notes</p>
+      <p class="section-label">Recent Notes (Latest {len(recent_posts)} of {len(posts)})</p>
       <ul class="post-list">
 {recent_items}
       </ul>
@@ -152,27 +162,29 @@ def render_program_home(threads: list[dict], posts: list[dict]) -> str:
 def render_thread_home(threads: list[dict], thread: dict, thread_posts: list[dict]) -> str:
     prefix = "../../"
     accent = html.escape(thread["accent"])
+
+    overview_html = ""
+    frag_rel = thread.get("overview_fragment")
+    if frag_rel:
+        frag_path = SITE_DIR / frag_rel
+        if frag_path.exists():
+            overview_html = frag_path.read_text(encoding="utf-8").rstrip() + "\n\n"
+
     if thread_posts:
         list_html = "\n".join(
             render_post_card(p, prefix, p["series"]) for p in thread_posts
         )
         content_html = f"""    <section aria-label="Notes in this thread">
-      <p class="section-label">Notes in this thread (reading order)</p>
+      <p class="section-label">Notes in this thread ({len(thread_posts)}, reading order)</p>
       <ul class="post-list">
 {list_html}
       </ul>
     </section>"""
     else:
-        if thread["slug"] == "c-by-b-agent":
-            empty_msg = (
-                "Earlier posts on the C-by-B agent control architecture currently live on "
-                "WordPress and are being migrated into this clean HTML archive."
-            )
-        else:
-            empty_msg = (
-                "Write-ups for this thread are forthcoming. In the meantime, the Concept "
-                "Spectroscopy notes cover the work that motivated building a wider observatory."
-            )
+        empty_msg = (
+            "Write-ups for this thread are forthcoming. In the meantime, the Concept "
+            "Spectroscopy notes cover the work that motivated building a wider observatory."
+        )
         content_html = f"""    <section class="empty-thread" aria-label="Thread status">
       <p><strong>{html.escape(thread["status"])}</strong></p>
       <p>{html.escape(empty_msg)}</p>
@@ -186,7 +198,7 @@ def render_thread_home(threads: list[dict], thread: dict, thread_posts: list[dic
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(thread["title"])} — c-by-b.ai</title>
   <meta name="description" content="{html.escape(thread["tagline"])}">
-  <link rel="stylesheet" href="../../assets/blog.css?v={CSS_VERSION}">
+{render_head_extras(prefix)}
 </head>
 <body>
 {render_header(threads, prefix)}
@@ -199,7 +211,7 @@ def render_thread_home(threads: list[dict], thread: dict, thread_posts: list[dic
       <p>{html.escape(thread["intro"])}</p>
     </section>
 
-{content_html}
+{overview_html}{content_html}
   </main>
 
 {render_footer()}
@@ -263,7 +275,7 @@ def main() -> None:
 
     # 1. Program home
     INDEX_HTML.write_text(render_program_home(threads, posts), encoding="utf-8")
-    print(f"Wrote {INDEX_HTML.relative_to(ROOT)} ({len(threads)} threads, {len(posts)} posts)")
+    print(f"Wrote {INDEX_HTML.relative_to(ROOT)} ({len(threads)} threads, {len(posts)} total posts)")
 
     # 2. Thread home pages
     for t in threads:

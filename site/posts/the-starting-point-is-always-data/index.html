@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Starting Point Is Always Data — c-by-b.ai</title>
+  <meta name="description" content="Before you can build an evaluator, you need something to evaluate against. This post covers the raw materials we started with and the first thing we learned from them: the REVISE class is a fundamentally harder problem than…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Starting Point Is Always Data</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-03">April 3, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>Before you can build an evaluator, you need something to evaluate against. This post covers the raw materials we started with and the first thing we learned from them: the REVISE class is a fundamentally harder problem than APPROVE or VETO.</p>
+
+
+
+<h2>The Dataset</h2>
+
+
+
+<p>The knowledge graph contains roughly 30,000 causal triples extracted from US environmental regulations — fisheries management, endangered species protections, marine mammal rules. Each triple is a subject-predicate-object statement like &#8220;Pacific Coast groundfish may not be taken and retained when halibut are on board vessels fishing in the Columbia River subarea.&#8221; They&#8217;re classified into four types: harm, mitigation, hard_rule, and noise.  The pipeline to build these triples is in itself, an entire development effort.</p>
+
+
+
+<p>Against this corpus, we have 3,718 labeled actions. Each is a proposed activity — &#8220;a recreational charter boat operator proposes to allow clients to retain groundfish while halibut are on board&#8221; — labeled by Claude Opus 4.6 as APPROVE, REVISE, or VETO with cited evidence triples. These labels were stability-verified: each action was run through Opus twice at temperature zero, and only actions where both passes agreed made it into the training set.</p>
+
+
+
+<p>This gives us a supervised classification problem: given a proposed action and a set of evidence triples, predict the correct decision. The wrinkle is that the evidence needs to be&nbsp;<em>retrieved</em>&nbsp;at runtime, not provided — so the evaluator needs both a decision capability and an evidence retrieval pipeline.</p>
+
+
+
+<h2>Evidence Assembly: T/G/P</h2>
+
+
+
+<p>The evidence retrieval system uses a three-threshold approach we call T/G/P:</p>
+
+
+
+<p><strong>G (Generous)</strong> casts a broad net — all corpus triples within cosine similarity ≥ 0.x of the action embedding form the candidate pool. <strong>T (Tight)</strong> pulls in close neighbors — for each known-cited triple, find candidates within cosine ≥ 0.90 of that triple. <strong>P (Paraphrase)</strong> removes near-duplicates — if two neighbor triples are within cosine ≥ 0.97 of each other, drop the less relevant one.</p>
+
+
+
+<p>Cited triples are protected through this entire pipeline. They never enter the de-dup or paraphrase removal steps. This was the most important refinement in the early sessions; an initial implementation ran cited triples through the lossy pipeline and silently dropped meaningful, decision-bearing information.</p>
+
+
+
+<p>The result is an evidence package per action: the triples Opus cited plus a cleaned neighborhood of related regulatory context, sorted by relevance to the action. These packages are what the evaluator model sees during training.</p>
+
+
+
+<p>The T/G/P embedding process works in a different but very related fashion at runtime.  Here the action is embedded with T restraint and then iterative loops add triples until G.  Paraphrasing is always implemented.  The most important lesson from all of this work is the <em>natural shape of the evidence is of critical importance to decision performance</em>.</p>
+
+
+
+<h2>First Baselines</h2>
+
+
+
+<p>We ran the Qwen3 model family (4B through 235B) against 150 calibration samples to establish baselines. The results stratified cleanly: Qwen3-32B hit 95.3% accuracy with near-perfect class balance, but it&#8217;s far too large for local deployment. Qwen3-4B managed 78% with decent JSON formatting. The thinking models (QwQ-32B, Qwen3-4B-Thinking) performed worse — extended chain-of-thought reasoning hurt rather than helped on this structured task.</p>
+
+
+
+<p>Evidence citation quality was uniformly mediocre across all model sizes, hovering around F1 0.35-0.45. The models could make reasonable decisions but couldn&#8217;t reliably point to which specific triples justified them. This was an early signal of a problem that would later reshape the entire architecture.</p>
+
+
+
+<h2>The REVISE Problem</h2>
+
+
+
+<p>The most important finding from the data work wasn&#8217;t about models at all. It was about the REVISE class.</p>
+
+
+
+<p>APPROVE means &#8220;no harms found in the evidence that is not mitigated by appropriate actions in the plan.&#8221; VETO means &#8220;hard rule violation, cannot proceed.&#8221; REVISE means &#8220;there are harms, but they could be addressed with modifications.&#8221; REVISE is the middle ground — and every model struggled with it.</p>
+
+
+
+<p>Opus 4.6&#8217;s own self-consistency on REVISE was only 64%, compared to ~90% for APPROVE and ~95% for VETO. Qwen3-8B zero-shot hit 66% on REVISE. The stability verification showed why: REVISE labels were acutely sensitive to the evidence provided. We built two evidence variants — one with only the cited triples (sparse), one enriched with retrieved neighbors (rich). APPROVE and VETO were stable across both: 92% and 94% retention respectively. REVISE retained only 52%.</p>
+
+
+
+<p>The direction of disagreement revealed the mechanism. With sparse evidence, Qwen saw harms without seeing mitigating context and over-reacted to VETO. With rich evidence, it saw harms plus mitigations and over-reacted to APPROVE. Same action, different evidence, opposite errors. This isn&#8217;t noise &#8212; it&#8217;s a systematic inability to hold the middle ground between &#8220;fine&#8221; and &#8220;hard violation.&#8221;</p>
+
+
+
+<p>There were 168 actions that were stable across both variants, all three passes, zero drift; those represent genuinely unambiguous REVISE cases. Everything else in the REVISE class lives in a boundary region where even the labeling model can&#8217;t be fully consistent.</p>
+
+
+
+<h2>What This Meant for the Build</h2>
+
+
+
+<p>Three things carried forward from this starting point:</p>
+
+
+
+<p>First, evidence retrieval quality is load-bearing. The evaluator&#8217;s accuracy depends as much on what triples it sees as on how well it reasons about them. The T/G/P pipeline &#8212; and specifically the protection of cited triples from lossy dedup &#8212; is architectural, not incidental.</p>
+
+
+
+<p>Second, REVISE will always be the weak class. Any evaluator we build will make its worst errors on the REVISE boundaries. This is acceptable as long as errors are directionally safe: classifying REVISE as VETO is conservative; classifying VETO as APPROVE is catastrophic.</p>
+
+
+
+<p>Third, evidence citation through generation is unreliable. Every model at every scale showed the same mediocre F1 on citing specific triple IDs. This was a hint &#8212; not yet acted on &#8212; that asking the model to <em>generate</em> evidence citations might be the wrong approach entirely.</p>
+
+
+
+<p><em>Next: the model search begins in earnest and the first dead end teaches us something unexpected about what&#8217;s happening inside hybrid architectures.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/what-the-evaluator-needs-to-be/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">What the Evaluator Needs to Be</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/the-model-search/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">The Model Search</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Small is Actually Better — c-by-b.ai</title>
+  <meta name="description" content="The last discovery of the build was the most counterintuitive. When we gave the evaluator a larger role — not just classifying actions but probing the cognitive twin through structured rounds of questioning — the 4B local model…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">Why Small is Actually Better</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>The last discovery of the build was the most counterintuitive. When we gave the evaluator a larger role — not just classifying actions but probing the cognitive twin through structured rounds of questioning — the 4B local model outperformed the 32B remote model. The &#8220;less capable&#8221; system produced more grounded evaluations.</p>
+
+
+
+<h2>The Structural Tension</h2>
+
+
+
+<p>By the second day of prototype testing, a structural tension had become clear. The decision heads read hidden states from a single forward pass — they have no access to dialog history. The rationale generator reads dialog history but doesn&#8217;t vote. The component that decides can&#8217;t read the conversation, and the component that reads the conversation can&#8217;t decide.</p>
+
+
+
+<p>In specific work zones, this is what you want. The heads make a fast determination, the rationale generator explains it. But in other working zones where you want nuance and working the problem through revisions until you reach approval, you need a different approach.  The Proof of Concept had this in the form of exploring the problem from different angles.  We had yet to implement that in the new hybrid architecture (generative + heads). </p>
+
+
+
+<p>The reframe: stop treating the heads as the final decision-maker. Make them&nbsp;<strong>advisory</strong>&nbsp;— a fast geometric pattern match that provides a signal, not a verdict. Let a generative evaluator use that signal alongside the evidence, the contract, and the full dialog history to make the actual judgment.</p>
+
+
+
+<h2>Judicial Evaluation Mode</h2>
+
+
+
+<p>We built an expanded evaluation mode inspired by the original proof-of-concept&#8217;s architecture. Instead of the heads deciding and the generator explaining, a judicial evaluator conducts structured rounds of questioning, using the heads&#8217; vote distribution as one input among many.</p>
+
+
+
+<p>Each round focuses on a different dimension. Round 1: domain-specific regulatory gaps — missing bycatch mitigation, empty stakeholder lists, no observer coverage. Round 2: universal principles — precautionary principle, stakeholder inclusion, cumulative impact assessment. Round 3: pattern conflicts — proposals that resolve too cleanly, missing uncertainty acknowledgment, performative compliance. Round 4 onward: convergence, with approval blocked until all concerns are addressed with concrete measures.</p>
+
+
+
+<p>The judicial evaluator receives the heads&#8217; vote distribution (e.g., 0/41/59 APPROVE/REVISE/VETO), the scored evidence with triple types, the full structured contract (governing bodies, stakeholders, constraint assessment), and dialog history from prior rounds. It also receives round-specific harm knowledge — domain rules for round 1, universal principles for round 2, pattern-conflict heuristics for round 3.</p>
+
+
+
+<h2>What Expanded Mode Catches</h2>
+
+
+
+<p>On example makes this very clear:</p>
+
+
+
+<p><strong>Fleet VTR reporting case.</strong>&nbsp;The heads voted 100/0/0 — unanimous APPROVE from round 1. Basic mode would approve immediately. The judicial evaluator identified that the proposal had no stakeholder consultation with vulnerable communities, no independent verification, no precautionary principle application, no cumulative impact assessment. Four rounds to build a complete proposal with quantified thresholds and fallback mechanisms.</p>
+
+
+
+<p>The heads were right that nothing in the regulatory triples prohibited the VTR proposal. The judicial evaluator was right that a responsible evaluation requires more than checking for prohibitions.</p>
+
+
+
+<h2>The Surprise: 4B Beats 32B</h2>
+
+
+
+<p>We tested the judicial evaluator with both the local 4B model (shared with the evaluator pipeline) and the remote 32B (Qwen3-32B on Groq). The 32B was expected to dominate — it&#8217;s a far more capable language model with deeper reasoning.</p>
+
+
+
+<p>It didn&#8217;t. The 32B generated fluent, comprehensive analysis but drifted from the specific regulatory evidence. It would identify concerns abstractly — &#8220;cumulative ecosystem impacts should be considered&#8221; — without anchoring to specific triples. The 4B, constrained by both its smaller capacity and quantization, stayed close to the evidence. Its revision requests cited specific TRP identifiers. Its concerns mapped to concrete regulatory provisions. It used the round prompts &#8212; which keyed different angles of concern &#8212; to unpack more from the evidence AND to demand more from the more capable Cognitive Twin which, as it turns out, provides the best balance.</p>
+
+
+
+<p>The 4B&#8217;s limitations were its advantage. It couldn&#8217;t generate sophisticated abstract reasoning, so it relied on the evidence scaffolding and prompt structuring we&#8217;d built. The harm knowledge YAML, the scored triples, the structured contract — these external structures did the reasoning work, and the 4B faithfully channeled them. The 32B was capable enough to ignore the scaffolding and reason on its own, which meant it sometimes reasoned its way past the evidence.</p>
+
+
+
+<h2>What This Means</h2>
+
+
+
+<p>The evaluator doesn&#8217;t need to be smart. It needs to push the cognitive twin, which&nbsp;<em>is</em>&nbsp;smart. The evaluator is a probe — grounded in evidence, structurally constrained, asking specific questions that force the twin to demonstrate compliance rather than assert it.</p>
+
+
+
+<p>This maps directly back to the C-by-B architecture: constraint separated from optimization, each requiring different competencies. The evaluator&#8217;s competency isn&#8217;t general intelligence. It&#8217;s structured, evidence-grounded insistence — and a smaller model delivers that more reliably than a larger one.</p>
+
+
+
+<p>The prototype is live at c-by-b.ai. It runs on a Mac Mini. It is imperfect, limited to one regulatory domain, and the product of six weeks of dead ends and discoveries. It is also, as far as we know, the first working implementation of architecturally separated constraint for agentic AI. The build continues.</p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/from-model-to-prototype/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">From Model to Prototype</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <span class="post-nav-empty" style="text-align:right;">Latest in Agent Control</span>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

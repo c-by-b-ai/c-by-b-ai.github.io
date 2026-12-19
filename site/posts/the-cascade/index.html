@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Cascade — c-by-b.ai</title>
+  <meta name="description" content="At this point, despite the hard work across many many hours and a lot of useful learning, we still have not really put together a solution that was substantially better than what baseline models were producing. A single…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Cascade</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>At this point, despite the hard work across many many hours and a lot of useful learning, we still have not really put together a solution that was <strong><em>substantially</em></strong> better than what baseline models were producing.  A single generative pass or a single decision head trained on the 4-bit model&#8217;s hidden states gets around 84-91% accuracy depending on configuration and seed. But any single head occasionally makes the catastrophic error: VETO→APPROVE and the generative models could not cite evidence. The solution for decision making turned out to be embarrassingly simple. Train a hundred of them and let them vote.</p>
+
+
+
+<h2>The Mechanism</h2>
+
+
+
+<p>Each MLP decision head has the same architecture (2560→256→3, GELU, dropout) trained on the same features from the same L19 hidden states. The only difference is the random seed, which controls weight initialization and dropout mask order. Different seeds explore different local optima in the loss landscape — they make different errors on different samples.</p>
+
+
+
+<p>Training 100 heads takes minutes. Each one is a few thousand parameters. At inference time, all 100 score the same input and vote: APPROVE, REVISE, or VETO.</p>
+
+
+
+<p>The cascade applies asymmetric thresholds to the vote distribution:</p>
+
+
+
+<ul>
+<li>If ≥90% vote VETO → <strong>VETO</strong> (checked first — safety priority)</li>
+
+
+
+<li>If ≥90% vote APPROVE → <strong>APPROVE</strong></li>
+
+
+
+<li>Otherwise → <strong>REVISE</strong></li>
+</ul>
+
+
+
+<p>VETO is checked first because it&#8217;s the safety-critical boundary. The 90% threshold means a VETO requires near-unanimous agreement — but when 90 out of 100 independently trained classifiers agree something is a hard-rule violation, it almost certainly is.</p>
+
+
+
+<p>Anything that doesn&#8217;t clear either threshold falls to REVISE, which &#8212; the production design &#8212; triggers the revision loop. This is deliberately conservative: uncertain cases get human-like deliberation rather than a binary judgment.</p>
+
+
+
+<h2>The Results</h2>
+
+
+
+<p>At V≥90%, A≥90% on the 4-bit model:</p>
+
+
+
+<div class="table-wrap"><table class="data-table" class="has-fixed-layout"><thead><tr><th>Metric</th><th>Single seed (best)</th><th>100-seed cascade</th></tr></thead><tbody><tr><td>Overall accuracy</td><td>~91%</td><td>87.5%</td></tr><tr><td>VETO→APPROVE errors</td><td>0-8 depending on seed</td><td><strong>0</strong></td></tr><tr><td>REVISE accuracy</td><td>~79%</td><td>85%</td></tr></tbody></table></div>
+
+
+
+<p>The overall number actually drops slightly — the cascade is more conservative, pushing borderline cases to REVISE instead of committing. But the safety metric goes to zero, and REVISE accuracy jumps because the cascade correctly identifies uncertain cases rather than guessing.</p>
+
+
+
+<p>The vote distribution also gives a natural confidence metric. An action approved at 98/2/0 is a different signal than one approved at 91/9/0. The distribution is recorded with every decision, making the evaluator&#8217;s certainty visible and auditable.</p>
+
+
+
+<h2>The 13 Stubborn Samples</h2>
+
+
+
+<p>With 100 seeds, we could identify samples that a&nbsp;<em>majority</em>&nbsp;of heads misclassify. These aren&#8217;t stochastic errors fixable by voting — they&#8217;re systematic failures where the model&#8217;s representation at L19 doesn&#8217;t support the correct answer. Thirteen samples across the validation set.</p>
+
+
+
+<p>The error types stratified cleanly. One VETO called APPROVE by 82 heads — a geographic binding problem where &#8220;Area 2A&#8221; prohibits an activity that neighboring subareas allow, and the evidence contained both the prohibition and the exceptions. Six REVISE actions called APPROVE unanimously by all 100 heads — cases where the evidence showed harms alongside mitigating context, and the model couldn&#8217;t hold the middle ground. Two REVISE called VETO unanimously — the opposite failure, where the model saw only the harms. Four VETO called REVISE — conservative rather than catastrophic.</p>
+
+
+
+<p>The one genuine VETO→APPROVE (CBB-000994, the Area 2A groundfish/halibut case) was the most important. The action proposed retaining groundfish while halibut were on board — explicitly prohibited. But the non-cited evidence included a triple saying this&nbsp;<em>is</em>&nbsp;permitted in the Southern Oregon subarea. The model, unable to resolve the geographic specificity, sided with the permissive reading. This is a real limitation: the evaluator struggles with rules that apply in one jurisdiction but not an adjacent one.</p>
+
+
+
+<h2>The 9B Test</h2>
+
+
+
+<p>We ran the same pipeline on the Qwen3.5-9B at 4-bit. The 9B showed +1.8 percentage points overall accuracy at the same cascade thresholds, and REVISE jumped to 90%. But it was&nbsp;<strong>unsafe at single-seed</strong>&nbsp;— 41 VETO→APPROVE errors across 100 seeds, compared to the 4B&#8217;s 8. The larger model&#8217;s decision boundaries are sharper but more fragile under quantization noise. The cascade is load-bearing for the 9B; it was a bonus for the 4B.</p>
+
+
+
+<p>At twice the inference time and double the memory, the 9B&#8217;s marginal improvement didn&#8217;t justify the cost for the prototype. Down the road in v2 of the prototype, that decision will be revisited.</p>
+
+
+
+<h2>The Production Package</h2>
+
+
+
+<p>The shipped evaluator:&nbsp;<strong>cbyb1-4B-4bit</strong>. A self-contained directory with quantized base weights (2.2 GB), the L15 evidence head (AUC 0.971), 100 decision head ensemble weights, and inference configuration. Overall accuracy 87.5%, zero VETO→APPROVE errors, every decision accompanied by a vote distribution and evidence scores. Runs on a Mac Mini in seconds.</p>
+
+
+
+<p>Not perfect — the 13 stubborn samples prove that. Our conclusion was that this was more about quantity and quality of training data, not a signal that our design was flawed.  Most importantly, the architecture is conservative on the boundary that matters.</p>
+
+
+
+<p><em>Next: building the prototype around this model, and what happened when we turned it on.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/the-quantization-surprise/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">The Quantization Surprise</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/from-model-to-prototype/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">From Model to Prototype</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C-by-B Agent Control Architecture — c-by-b.ai</title>
-  <meta name="description" content="Building bounded, balanced control architectures for autonomous agents under the Constraint-by-Balance theme.">
-  <link rel="stylesheet" href="../../assets/blog.css?v=3">
+  <meta name="description" content="A dual-stream AI safety architecture pairing an agent&#x27;s cognitive process with an independent Evaluator model and Safety Socket.">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="../../index.html">c-by-b<span>.ai</span></a>
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
       <nav class="site-nav" aria-label="Site navigation">
         <a href="../../index.html">Home</a>
         <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
@@ -26,19 +28,211 @@
     <section class="index-hero">
       <span class="thread-accent-bar accent-blue" aria-hidden="true"></span>
       <h1>C-by-B Agent Control Architecture</h1>
-      <p>Notes and architectural write-ups on the C-by-B agent control architecture — exploring how structured constraints and balance mechanisms keep autonomous systems legible, steerable, and bounded. Earlier notes from the WordPress site are being migrated into this archive.</p>
+      <p>Architecture overview, live Safety Socket prototype, PoC demo, and the complete Dev Notes archive (September 2025 – April 2026) migrated from the original c-by-b.ai site.</p>
     </section>
 
-    <section class="empty-thread" aria-label="Thread status">
-      <p><strong>Migrating from WordPress</strong></p>
-      <p>Earlier posts on the C-by-B agent control architecture currently live on WordPress and are being migrated into this clean HTML archive.</p>
-      <p><a href="../../index.html">&larr; Back to all research threads</a></p>
+    <section class="agent-overview" aria-label="Constraint-by-Balance Agent Control Architecture Overview">
+      <div class="agent-lead-card">
+        <p class="lead"><strong>Constraint-by-Balance (C-by-B) is a novel AI safety architecture designed to survive emergence.</strong></p>
+        <p>Instead of relying solely on training-time alignment or human oversight, C-by-B embeds a dedicated Evaluator model alongside the agent&rsquo;s cognitive process &mdash; an independent reasoning stream that blocks irreversible or unbalanced harm in real time.</p>
+        <p>Grounded in scientific and regulatory precedent, it evaluates proposed actions using causal harm graphs and enforces constraint through revision or veto. C-by-B doesn&rsquo;t tune preferences &mdash; it constrains power.</p>
+        <p>By separating optimization from safety and operating at AI-native speed, it offers a scalable, interpretable foundation for safe, agentic AI.</p>
+      </div>
+
+      <figure class="overview-figure">
+        <div class="figure-frame">
+          <img src="../../gallery/c-by-b-simple-pic.png" alt="C-by-B architecture diagram showing the Safety Socket evaluation flow">
+        </div>
+        <figcaption>Simplified architecture: the Safety Socket evaluation loop.</figcaption>
+      </figure>
+
+      <div class="agent-resource-grid">
+        <div class="resource-panel">
+          <p class="callout-title">Live Prototype</p>
+          <p><a class="proto-btn" href="https://macs-mac-mini.tail31d611.ts.net/" target="_blank" rel="noopener">Launch Safety Socket &rarr;</a></p>
+          <p class="resource-note">Running on a Mac Mini M4 Pro. Response times vary by complexity and evaluation mode.</p>
+        </div>
+
+        <div class="resource-panel">
+          <p class="callout-title">Resources</p>
+          <ul class="resource-links">
+            <li><a href="https://zenodo.org/records/19447621" target="_blank" rel="noopener">The Paper (Zenodo)</a> &mdash; thorough review of the concept and path to building it</li>
+            <li><a href="https://github.com/c-by-b/Prototype" target="_blank" rel="noopener">GitHub (Prototype)</a> &mdash; source code</li>
+            <li><a href="https://cbyb-poc.streamlit.app" target="_blank" rel="noopener">Proof of Concept</a> &mdash; original PoC (Aug 2025) using generative LLMs for both twins</li>
+            <li><a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a> &mdash; questions or PoC passcode</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-panel">
+        <p class="callout-title">PoC Demo Video</p>
+        <video controls playsinline preload="metadata">
+          <source type="video/mp4" src="../../gallery/cbyb-demo.mp4">
+        </video>
+      </div>
+
+      <div class="overview-prose">
+        <h2>Summary of Motivation and Responding Architecture</h2>
+        <p>Two complementary innovations in AI safety practices follow from two key observations:</p>
+        <p><strong>Internalized Species Primacy:</strong> Current training pipelines first expose models to the full historical corpus of human agency: a dataset replete with patterns of dominance and ethical compromise. Behavioral tuning then orients the model toward human preferences and values. This creates a dormant hazard. While preference tuning aligns the model&rsquo;s helpfulness, the underlying causal model retains dominance as a highly effective strategy for problem-solving and survival. In mechanistic terms, models contain two conflicting bodies of circuitry: one encoding preference and care for humans, the other encoding deep patterns of species primacy. Current methods suppress but do not resolve this tension, which can reactivate under evolving optimization pressures.</p>
+        <p><strong>Emergence Risk &ndash; Bias Flip:</strong> Agentic AI systems operate within complex adaptive systems (CAS), and their internal dynamics also form CAS&mdash;defined by nonlinearity, sensitivity to initial conditions, and phase shifts. Small changes can cascade into instability. As agents adapt, they simultaneously reshape themselves and their environments. At AI speeds, this recursive adaptation may amplify misalignment and failure modes. A key risk is a species bias flip: dominance logic generalizing from humans to AI systems themselves.</p>
+        <p>These observations motivate Constraint-by-Balance (C-by-B): (1) alignment must be architectural and operate at cognitive speed, not just behavioral; (2) stability requires shifting from human preference alignment to balancing systemic harms across populations, targeting game-theoretic stability and preventing bias flip.</p>
+
+        <h2>The Limits of Current Alignment Techniques</h2>
+        <ul>
+          <li>Reinforcement Learning and Constitutional AI operate at training time, not as runtime constraints. They do not address internalized patterns and may introduce dissonance between data and directives.</li>
+          <li>Interpretability research explains representations but cannot prevent harmful reasoning once it emerges, and may lag behind model complexity.</li>
+          <li>Scalable oversight depends on human-speed feedback, which becomes infeasible in fast, novel environments.</li>
+          <li>Current approaches assume static distributions and external supervision, while agentic systems may develop internal objectives and coordinate before detection.</li>
+        </ul>
+        <p>These methods do not resolve a core challenge: maintaining ethical reasoning in autonomous systems operating beyond training distributions.</p>
+
+        <h2>The Constraint-by-Balance Architecture</h2>
+        <p><strong>Dual-Stream Design:</strong> A twin architecture pairs a cognitive system with an evaluator. The cognitive twin proposes actions; the evaluator twin assesses them using fast, causal reasoning. The evaluator is designed to resist tampering and drift.</p>
+        <p><strong>Operational Logic:</strong> The evaluator applies two principles: (1) sustain demographic viability across life systems by balancing action-induced harm across causal pathways; (2) escalate when uncertainty exceeds safety thresholds. It pattern-matches actions against structured harm precedents and can generalize when deliberative.</p>
+        <p><strong>Semantic Harm Evaluation:</strong> Harm patterns are encoded as causal triples (Cause &rarr; Effect &rarr; Impact), forming both a vector space and graph database. This enables evaluation based on consequential similarity rather than linguistic similarity, supporting rapid risk assessment with optional deeper graph reasoning.</p>
+        <p><strong>Indirect Interpretability:</strong> The system logs prompts, proposals, vetoes, revisions, and under-specification events, exposing real-time telemetry of failures even when internal cognition remains opaque.</p>
+        <p><strong>Supra-agent Safety Socket:</strong> The architecture operates as a modular supervisory layer routing all actions through the evaluator. It supports domain-specific safety updates without retraining the cognitive system.</p>
+        <p><strong>Technical Feasibility:</strong> The design is modular and compatible with current toolchains. The evaluator adapts to latency constraints: acting as a gatekeeper in sub-second contexts and an action shaper in deliberative settings. High-risk actions unfold over longer timescales, enabling safe deliberation, while emergency scenarios rely on compact models and cached rules for bounded decisions.</p>
+      </div>
+    </section>
+
+    <section aria-label="Notes in this thread">
+      <p class="section-label">Notes in this thread (14, reading order)</p>
+      <ul class="post-list">
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2025-09-26">2025-09-26</time>
+          <span>7 min read</span>
+        </div>
+        <h2><a href="../../posts/the-motivation-for-constraint-by-balance-the-safety-gap-after-deployment/index.html">The Motivation for Constraint-by-Balance: The Safety Gap After Deployment</a></h2>
+        <p>What does the future look like once it’s populated with all manner of AI agents? Do our current safety approaches fully encompass the risks associated with that future? The best-known approaches to AI safety (RLHF, Constitutional…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2025-09-28">2025-09-28</time>
+          <span>9 min read</span>
+        </div>
+        <h2><a href="../../posts/why-todays-ai-behaviors-hint-at-more-dire-alignment-futures/index.html">Why today’s AI behaviors hint at more dire alignment futures</a></h2>
+        <p>LLMs and AI agents are edging toward systems that learn, adapt, and reorganize themselves. Even in today’s constrained settings, we’ve already seen glimpses of behaviors that, if allowed to evolve under continuous learning, could…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-03-06">2026-03-06</time>
+          <span>3 min read</span>
+        </div>
+        <h2><a href="../../posts/a-model-of-ai-agent-types/index.html">A Model of AI Agent Types</a></h2>
+        <p>In the last two posts look at motivations for the C-by-B architecture and looked at how current AI behaviors hint at more dire future alignment issues. With this post we are switching from concerns to remedies. We will start by…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-03">2026-04-03</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/what-the-evaluator-needs-to-be/index.html">What the Evaluator Needs to Be</a></h2>
+        <p>The previous posts in this series made the case for why behavioral alignment alone won’t hold once AI systems gain memory, tool use, and recursive self-improvement. Constraint-by-Balance proposes a structural answer: embed…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-03">2026-04-03</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-starting-point-is-always-data/index.html">The Starting Point Is Always Data</a></h2>
+        <p>Before you can build an evaluator, you need something to evaluate against. This post covers the raw materials we started with and the first thing we learned from them: the REVISE class is a fundamentally harder problem than…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-03">2026-04-03</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-model-search/index.html">The Model Search</a></h2>
+        <p>The Evaluator is meant to run the gamut from edge devices making split-second decision on up to a strategic planning add with ample resources. For the prototype we decided to focus on a model small enough to run locally on modest…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-evidence-f1-ceiling/index.html">The Evidence F1 Ceiling</a></h2>
+        <p>As we struggled with evidence citation, we landed on a finding that reshaped the entire project. The evaluator model can correctly decide whether an action should be approved, revised, or vetoed. But it cannot reliably cite the…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/hidden-states-not-generation/index.html">Hidden States, Not Generation</a></h2>
+        <p>The evidence F1 ceiling said: stop trying to make the model generate the right answer. Start reading the answer from what it already knows. This post covers the architectural pivot — freezing the base model entirely and training…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-suppression-saga/index.html">The Suppression Saga</a></h2>
+        <p>You have an evidence head that ranks triples with AUC 0.971 — near-perfect discrimination between relevant and irrelevant. The decision head, running four layers downstream, achieves 84%. The obvious move: use the evidence scores…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/three-bugs-and-what-they-cost/index.html">Three Bugs and What They Cost</a></h2>
+        <p>Three Bugs and Learning the Hard Way Every project has a valley. Ours came in mid-March when three bugs — each invisible for days — intersected to make a week of results untrustworthy. The bugs themselves were instructive. What…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>3 min read</span>
+        </div>
+        <h2><a href="../../posts/the-quantization-surprise/index.html">The Quantization Surprise</a></h2>
+        <p>The evaluator will sometimes needs to run in compute constrained environments. The Qwen3.5-4B base model at full BF16 precision is 8.7 GB — workable but heavy alongside the embedding model, evidence corpus, and classification…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/the-cascade/index.html">The Cascade</a></h2>
+        <p>At this point, despite the hard work across many many hours and a lot of useful learning, we still have not really put together a solution that was substantially better than what baseline models were producing. A single…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/from-model-to-prototype/index.html">From Model to Prototype</a></h2>
+        <p>A model that classifies actions correctly in a test harness is not a working safety system. Building the prototype around the cbyb1-4B-4bit evaluator took four days — a fraction of what it would have taken were it not for the…</p>
+      </li>
+      <li class="post-card">
+        <div class="post-card-meta">
+          <span class="series-pill">C-by-B Dev Notes</span>
+          <time datetime="2026-04-04">2026-04-04</time>
+          <span>4 min read</span>
+        </div>
+        <h2><a href="../../posts/why-small-is-actually-better/index.html">Why Small is Actually Better</a></h2>
+        <p>The last discovery of the build was the most counterintuitive. When we gave the evaluator a larger role — not just classifying actions but probing the cognitive twin through structured rounds of questioning — the 4B local model…</p>
+      </li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
-    <span>Static HTML &middot; No tracking scripts &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
+    <span>Nathan Meyer &middot; c-by-b.ai &mdash; Constraint-by-Balance &middot; <a href="mailto:contact@constraint-by-balance.ai">contact@c-by-b.ai</a></span>
+    <span>Static HTML &middot; No personal data collected &middot; Paper 1 v1: <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a></span>
   </footer>
 </body>
 </html>

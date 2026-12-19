@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Suppression Saga — c-by-b.ai</title>
+  <meta name="description" content="You have an evidence head that ranks triples with AUC 0.971 — near-perfect discrimination between relevant and irrelevant. The decision head, running four layers downstream, achieves 84%. The obvious move: use the evidence scores…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Suppression Saga</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>You have an evidence head that ranks triples with AUC 0.971 — near-perfect discrimination between relevant and irrelevant. The decision head, running four layers downstream, achieves 84%. The obvious move: use the evidence scores to help the decision head. Suppress irrelevant triples, amplify relevant ones, give the decision head cleaner input.</p>
+
+
+
+<p>We tried this five different ways. Every one failed or showed negligible improvement. The failures taught us more about how the model works than the successes did.</p>
+
+
+
+<h2>Attempt 1: Soft Masking</h2>
+
+
+
+<p>The plan: after the evidence head scores triples at L15, multiply each triple&#8217;s hidden state vectors by its normalized score before the forward pass continues to L19. High-scoring triples pass through at full strength; low-scoring ones get attenuated. The decision head at L19 should see amplified signal from relevant evidence.</p>
+
+
+
+<p>We built the full pipeline — suppressed cache builder, five-step orchestrator, go/no-go thresholds. Ran it. The &#8220;golden architecture&#8221; showed 92.3% overall accuracy with 80% REVISE. An improvement over the 90.5% baseline. We celebrated briefly.</p>
+
+
+
+<p>Then we investigated why the 0.8B model showed almost no masking effect, and found the obvious (in retrospect) answer &#8212; we briefly forgot that the decision head uses <strong>last-token pooling</strong> — it reads the hidden state at position <code>seq_len - 1</code>, the very last token in the sequence. That position is always 28 tokens past the last evidence triple span, sitting in the action text footer. The masking modifies positions <em>within</em> triple spans. The decision head reads a position <em>outside</em> all spans.</p>
+
+
+
+<p>We verified: the masked and unmasked feature vectors were bitwise identical. Every byte the same. The 92.3% result was seed variance, not suppression. The entire pipeline was a structural no-op.</p>
+
+
+
+<h2>Attempt 2: Triple Reordering</h2>
+
+
+
+<p>If we can&#8217;t modify hidden states, maybe we can modify the prompt. Train a separate 0.8B model as an evidence scorer, use its scores to reorder triples so the most relevant appear first (or last, near the decision head&#8217;s reading position).</p>
+
+
+
+<p>Built the full pipeline: 0.8B evidence scoring, prompt rewriting, new 4B caches, fresh head training. Result: each intervention made things progressively worse. Reordering dropped accuracy by 2.4 percentage points and REVISE by 4.7 points. Adding score replacement (evidence scores instead of cosine values) degraded further.</p>
+
+
+
+<p>The post-mortem revealed why. The evidence head produces&nbsp;<strong>bimodal scores</strong>&nbsp;— 54% of triples score exactly 1.0, 32% score near 0.0. It&#8217;s a binary classifier, not a ranker. Using it for ordering replaces the smooth cosine gradient (which the model was trained on and relies on) with a binary partition plus noise. The model&#8217;s existing ordering was more informative than the &#8220;improved&#8221; one.</p>
+
+
+
+<h2>Attempt 3: Adding a Feature Dimension</h2>
+
+
+
+<p>Pivot from modifying the model&#8217;s processing to giving it additional input. Append a discretized evidence score as a 2561st dimension to the hidden state vectors before pooling. The evidence signal becomes additive information alongside whatever the model already encoded.</p>
+
+
+
+<p>Swept seven layers, ten seeds each. Results: +0.3 to +1.2 percentage points depending on layer. Statistically marginal. The model&#8217;s internal representations already contain the evidence discrimination signal — adding it explicitly as a feature tells it something it already knows.</p>
+
+
+
+<h2>Attempt 4: Attention-Pooled Extra Dimension</h2>
+
+
+
+<p>Same concept with a more expressive architecture — an attention-pooled head that could learn to weight the evidence channel differently from the 2,560 hidden state dimensions. Also marginal. The attention mechanism couldn&#8217;t find a useful weighting because the signal was redundant.</p>
+
+
+
+<h2>Attempt 5: Prompt-Level Injection</h2>
+
+
+
+<p>The most expensive test: inject evidence scores as a new field in the JSON prompt alongside the cosine values, rebuild the entire hidden state cache (2+ hours), and train fresh heads. This puts the evidence signal into the token stream where the model can attend to it during its forward pass.</p>
+
+
+
+<p>Same result. The model converges to the same accuracy band whether it sees evidence scores in the prompt or not.</p>
+
+
+
+<h2>What the Failures Showed</h2>
+
+
+
+<p>Five attempts, one clear conclusion: the evidence head&#8217;s discrimination signal is already encoded in the hidden states the decision head reads. You can&#8217;t improve the decision by re-injecting information the model already has.</p>
+
+
+
+<p>But the failures also revealed a structural insight about pooling. Mean pooling averages across all token positions — it&#8217;s invariant to prompt ordering (we later confirmed this: different prompt orderings produce byte-identical confusion matrices with mean pooling). Last-token pooling reads whatever the model has routed to its final generation position — it&#8217;s order-sensitive and more powerful but more fragile.</p>
+
+
+
+<p>This meant the evidence head&#8217;s real value wasn&#8217;t in modifying the decision pipeline. It was as a <strong>standalone signal</strong> &#8212; either a gate or a filter or something else &#8212; surely it had some use! But what?</p>
+
+
+
+<p><em>Next: three bugs that cost days to find and taught us hard lessons about reproducibility.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/hidden-states-not-generation/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">Hidden States, Not Generation</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/three-bugs-and-what-they-cost/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">Three Bugs and What They Cost</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>

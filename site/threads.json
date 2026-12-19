@@ -4,10 +4,11 @@
     "title": "C-by-B Agent Control Architecture",
     "short_title": "Agent Control",
     "accent": "blue",
-    "status": "Migrating from WordPress",
-    "tagline": "Building bounded, balanced control architectures for autonomous agents under the Constraint-by-Balance theme.",
-    "intro": "Notes and architectural write-ups on the C-by-B agent control architecture — exploring how structured constraints and balance mechanisms keep autonomous systems legible, steerable, and bounded. Earlier notes from the WordPress site are being migrated into this archive.",
-    "path": "threads/c-by-b-agent/"
+    "status": "14 notes live",
+    "tagline": "A dual-stream AI safety architecture pairing an agent's cognitive process with an independent Evaluator model and Safety Socket.",
+    "intro": "Architecture overview, live Safety Socket prototype, PoC demo, and the complete Dev Notes archive (September 2025 – April 2026) migrated from the original c-by-b.ai site.",
+    "path": "threads/c-by-b-agent/",
+    "overview_fragment": "threads/c-by-b-agent/overview_fragment.html"
   },
   {
     "slug": "concept-spectroscopy",

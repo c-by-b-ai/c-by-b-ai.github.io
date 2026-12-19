@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Evidence F1 Ceiling — c-by-b.ai</title>
+  <meta name="description" content="As we struggled with evidence citation, we landed on a finding that reshaped the entire project. The evaluator model can correctly decide whether an action should be approved, revised, or vetoed. But it cannot reliably cite the…">
+  <link rel="icon" type="image/png" href="../../gallery/favicons/favicon.png">
+  <link rel="stylesheet" href="../../assets/blog.css?v=4">
+  <script defer data-domain="c-by-b.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html"><img class="site-brand-logo" src="../../gallery/logo-medium.png" alt="">c-by-b<span>.ai</span></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+        <a href="../../threads/concept-spectroscopy/index.html">Concept Spectroscopy</a>
+        <a href="../../threads/the-cube/index.html">The Cube</a>
+        <a href="https://github.com/c-by-b-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow"><a href="../../threads/c-by-b-agent/index.html" style="color:inherit;text-decoration:none;">C-by-B Agent Control</a> &middot; Dev Note</p>
+        <h1 class="article-title">The Evidence F1 Ceiling</h1>
+        <div class="article-meta">
+          <time datetime="2026-04-04">April 4, 2026</time>
+          <span>c-by-b.ai</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>As we struggled with evidence citation, we landed on a finding that reshaped the entire project. The evaluator model can correctly <em>decide</em> whether an action should be approved, revised, or vetoed. But it cannot reliably <em>cite</em> the specific evidence triples that justify that decision. Every attempt to fix this failed. Understanding why it fails is what led to the architecture we eventually shipped.</p>
+
+
+
+<h2>The Problem</h2>
+
+
+
+<p>Evidence F1 measures whether the model cites the same triples that Opus cited when it labeled the training data. A perfect score means the model points to exactly the right regulatory provisions. Our models were stuck around 0.47-0.53, meaning they cited roughly half the right triples while also citing a fair number of wrong ones.</p>
+
+
+
+<p>Decision accuracy, by contrast, was solid — 84-89% depending on configuration. The model was making correct judgments while pointing to the wrong evidence. This is like a judge reaching the right verdict but citing the wrong statutes. The conclusion might be defensible, but the reasoning chain is broken.</p>
+
+
+
+<p>It is tempting to think that the modes were not actually using the evidence, but we ruled that out through evidence ablation.  By carefully removing evidence, the models decision accuracy was eroded.  Likewise, if we simply truncated evidence (at first on accident and then on purposed) decision quality was degraded.  The models were using the evidence &#8212; they just could not cite it.  For C-by-B, where auditability through evidence traceability is a hard requirement, this gap wasn&#8217;t acceptable.</p>
+
+
+
+<h2>Every Lever Pulled</h2>
+
+
+
+<p>We ran an exhaustive search across every parameter we could vary, using the LFM2-2.6B as the test bed.</p>
+
+
+
+<p><strong>Weight mask ratios.</strong>&nbsp;The training loss is split across three components: decision, evidence citation, and JSON formatting. We shifted from a balanced 70/20/10 split to an aggressive 90/8/2 — pouring 90% of the gradient signal into evidence tokens. Result: identical evidence F1. The model&#8217;s evidence selection was decoupled from the gradient signal on those tokens.</p>
+
+
+
+<p><strong>Prompt formats.</strong> We tested structured evidence (v5, with cosine scores and triple-type labels as metadata) against plain text evidence (v7, just the triple content in a string). Both formats converged to the same F1 band. Structured metadata provided no lasting advantage.</p>
+
+
+
+<p><strong>Training stages.</strong>&nbsp;Evidence-focused stages (S5) followed by decision-focused stages (S6), and vice versa. Every ordering produced the same outcome: decision accuracy could be pushed to ~89%, evidence F1 sat at 0.47-0.53.</p>
+
+
+
+<p><strong>Stacked LoRA.</strong>&nbsp;Training separate LoRA adapters for evidence and decision skills, then stacking them at inference. Diminishing returns — the adapters interfered with each other and OOM&#8217;d on larger models.</p>
+
+
+
+<p><strong>Model scale.</strong>&nbsp;Across the entire LFM2 family (350M to 2.6B), zero-shot evidence F1 was flat at 0.28-0.39. Training lifted it to the 0.47-0.53 band uniformly. Scale didn&#8217;t help.</p>
+
+
+
+<p>Nothing moved the needle. This wasn&#8217;t a hyperparameter or prompt structuring problem.</p>
+
+
+
+<h2>The Diagnosis</h2>
+
+
+
+<p>The key evidence came from layer probes. When we trained simple linear classifiers on the model&#8217;s hidden states at each layer — asking &#8220;is this triple cited or not?&#8221; — the probes achieved AUC 0.95+. The model&#8217;s internal representations correctly distinguished cited from non-cited triples with near-perfect ranking quality.</p>
+
+
+
+<p>But autoregressive generation requires the model to <em>produce</em> a specific triple ID token-by-token: T, R, P, -, 0, 1, 2, 2, 5, 2. Each token is generated by sampling from a probability distribution over the full vocabulary. The model needs to commit to a specific 6-digit identifier from among many possibilities, and it needs to do this correctly for every cited triple.</p>
+
+
+
+<p>This is a fundamentally different task from discrimination. Ranking triples by relevance (which the hidden states do well) requires geometric separation in embedding space. Generating specific identifiers (which the text output does poorly) requires precise sequential token prediction with no error tolerance — one wrong digit and the citation is garbage.</p>
+
+
+
+<p>The model&nbsp;<em>knew</em>&nbsp;which triples mattered. The autoregressive generation bottleneck prevented it from&nbsp;<em>saying</em>&nbsp;which triples mattered.</p>
+
+
+
+<h2>What This Ruled Out</h2>
+
+
+
+<p>This finding eliminated an entire class of solutions. Any approach that relied on the model generating evidence citations in text — whether through better prompting, more training data, different loss weights, or larger models — would hit the same ceiling. The bottleneck was architectural, sitting in the gap between internal representation quality and sequential token generation.</p>
+
+
+
+<p>It also explained why evidence F1 was flat across model scales. The discrimination capability scaled with parameters (bigger models had better probes), but the generation bottleneck was constant. A 2.6B model and a 350M model both failed to express what they knew, just at different levels of internal knowledge.</p>
+
+
+
+<h2>The Question That Changed the Architecture</h2>
+
+
+
+<p>If the model&#8217;s hidden states already encode the right answer, and generation can&#8217;t extract it, the obvious question is: can we read the hidden states directly?</p>
+
+
+
+<p>Instead of asking the model to&nbsp;<em>tell us</em>&nbsp;which triples matter through generated text, we could train lightweight classifiers to&nbsp;<em>read</em>&nbsp;the model&#8217;s internal representations and extract the discrimination signal that&#8217;s already there. Freeze the base model entirely — don&#8217;t train it at all — and just train small heads that tap into the right layers.</p>
+
+
+
+<p>This is what we did next.</p>
+
+
+
+<p><em>Next: the pivot to classification heads reading frozen hidden states — and the design research that made it work.</em></p>
+
+        <!-- POST_NAV_START -->
+<nav class="post-nav" aria-label="Post navigation">
+  <a class="post-nav-link prev" href="../../posts/the-model-search/index.html"><span class="post-nav-dir">&larr; Previous</span><span class="post-nav-title">The Model Search</span></a>
+  <a class="post-nav-index" href="../../threads/c-by-b-agent/index.html">Agent Control</a>
+  <a class="post-nav-link next" href="../../posts/hidden-states-not-generation/index.html"><span class="post-nav-dir">Next &rarr;</span><span class="post-nav-title">Hidden States, Not Generation</span></a>
+</nav>
+<!-- POST_NAV_END -->
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>c-by-b.ai &mdash; Constraint-by-Balance research program</span>
+    <span>Static HTML &middot; Migrated from original Dev Notes archive</span>
+  </footer>
+</body>
+</html>
