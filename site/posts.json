@@ -174,5 +174,27 @@
     "summary": "Multi-layer steering works natively in 14/15 cells and transfers zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet static vector cosine breaks down in every quadrant — culminating in +0.71 to +0.79 alignment yielding 0%–25% enactment. Here is what held up, what broke, and why static 1D directions hit their ceiling.",
     "reading_time": "9 min read",
     "path": "posts/xmodel-concept-transfer/"
+  },
+  {
+    "slug": "why-we-built-the-cube",
+    "thread": "the-cube",
+    "title": "Why We Built The Cube",
+    "subtitle": "What a single static direction showed us in Concept Spectroscopy, the puzzles it could not explain, and why we needed an observatory that watches the forward pass wide open.",
+    "date": "2026-12-20",
+    "series": "The Cube · Part 1",
+    "summary": "Concept Spectroscopy got surprising leverage from static 1D directions — then ran into self-repair, the 554:1 SAE read-vs-write gap, the Cosine Paradox, framing vetoes, and 5-layer hybrid cycles. Here is why we built a wide-open observatory (design & motivation only, zero Cube results yet).",
+    "reading_time": "7 min read",
+    "path": "posts/why-we-built-the-cube/"
+  },
+  {
+    "slug": "inside-the-cube-v2-1",
+    "thread": "the-cube",
+    "title": "Inside The Cube: What We Actually Built",
+    "subtitle": "A feature-by-feature tour of Canonical Cube v2.1.0 — three-place native capture, streaming four-phase tapes, resting-target clamps, and the engineering gates that keep the instrument honest.",
+    "date": "2026-12-20",
+    "series": "The Cube · Part 2",
+    "summary": "Inside Canonical Cube v2.1.0 as built and verified: Three-Place native capture, 4-phase streaming CubeTape, separated Qwen3.5 thinking/non-thinking Neutral Pools, retiring proj_remove for clamp_resting, Shape/Size/Amount math, offline Tri-Panel Viewer, and bitwise-exact engineering gates.",
+    "reading_time": "9 min read",
+    "path": "posts/inside-the-cube-v2-1/"
   }
 ]
