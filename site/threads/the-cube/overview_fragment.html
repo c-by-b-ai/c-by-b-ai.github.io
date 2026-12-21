@@ -3,41 +3,28 @@
         <p class="lead"><strong>A single static vector can tell you that something is happening inside a language model &mdash; not how the computation actually unfolds.</strong></p>
         <p>In <a href="../concept-spectroscopy/index.html">Concept Spectroscopy</a>, static linear handles worked well enough to establish real causal leverage and uneven cross-checkpoint transfer. They also exposed a sharp resolution limit: high static alignment does not guarantee behavioral enactment, and ablating part of a direction mid-network prompts later layers to rebuild it.</p>
 
-        <figure class="diagram">
-          <img src="../../posts/why-we-built-the-cube/figures/fig1_keyhole_vs_observatory.png" alt="Side-by-side robot illustration comparing a static 1D probe squinting through a tiny keyhole with The Cube Observatory viewing layers, tokens, and sublayers wide open.">
-          <figcaption>Replacing the 1D keyhole probe with wide-open capture across layers, token phases, and sublayer writes.</figcaption>
-        </figure>
-
         <h2>Why Build an Observatory</h2>
-        <p>To move past the boundaries of a single static direction, we need an instrument built to observe the forward pass as a living process. Rather than summarizing an abstract concept as one fixed location in the weights, <strong>Canonical Cube <code>v2.1.0</code></strong> watches how computation flows across depth and four isolated token phases (prompt, header, thinking, answer) inside three physical places of every layer &mdash; standardized against resting normal language.</p>
+        <p>To move past the boundaries of a single static direction, we need an instrument built to observe the forward pass as a living process. Rather than summarizing an abstract concept as one fixed location in the weights, The Cube is designed to watch how computation flows across layers, sublayers, and token positions as a concept is formed and then used &mdash; or left unused.</p>
 
-        <h2>Four-Part Series</h2>
+        <h2>What This Thread Will Cover</h2>
         <ul>
-          <li><strong>Part 1 &mdash; <a href="../../posts/why-we-built-the-cube/index.html">Why We Built The Cube</a>:</strong> The Concept Spectroscopy achievements and five mysteries that motivated an observatory.</li>
-          <li><strong>Part 2 &mdash; <a href="../../posts/inside-the-cube-v2-1/index.html">Inside The Cube: What We Actually Built</a>:</strong> Feature-by-feature tour of Canonical Cube <code>v2.1.0</code>, resting-target clamps, and bitwise engineering gates.</li>
-          <li><strong>Part 3 (upcoming):</strong> Initial findings from running abstract relational concepts through The Cube.</li>
-          <li><strong>Part 4 (upcoming):</strong> Initial findings from looking at values through The Cube.</li>
+          <li>Design and validation of The Cube as a measurement instrument over frozen checkpoints.</li>
+          <li>How computation unfolds around the linear handles documented in Concept Spectroscopy.</li>
+          <li>Moving from single-direction summaries toward broader analysis of cross-layer dynamics during real reasoning tasks.</li>
         </ul>
+        <p>Experimental notes and code releases for The Cube will be published here separately once ready, keeping the Paper 1, cross-model transfer, and Cube codebases clean and self-contained.</p>
       </div>
 
-      <aside class="resources-col" aria-label="Research notes and resources">
+      <aside class="resources-col" aria-label="Status and links">
         <div class="resource-card">
-          <h2>Research Notes</h2>
-          <a class="proto-link" href="notes.html">Read Research Notes (2) &rarr;</a>
-          <p class="resource-note">Parts 1 &amp; 2 cover motivation and instrument design only (zero Cube experimental findings yet). Parts 3 &amp; 4 are next.</p>
+          <h2>Status</h2>
+          <a class="proto-link muted" href="notes.html">Research Notes (Upcoming)</a>
+          <p class="resource-note">Write-ups are forthcoming. No Cube experimental results are published yet on this site.</p>
         </div>
 
         <div class="resource-card">
           <h2>Resources</h2>
           <ul class="resource-list">
-            <li>
-              <a href="../../posts/why-we-built-the-cube/index.html">Part 1: Why We Built The Cube</a>
-              <span class="resource-desc">Five puzzles a 1D vector could not explain</span>
-            </li>
-            <li>
-              <a href="../../posts/inside-the-cube-v2-1/index.html">Part 2: Inside The Cube (v2.1.0)</a>
-              <span class="resource-desc">Three places, 4-phase tape, clamps &amp; gates</span>
-            </li>
             <li>
               <a href="../concept-spectroscopy/index.html">Precursor: Concept Spectroscopy</a>
               <span class="resource-desc">Parts 1 &amp; 2 &mdash; why static handles hit their ceiling</span>
