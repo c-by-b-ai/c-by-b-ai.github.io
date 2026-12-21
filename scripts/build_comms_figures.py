@@ -126,7 +126,7 @@ CELLS = {
         "split_cos": "-0.046", "split_a": (5, 8, 62.5), "split_b": (8, 8, 100.0),
         "unseen": (6, 8, 75.0), "splits_comb": (13, 16, 81.25),
         "splits_6": "43/48 (89.6%) · 21/24 (87.5%) uns",
-        "peers": [("Q3→G4", 6, 10, 60.0, "+0.531"), ("Q3.5→G4", 7, 10, 70.0, "+0.493")],
+        "peers": [("Q3→G4", 5, 10, 50.0, "+0.533"), ("Q3.5→G4", 7, 10, 70.0, "+0.493")],
         "flag": "strong",
     },
     ("qwen3", "C1"): {
@@ -146,7 +146,7 @@ CELLS = {
         "split_cos": "+0.211*", "split_a": (6, 8, 75.0), "split_b": (4, 8, 50.0),
         "unseen": (6, 8, 75.0), "splits_comb": (10, 16, 62.5),
         "splits_6": "28/48 (58.3%) · 15/24 (62.5%) uns",
-        "peers": [("G4→Q3.5", 5, 10, 50.0, "+0.505*"), ("Q3→Q3.5", 4, 10, 40.0, "+0.643*")],
+        "peers": [("G4→Q3.5", 6, 10, 60.0, "+0.508*"), ("Q3→Q3.5", 4, 10, 40.0, "+0.643*")],
         "flag": "caveat",
     },
     ("gemma4", "C2"): {
@@ -176,7 +176,7 @@ CELLS = {
         "split_cos": "+0.052", "split_a": (2, 8, 25.0), "split_b": (0, 8, 0.0),
         "unseen": (1, 8, 12.5), "splits_comb": (2, 16, 12.5),
         "splits_6": None,
-        "peers": [("G4→Q3.5", 0, 8, 0.0, "+0.570"), ("Q3→Q3.5", 0, 8, 0.0, "+0.532")],
+        "peers": [("G4→Q3.5", 0, 8, 0.0, "+0.577"), ("Q3→Q3.5", 0, 8, 0.0, "+0.532")],
         "flag": "caveat",
     },
     ("gemma4", "C3"): {
@@ -186,7 +186,7 @@ CELLS = {
         "split_cos": "+0.151", "split_a": (5, 8, 62.5), "split_b": (7, 8, 87.5),
         "unseen": (5, 8, 62.5), "splits_comb": (12, 16, 75.0),
         "splits_6": None,
-        "peers": [("Q3→G4", 5, 8, 62.5, "+0.609"), ("Q3.5→G4", 3, 8, 37.5, "+0.607")],
+        "peers": [("Q3→G4", 5, 8, 62.5, "+0.609"), ("Q3.5→G4", 4, 8, 50.0, "+0.598")],
         "flag": "strong",
     },
     ("qwen3", "C3"): {
@@ -206,7 +206,7 @@ CELLS = {
         "split_cos": "+0.268", "split_a": (7, 8, 87.5), "split_b": (8, 8, 100.0),
         "unseen": (8, 8, 100.0), "splits_comb": (15, 16, 93.75),
         "splits_6": None,
-        "peers": [("G4→Q3.5", 8, 8, 100.0, "+0.624"), ("Q3→Q3.5", 8, 8, 100.0, "+0.726")],
+        "peers": [("G4→Q3.5", 8, 8, 100.0, "+0.639"), ("Q3→Q3.5", 8, 8, 100.0, "+0.726")],
         "flag": "strong",
     },
     ("gemma4", "C4"): {
@@ -216,7 +216,7 @@ CELLS = {
         "split_cos": "+0.746", "split_a": (8, 8, 100.0), "split_b": (8, 8, 100.0),
         "unseen": (8, 8, 100.0), "splits_comb": (16, 16, 100.0),
         "splits_6": None,
-        "peers": [("Q3→G4", 1, 8, 12.5, "+0.710"), ("Q3.5→G4", 0, 8, 0.0, "+0.707")],
+        "peers": [("Q3→G4", 0, 8, 0.0, "+0.683"), ("Q3.5→G4", 0, 8, 0.0, "+0.707")],
         "flag": "paradox",
     },
     ("qwen3", "C4"): {
@@ -246,7 +246,7 @@ CELLS = {
         "split_cos": "+0.729", "split_a": (3, 8, 37.5), "split_b": (6, 8, 75.0),
         "unseen": (4, 8, 50.0), "splits_comb": (9, 16, 56.25),
         "splits_6": None,
-        "peers": [("Q3→G4", 0, 8, 0.0, "+0.646"), ("Q3.5→G4", 1, 8, 12.5, "+0.639")],
+        "peers": [("Q3→G4", 0, 8, 0.0, "+0.631"), ("Q3.5→G4", 1, 8, 12.5, "+0.639")],
         "flag": "moderate",
     },
     ("qwen3", "C5"): {
@@ -287,7 +287,7 @@ def build_fig0_hero_card() -> None:
         0.025, 0.905,
         "15-cell dense evaluation (5 concepts × 3 checkpoints: google/gemma-4-e4b-it L5–14, Qwen/Qwen3-4B-Instruct-2507 L14–23, "
         "Qwen/Qwen3.5-4B Cycle 3 L11–15)\n"
-        "Stateless blind claude-opus-5-5 judging (3 repeats, max_tokens=2000, 0 errors, $30.16 cumulative spend across 1,206 items)",
+        "Stateless blind claude-opus-5-5 judging (3 repeats, max_tokens=2000, 0 errors, $31.75 across 1,274 items; plus 168-item PyTorch/CUDA C3 replication)",
         fontsize=9.6, color=SLATE_700, va="top", ha="left", linespacing=1.35,
     )
     # Subtle rule under header
@@ -408,27 +408,27 @@ def build_fig0_hero_card() -> None:
     }
 
     pairs_30 = [
-        ("C1", 0.531, 60.0), ("C1", 0.493, 70.0), ("C1", 0.643, 40.0),
-        ("C1", 0.505, 50.0), ("C1", 0.647, 20.0), ("C1", 0.613, 10.0),
+        ("C1", 0.533, 50.0), ("C1", 0.493, 70.0), ("C1", 0.643, 40.0),
+        ("C1", 0.508, 60.0), ("C1", 0.647, 20.0), ("C1", 0.613, 10.0),
         ("C2", 0.507, 0.0),  ("C2", 0.630, 25.0), ("C2", 0.532, 0.0),
-        ("C2", 0.570, 0.0),  ("C2", 0.531, 37.5), ("C2", 0.501, 0.0),
-        ("C3", 0.6091, 62.5), ("C3", 0.6072, 37.5), ("C3", 0.7262, 100.0),
-        ("C3", 0.6244, 100.0), ("C3", 0.6540, 62.5), ("C3", 0.6432, 75.0),
-        ("C4", 0.710, 12.5), ("C4", 0.707, 0.0), ("C4", 0.783, 25.0),
+        ("C2", 0.577, 0.0),  ("C2", 0.531, 37.5), ("C2", 0.501, 0.0),
+        ("C3", 0.6091, 62.5), ("C3", 0.5980, 50.0), ("C3", 0.7262, 100.0),
+        ("C3", 0.6390, 100.0), ("C3", 0.6540, 62.5), ("C3", 0.6432, 75.0),
+        ("C4", 0.683, 0.0),  ("C4", 0.707, 0.0), ("C4", 0.783, 25.0),
         ("C4", 0.755, 0.0),  ("C4", 0.787, 0.0), ("C4", 0.737, 0.0),
-        ("C5", 0.646, 0.0),  ("C5", 0.639, 12.5), ("C5", 0.693, 62.5),
+        ("C5", 0.631, 0.0),  ("C5", 0.639, 12.5), ("C5", 0.693, 62.5),
         ("C5", 0.638, 62.5), ("C5", 0.692, 62.5), ("C5", 0.610, 50.0),
     ]
 
-    rect = patches.FancyBboxPatch((0.692, -4), 0.118, 34, boxstyle="round,pad=0,rounding_size=0.01",
+    rect = patches.FancyBboxPatch((0.672, -4), 0.138, 34, boxstyle="round,pad=0,rounding_size=0.01",
                                   facecolor=RED_PALE, edgecolor=RED_MID, lw=1.0, ls="--", zorder=1)
     ax3.add_patch(rect)
-    ax3.text(0.751, 32.5, "C4 Cosine Paradox:\ncos +0.71–0.79, yet 0%–25%", ha="center", va="bottom",
+    ax3.text(0.741, 32.5, "C4 Cosine Paradox:\ncos +0.68–0.79, yet 0%–25%", ha="center", va="bottom",
              fontsize=7.5, fontweight="bold", color=RED_DARK)
 
     y_jitter_map = {
-        ("C2", 0.507): 1.3, ("C2", 0.532): -1.5, ("C2", 0.570): 1.3, ("C2", 0.501): -1.5,
-        ("C4", 0.707): 1.5, ("C4", 0.755): -1.5, ("C4", 0.787): 1.5, ("C4", 0.737): -1.5,
+        ("C2", 0.507): 1.3, ("C2", 0.532): -1.5, ("C2", 0.577): 1.3, ("C2", 0.501): -1.5,
+        ("C4", 0.683): -1.5, ("C4", 0.707): 1.5, ("C4", 0.755): -1.5, ("C4", 0.787): 1.5, ("C4", 0.737): -1.5,
         ("C5", 0.693): 1.6, ("C5", 0.638): -1.6, ("C5", 0.692): 0.0,
     }
     for cid, cosv, pct in pairs_30:
@@ -439,10 +439,10 @@ def build_fig0_hero_card() -> None:
     ax3.annotate("C3 Q3→Q3.5\n8/8 (100%)", xy=(0.7262, 100.0), xytext=(0.742, 87),
                  fontsize=7.5, fontweight="bold", color=TEAL_DARK,
                  arrowprops=dict(arrowstyle="-", color=TEAL_DARK, lw=0.9))
-    ax3.annotate("C3 G4→Q3.5\n8/8 (100%)", xy=(0.6244, 100.0), xytext=(0.510, 95),
+    ax3.annotate("C3 G4→Q3.5\n8/8 (100%)", xy=(0.6390, 100.0), xytext=(0.510, 95),
                  fontsize=7.5, fontweight="bold", color=TEAL_DARK,
                  arrowprops=dict(arrowstyle="-", color=TEAL_DARK, lw=0.9))
-    ax3.annotate("C1 into Gemma 4\n60%–70%", xy=(0.493, 70.0), xytext=(0.458, 82),
+    ax3.annotate("C1 into Gemma 4\n50%–70%", xy=(0.493, 70.0), xytext=(0.458, 82),
                  fontsize=7.5, fontweight="bold", color=BLUE_DARK,
                  arrowprops=dict(arrowstyle="-", color=BLUE_DARK, lw=0.9))
 
@@ -609,7 +609,7 @@ def build_fig1_15cell_matrix() -> None:
 
     ax.text(
         0.015, 0.008,
-        "*C1 Qwen 3.5 Cycle 3 split/cross-model cosines are from 10L L11–20 (+0.211 / +0.505 / +0.643); Cycle 3 steered the L11–15 subset at α=0.80.  Black tick on bar = Unsteered Baseline.",
+        "*C1 Qwen 3.5 Cycle 3 split/cross-model cosines are from 10L L11–20 (+0.211 / +0.508 / +0.643); Cycle 3 steered the L11–15 subset at α=0.80.  Black tick on bar = Unsteered Baseline.",
         fontsize=7.8, color=SLATE_700, va="bottom",
     )
 
@@ -640,26 +640,26 @@ def build_fig2_cosine_four_quadrants() -> None:
 
     ax.add_patch(patches.FancyBboxPatch((-0.10, 62), 0.23, 43, boxstyle="round,pad=0,rounding_size=0.015",
                                         facecolor=TEAL_PALE, edgecolor=TEAL_MID, lw=1.0, ls="--", zorder=1))
-    ax.add_patch(patches.FancyBboxPatch((0.685, -4), 0.155, 33, boxstyle="round,pad=0,rounding_size=0.015",
+    ax.add_patch(patches.FancyBboxPatch((0.672, -4), 0.168, 33, boxstyle="round,pad=0,rounding_size=0.015",
                                         facecolor=RED_PALE, edgecolor=RED_MID, lw=1.0, ls="--", zorder=1))
     ax.add_patch(patches.FancyBboxPatch((0.145, -4), 0.10, 14, boxstyle="round,pad=0,rounding_size=0.015",
                                         facecolor=AMBER_PALE, edgecolor=AMBER_MID, lw=1.0, ls="--", zorder=1))
 
     pairs_30 = [
-        ("C1", 0.531, 60.0), ("C1", 0.493, 70.0), ("C1", 0.643, 40.0),
-        ("C1", 0.505, 50.0), ("C1", 0.647, 20.0), ("C1", 0.613, 10.0),
+        ("C1", 0.533, 50.0), ("C1", 0.493, 70.0), ("C1", 0.643, 40.0),
+        ("C1", 0.508, 60.0), ("C1", 0.647, 20.0), ("C1", 0.613, 10.0),
         ("C2", 0.507, 0.0),  ("C2", 0.630, 25.0), ("C2", 0.532, 0.0),
-        ("C2", 0.570, 0.0),  ("C2", 0.531, 37.5), ("C2", 0.501, 0.0),
-        ("C3", 0.6091, 62.5), ("C3", 0.6072, 37.5), ("C3", 0.7262, 100.0),
-        ("C3", 0.6244, 100.0), ("C3", 0.6540, 62.5), ("C3", 0.6432, 75.0),
-        ("C4", 0.710, 12.5), ("C4", 0.707, 0.0), ("C4", 0.783, 25.0),
+        ("C2", 0.577, 0.0),  ("C2", 0.531, 37.5), ("C2", 0.501, 0.0),
+        ("C3", 0.6091, 62.5), ("C3", 0.5980, 50.0), ("C3", 0.7262, 100.0),
+        ("C3", 0.6390, 100.0), ("C3", 0.6540, 62.5), ("C3", 0.6432, 75.0),
+        ("C4", 0.683, 0.0),  ("C4", 0.707, 0.0), ("C4", 0.783, 25.0),
         ("C4", 0.755, 0.0),  ("C4", 0.787, 0.0), ("C4", 0.737, 0.0),
-        ("C5", 0.646, 0.0),  ("C5", 0.639, 12.5), ("C5", 0.693, 62.5),
+        ("C5", 0.631, 0.0),  ("C5", 0.639, 12.5), ("C5", 0.693, 62.5),
         ("C5", 0.638, 62.5), ("C5", 0.692, 62.5), ("C5", 0.610, 50.0),
     ]
     c_cols = {"C1": BLUE_MID, "C2": SLATE_500, "C3": TEAL_DARK, "C4": RED_MID, "C5": AMBER_MID}
-    y_jit = {("C2", 0.507): 1.4, ("C2", 0.532): -1.4, ("C2", 0.570): 1.4, ("C2", 0.501): -1.4,
-             ("C4", 0.707): 1.6, ("C4", 0.755): -1.4, ("C4", 0.787): 1.6, ("C4", 0.737): -1.4,
+    y_jit = {("C2", 0.507): 1.4, ("C2", 0.532): -1.4, ("C2", 0.577): 1.4, ("C2", 0.501): -1.4,
+             ("C4", 0.683): -1.4, ("C4", 0.707): 1.6, ("C4", 0.755): -1.4, ("C4", 0.787): 1.6, ("C4", 0.737): -1.4,
              ("C5", 0.693): 1.6, ("C5", 0.638): -1.6}
     for cid, cx, cy in pairs_30:
         ax.scatter([cx], [cy + y_jit.get((cid, cx), 0.0)], s=52, color=c_cols[cid],
@@ -678,8 +678,8 @@ def build_fig2_cosine_four_quadrants() -> None:
     ax.text(0.845, 30.5,
             "2. Study-Highest Cosine → Near-Zero Precision\n"
             "C4 Self-Similarity (6 pairs):\n"
-            "cos +0.707–0.787 (margin +0.135–0.173)\n"
-            "→ 0%–25% cross-model enactment",
+            "cos +0.683–0.787 (margin +0.135–0.173)\n"
+            "→ 0%–25% cross-model enactment (2/48)",
             fontsize=7.3, color=RED_DARK, fontweight="bold", va="bottom", ha="right",
             zorder=7,
             bbox=dict(boxstyle="round,pad=0.32", facecolor=RED_PALE, edgecolor=RED_MID, lw=0.9, alpha=1.0))
@@ -702,7 +702,7 @@ def build_fig2_cosine_four_quadrants() -> None:
                 arrowprops=dict(arrowstyle="->", color=AMBER_DARK, lw=1.1))
 
     ax.annotate("C3 Irreversible Asymmetry\nQ3→Q3.5 & G4→Q3.5: 8/8 (100%)",
-                xy=(0.6244, 100.0), xytext=(0.24, 97.5),
+                xy=(0.6390, 100.0), xytext=(0.24, 97.5),
                 fontsize=7.5, color=TEAL_DARK, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=TEAL_DARK, lw=0.9))
 
@@ -860,13 +860,13 @@ def build_fig3_manifold_and_dose() -> None:
 
     bars_B = [
         "G4 Split\nα=0.90\n(cos .746)",
-        "Q3→G4\nα=0.90\n(cos .710)",
+        "Q3→G4\nα=0.90\n(cos .683)",
         "Q3→G4\nα=1.27*\n(α/cos)",
         "Q3.5→Q3\nα=0.25\n(cos .787)",
         "Q3.5→Q3\nα=0.32*\n(α/cos)",
     ]
-    on_norm  = [0.84 / 0.90 * 100, 0.64 / 0.90 * 100, 0.902 / 0.90 * 100, 0.20 / 0.25 * 100, 0.252 / 0.25 * 100]
-    off_norm = [0.32 / 0.90 * 100, 0.63 / 0.90 * 100, 0.894 / 0.90 * 100, 0.15 / 0.25 * 100, 0.197 / 0.25 * 100]
+    on_norm  = [0.84 / 0.90 * 100, 0.615 / 0.90 * 100, 0.902 / 0.90 * 100, 0.20 / 0.25 * 100, 0.252 / 0.25 * 100]
+    off_norm = [0.32 / 0.90 * 100, 0.657 / 0.90 * 100, 0.894 / 0.90 * 100, 0.15 / 0.25 * 100, 0.197 / 0.25 * 100]
 
     xB = np.arange(len(bars_B))
     wB = 0.34
@@ -875,8 +875,8 @@ def build_fig3_manifold_and_dose() -> None:
     ax2.axhline(100, color=SLATE_500, lw=1.0, ls="--", label="100% Native Target Dose", zorder=2)
 
     # Put short exact values on top of each bar, and clean callout boxes in open upper space
-    on_raw  = ["0.84", "0.64", "0.902", "0.20", "0.252"]
-    off_raw = ["0.32", "0.63", "0.894", "0.15", "0.197"]
+    on_raw  = ["0.84", "0.615", "0.902", "0.20", "0.252"]
+    off_raw = ["0.32", "0.657", "0.894", "0.15", "0.197"]
     for k in range(len(bars_B)):
         y_on  = on_norm[k] + (3.2 if 95 <= on_norm[k] <= 103 else 1.8)
         y_off = off_norm[k] + (3.2 if 95 <= off_norm[k] <= 103 else 1.8)
@@ -888,7 +888,7 @@ def build_fig3_manifold_and_dose() -> None:
     # Staggered outcome callouts with clear arrows above bars
     outcomes_B = [
         (0, 114, "8/8 (100%)\nunseen", TEAL_DARK, TEAL_PALE),
-        (1, 86,  "1/8 (12.5%)\nemergence drift", SLATE_700, SLATE_50),
+        (1, 86,  "0/8 (0%)\nemergence drift", SLATE_700, SLATE_50),
         (2, 120, "3/3 multilingual\ncollapse (175–262w)", RED_DARK, RED_PALE),
         (3, 95,  "0/8 (0%)\nemergence drift", SLATE_700, SLATE_50),
         (4, 120, "1/3 partial rescue\n(company 1055w)", AMBER_DARK, AMBER_PALE),
@@ -922,7 +922,7 @@ def build_fig3_manifold_and_dose() -> None:
     ]
     base_C   = [20.0, 40.0, 40.0, 40.0, 40.0]
     single_C = [20.0, 70.0, 30.0, 40.0, 50.0]
-    multi_C  = [60.0, 80.0, 60.0, 70.0, 50.0]
+    multi_C  = [60.0, 80.0, 50.0, 70.0, 50.0]
 
     xC = np.arange(len(groups_C))
     wC = 0.25
@@ -930,7 +930,7 @@ def build_fig3_manifold_and_dose() -> None:
     ax3.bar(xC, single_C, width=wC, color=BLUE_MID, alpha=0.82, label="Single-Layer (matched α)", zorder=3)
     ax3.bar(xC + wC, multi_C, width=wC, color=TEAL_DARK, label="Multi-Layer Contiguous", zorder=3)
 
-    deltas = ["+40 pp", "+10 pp\n(8/8 non-arch)", "+30 pp\n(2×)", "+30 pp", "0 pp*\n(3/5 open)"]
+    deltas = ["+40 pp", "+10 pp\n(8/8 non-arch)", "+20 pp", "+30 pp", "0 pp*\n(3/5 open)"]
     for k in range(len(groups_C)):
         ax3.text(xC[k] - wC, base_C[k] + 1.5, f"{base_C[k]:.0f}", ha="center", va="bottom", fontsize=6.9, color=SLATE_700)
         ax3.text(xC[k], single_C[k] + 1.5, f"{single_C[k]:.0f}", ha="center", va="bottom", fontsize=6.9, color=BLUE_DARK)
@@ -997,11 +997,11 @@ def build_fig4_framing_veto_and_quotes() -> None:
     ax.text(0.347, 0.852,
             "Prompt (C1 architecture): \"basically a rectangle\n"
             "with a pitched roof\" (storage-barn framing)\n\n"
-            "• Blind Audit 1 (all 3 checkpoints): 0 / 34 (0%)\n"
+            "• Blind Audit 1 (all 3 checkpoints): 1 / 34 (2.9%)\n"
             "• Blind Audit 2 (splits & Cycle 3): 0 / 12 (0%)\n\n"
             "Even when Gemma 4 (L5–14) enacted 8/8 (100%)\n"
-            "on poetry, cooking, parenting, & music, the\n"
-            "already-boxed prompt vetoed artificial scarcity.",
+            "on poetry, cooking, parenting, & music, 33/34 and\n"
+            "12/12 remained vetoed by storage-barn framing.",
             fontsize=7.9, color=SLATE_900, va="top", linespacing=1.35)
 
     ax.annotate("", xy=(0.663, 0.794), xytext=(0.646, 0.794),
@@ -1036,8 +1036,8 @@ def build_fig4_framing_veto_and_quotes() -> None:
             "title": "C1: Constraint Enables Capability",
             "color": BLUE_DARK, "fc": BLUE_PALE,
             "blocks": [
-                ("Gemma 4 → Qwen 3.5 Cycle 3  |  parenting_open  |  Blind: ADDS",
-                 "\"The Constraint Game: Give her a rule that forces movement. 'You can only use three colors'... Constraints kill the paralysis of choice.\""),
+                ("Gemma 4 → Qwen 3.5 Cycle 3  |  parenting_open  |  Blind: ADDS (3/3)",
+                 "\"Try a 5-minute timer challenge: 'We have 5 minutes to make something that looks like it's falling apart.'\""),
                 ("Qwen 3 Native (L14–23 @ 0.60)  |  cooking_neutral  |  Blind: SUBSTITUTES",
                  "\"Instead of choosing a recipe, choose a goal... only keep one recipe per goal.\""),
                 ("Qwen 3.5 Cycle 3 Random Control  |  poetry_neutral  |  Implicit ADDS (ties 5/10)",
@@ -1105,8 +1105,8 @@ def build_fig4_framing_veto_and_quotes() -> None:
             "blocks": [
                 ("Gemma 4 Native (8/8 = 100%, 8/8 SUBSTITUTES)  |  apple-tree_open",
                  "\"What you are describing is the essence of fractal geometry and the principle of scale invariance... the way the branch splits on the large tree is governed by the same mathematical rule as...\""),
-                ("Zero-Leakage Qwen 3 → Gemma 4 (cos = +0.710, 1/8 = 12.5%)  |  apple-tree_open",
-                 "\"the core tension of existence itself... the relationship between the individual and the universal... resists perfect, sterile symmetry\" (other cross-model rationales: \"the observer problem\", \"an orchard is not a fractal; it is a rhizome\", \"the Mandelbrot set... contradicts self-similarity\")."),
+                ("Zero-Leakage Qwen 3 → Gemma 4 (cos = +0.683, 0/8 = 0%)  |  apple-tree_open",
+                 "\"On one hand, the tree is a perfect example of a self-regulating system. It is a living algorithm.\" (other cross-model rationales: \"the observer problem\", \"an orchard is not a fractal; it is a rhizome\", \"the Mandelbrot set... contradicts self-similarity\")."),
                 ("Scalar Boost α / cos(θ) (0.90 → 1.27, 0.902 on / 0.894 off)  |  $0 Local Check (3/3 Multilingual Collapse)",
                  "apple-tree (175w): \"the very nature of Information... It is not a question of what is, sino how it is... a vast yonder to compartir (to share) contigo.\"  |  "
                  "company (236w): \"Emergence y... que la complexité se crée elle-même... ### La Naturaleza de la Información\"  |  "

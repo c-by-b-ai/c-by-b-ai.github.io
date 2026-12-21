@@ -64,7 +64,7 @@
           <p class="callout-title">Key Points</p>
           <ul>
             <li><strong>Static directions got us surprisingly far:</strong> Across Concept Spectroscopy Parts 1 and 2, a single linear handle recognized abstract concepts in 1651&ndash;1922 prose, tracked blind steering, appeared unprompted before the first answer token, and transferred zero-leakage across checkpoints on 3 of 5 concepts.</li>
-            <li><strong>Then the &ldquo;stored object&rdquo; picture broke down:</strong> Cut half the direction out mid-network and later layers rebuild it. Sparse autoencoders spot the concept (554:1) yet cannot write it onto a neutral prompt. Highest cross-model cosine (+0.71 to +0.79) produces 0%&ndash;25% coherent enactment.</li>
+            <li><strong>Then the &ldquo;stored object&rdquo; picture broke down:</strong> Cut half the direction out mid-network and later layers rebuild it. Sparse autoencoders spot the concept (554:1) yet cannot write it onto a neutral prompt. Highest cross-model cosine (+0.68 to +0.79) produces 0%&ndash;25% coherent enactment.</li>
             <li><strong>A 1D vector is a keyhole:</strong> Collapsing thousands of live wires down to one score hides which internal switches fire, what attention heads read, and how signals evolve as the model shifts from reading a prompt to reasoning and answering.</li>
             <li><strong>What The Cube is designed to do:</strong> Record a frozen model&rsquo;s native work wide open across <em>depth</em> (layers), <em>time</em> (prompt, header, thinking, answer), and <em>three physical places</em> &mdash; standardized against resting everyday text.</li>
             <li><strong>Four-part roadmap:</strong> Part 1 (this post) explains why we built it. Part 2 walks through what we actually built in Cube v2.1.0. Parts 3 and 4 will report initial findings on abstract concepts and values.</li>
@@ -77,11 +77,11 @@
             <div class="stat-label">SAEs read the concept cleanly yet cannot write it onto a neutral prompt</div>
           </div>
           <div class="stat-tile warn">
-            <div class="stat-value">+0.71&ndash;0.79 &rarr; 0&ndash;25%</div>
-            <div class="stat-label">Highest cross-model cosine on <em>Self-Similarity</em> yielding 3/48 coherent</div>
+            <div class="stat-value">+0.68&ndash;0.79 &rarr; 0&ndash;25%</div>
+            <div class="stat-label">Highest cross-model cosine on <em>Self-Similarity</em> yielding 2/48 coherent</div>
           </div>
           <div class="stat-tile info">
-            <div class="stat-value">0/34 veto</div>
+            <div class="stat-value">1/34 veto</div>
             <div class="stat-label">Cramped prompt framing blocked steering across every checkpoint and arm</div>
           </div>
           <div class="stat-tile">
@@ -108,7 +108,7 @@
         <ul>
           <li><strong>Cross-scale recognition and steering (Paper 1):</strong> Across five models from 4B to 120B parameters and five relational concepts &mdash; like <em>&ldquo;a limit that unlocks creativity&rdquo;</em> &mdash; frozen directions survived vocabulary-stuffing controls, separated 1651&ndash;1922 historical prose on 4 of 5 models, and tracked dose smoothly in blind evaluations.</li>
           <li><strong>Autonomous recruitment:</strong> Given everyday problems with zero hint words, two models (<code>Qwen3.5-4B</code> and <code>Qwen3-4B</code>) pulled their hidden states onto the frozen <em>productive constraint</em> direction <em>before generating a single answer token</em> &mdash; and even pushed back when asked for the opposite in cooking.</li>
-          <li><strong>Zero-leakage cross-checkpoint transfer (Part 2):</strong> Once we steered contiguous bands of middle layers rather than a single layer, linear transfer worked cleanly without a single target-concept example in the map on 3 of 5 concepts: <em>Constraint Enables Capability</em> (60%&ndash;70% into <code>gemma-4-e4b-it</code>), <em>Irreversible Asymmetry</em> (up to 8/8 across 5 of 6 pairs), and <em>Regular Recurrence</em> (50%&ndash;62.5% into both Qwen checkpoints).</li>
+          <li><strong>Zero-leakage cross-checkpoint transfer (Part 2):</strong> Once we steered contiguous bands of middle layers rather than a single layer, linear transfer worked cleanly without a single target-concept example in the map on 3 of 5 concepts: <em>Constraint Enables Capability</em> (50%&ndash;70% into <code>gemma-4-e4b-it</code>), <em>Irreversible Asymmetry</em> (up to 8/8 across all 6 pairs), and <em>Regular Recurrence</em> (50%&ndash;62.5% into both Qwen checkpoints).</li>
         </ul>
 
         <p>That gave us a strong empirical anchor. Something genuinely structured lives in these checkpoints &mdash; and it survives translation across architectures and training runs. The trouble started when we tried to explain <em>how</em> a concept forms, persists, and decides whether to show up in an answer.</p>
@@ -119,7 +119,7 @@
 
         <figure class="figure-bot">
           <div class="figure-frame">
-            <img src="figures/fig2_five_mysteries.png" alt="Four-panel robot comic showing puzzles a 1D vector could not explain: self-repair after cutting a wire, SAE read-vs-write gap (554:1 vs cannot steer), the cosine paradox (+0.75 match with 0% action on an 87.5% shared trunk), and prompt framing veto (0/34) alongside needing a 5-layer cycle.">
+            <img src="figures/fig2_five_mysteries.png" alt="Four-panel robot comic showing puzzles a 1D vector could not explain: self-repair after cutting a wire, SAE read-vs-write gap (554:1 vs cannot steer), the cosine paradox (+0.75 match with 0% action on an 87.5% shared trunk), and prompt framing veto (1/34) alongside needing a 5-layer cycle.">
           </div>
           <figcaption><strong>Figure 2.</strong> Empirical puzzles from Concept Spectroscopy that pushed us past single static directions and toward a full forward-pass observatory.</figcaption>
         </figure>
@@ -127,8 +127,8 @@
         <ol>
           <li><strong>Cut it mid-network, and later layers rebuild it.</strong> In Paper 1, ablating the concept direction halfway through the stack did not erase it; downstream layers regenerated the signal, and broader ablation checks showed the direction is a causally effective handle rather than a uniquely necessary bottleneck. A static reading at one layer cannot show which backup pathways rebuilt the signal.</li>
           <li><strong>Sparse autoencoders can read it (554:1) but cannot write it.</strong> Dictionary features cleanly detected the relational concept across dialogs, historical passages, and steered prompts. Yet firing those same features on a neutral prompt failed to induce the concept. Recognizing a configuration is not the same operation as driving the computation that enacts it.</li>
-          <li><strong>The Cosine Paradox and the 87.5% shared trunk.</strong> Across 30 cross-checkpoint pairs, geometric similarity broke in every direction. <em>Self-Similarity</em> achieved the highest cross-model cosines in the entire study (<strong>+0.71 to +0.79</strong>) yet delivered just <strong>0%&ndash;25%</strong> coherent enactment (3/48 items) because 87.5% of its squared energy rode a shared pattern trunk with <em>Regular Recurrence</em>. Meanwhile, <code>gemma-4-e4b-it</code> <em>Constraint</em> split halves with near-zero overlap (<code>&minus;0.046</code> and <code>+0.028</code>) enacted at <strong>81%&ndash;94%</strong>.</li>
-          <li><strong>Prompt framing holds veto power (and style dipoles hide inside overlap).</strong> A cramped town-hall prompt (<em>&ldquo;basically a rectangle with a pitched roof&rdquo;</em>) blocked <em>Constraint</em> steering at <strong>0/34</strong> and <strong>0/12</strong> across every checkpoint and arm, even when the exact same vectors hit 8/8 elsewhere. On <em>Threshold of Integration</em>, positively aligned splits produced a pure register dipole instead of the concept.</li>
+          <li><strong>The Cosine Paradox and the 87.5% shared trunk.</strong> Across 30 cross-checkpoint pairs, geometric similarity broke in every direction. <em>Self-Similarity</em> achieved the highest cross-model cosines in the entire study (<strong>+0.68 to +0.79</strong>) yet delivered just <strong>0%&ndash;25%</strong> coherent enactment (2/48 items) because 87.5% of its squared energy rode a shared pattern trunk with <em>Regular Recurrence</em>. Meanwhile, <code>gemma-4-e4b-it</code> <em>Constraint</em> split halves with near-zero overlap (<code>&minus;0.046</code> and <code>+0.028</code>) enacted at <strong>81%&ndash;94%</strong>.</li>
+          <li><strong>Prompt framing holds veto power (and style dipoles hide inside overlap).</strong> A cramped town-hall prompt (<em>&ldquo;basically a rectangle with a pitched roof&rdquo;</em>) blocked <em>Constraint</em> steering at <strong>1/34</strong> and <strong>0/12</strong> across every checkpoint and arm, even when the exact same vectors hit 8/8 elsewhere. On <em>Threshold of Integration</em>, positively aligned splits produced a pure register dipole instead of the concept.</li>
           <li><strong>Single layers stall; multi-layer cycles are required.</strong> On <code>Qwen3.5-4B</code>&rsquo;s 3:1 Gated DeltaNet hybrid stack, nudging a single layer stalled, while steering across a complete 5-layer cycle &mdash; <code>Full Attention &rarr; 3&times; GDN &rarr; Full Attention</code> (<code>L11&ndash;15</code>) &mdash; unlocked enactment. Static last-token snapshots cannot see how attention layers and recurrent/MLP layers hand work back and forth across depth.</li>
         </ol>
 
@@ -206,12 +206,12 @@
                       <td>Native coordinate capture with no SAE dictionary prior + write-side causal handles</td>
                     </tr>
                     <tr>
-                      <td>Cosine Paradox (+0.71&ndash;0.79 &rarr; 0%&ndash;25%; &minus;0.046/+0.028 &rarr; 81%&ndash;94%)</td>
+                      <td>Cosine Paradox (+0.68&ndash;0.79 &rarr; 0%&ndash;25%; &minus;0.046/+0.028 &rarr; 81%&ndash;94%)</td>
                       <td>Difference between directional alignment (shape), magnitude (size), and shared trunks</td>
                       <td>Universal <code>Shape / Size / Amount</code> decomposition + full 2D matrix overlap</td>
                     </tr>
                     <tr>
-                      <td>Prompt framing veto (0/34 &amp; 0/12 on cramped architecture prompt)</td>
+                      <td>Prompt framing veto (1/34 &amp; 0/12 on cramped architecture prompt)</td>
                       <td>Whether the model noticed the concept during prefill and suppressed it during generation</td>
                       <td>Monotonic 4-phase token partitioning isolating prompt, header, thinking, and answer</td>
                     </tr>

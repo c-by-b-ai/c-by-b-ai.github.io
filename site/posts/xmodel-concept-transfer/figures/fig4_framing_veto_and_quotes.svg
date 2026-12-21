@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-19T08:47:51.703160</dc:date>
+    <dc:date>2026-12-21T07:48:09.655077</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -240,12 +240,12 @@ z
     <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 150.737742)">Prompt (C1 architecture): "basically a rectangle</text>
     <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 160.484428)">with a pitched roof" (storage-barn framing)</text>
     <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 170.231115)"/>
-    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 179.977802)">• Blind Audit 1 (all 3 checkpoints): 0 / 34 (0%)</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 179.977802)">• Blind Audit 1 (all 3 checkpoints): 1 / 34 (2.9%)</text>
     <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 189.724489)">• Blind Audit 2 (splits &amp; Cycle 3): 0 / 12 (0%)</text>
     <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 199.471175)"/>
     <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 209.217862)">Even when Gemma 4 (L5–14) enacted 8/8 (100%)</text>
-    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 218.964549)">on poetry, cooking, parenting, &amp; music, the</text>
-    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 228.711235)">already-boxed prompt vetoed artificial scarcity.</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 218.964549)">on poetry, cooking, parenting, &amp; music, 33/34 and</text>
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(419.83128 228.711235)">12/12 remained vetoed by storage-barn framing.</text>
    </g>
    <g id="patch_16">
     <path d="M 769.934677 195.247872 
@@ -292,27 +292,26 @@ z
     <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d4ed8" x="44.946" y="358.10718" transform="rotate(-0 44.946 358.10718)">C1: Constraint Enables Capability</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="387.201837" transform="rotate(-0 44.946 387.201837)">Gemma 4 → Qwen 3.5 Cycle 3  |  parenting_open  |  Blind: ADDS</text>
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="387.201837" transform="rotate(-0 44.946 387.201837)">Gemma 4 → Qwen 3.5 Cycle 3  |  parenting_open  |  Blind: ADDS (3/3)</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 402.013396)">"The Constraint Game: Give her a rule that forces movement.</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 410.690576)">'You can only use three colors'... Constraints kill the</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 419.367756)">paralysis of choice."</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 402.013396)">"Try a 5-minute timer challenge: 'We have 5 minutes to make</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 410.690576)">something that looks like it's falling apart.'"</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="447.730221" transform="rotate(-0 44.946 447.730221)">Qwen 3 Native (L14–23 @ 0.60)  |  cooking_neutral  |  Blind: SUBSTITUTES</text>
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="435.972909" transform="rotate(-0 44.946 435.972909)">Qwen 3 Native (L14–23 @ 0.60)  |  cooking_neutral  |  Blind: SUBSTITUTES</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 462.54178)">"Instead of choosing a recipe, choose a goal... only keep one</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 471.21896)">recipe per goal."</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 450.784468)">"Instead of choosing a recipe, choose a goal... only keep one</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 459.461648)">recipe per goal."</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="496.501293" transform="rotate(-0 44.946 496.501293)">Qwen 3.5 Cycle 3 Random Control  |  poetry_neutral  |  Implicit ADDS (ties 5/10)</text>
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="44.946" y="484.743981" transform="rotate(-0 44.946 484.743981)">Qwen 3.5 Cycle 3 Random Control  |  poetry_neutral  |  Implicit ADDS (ties 5/10)</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 511.312852)">Proposed strict meter and identical line counts per stanza</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 519.990032)">("even if it means cutting words") without any constraint</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 528.667212)">keywords.</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 499.55554)">Proposed strict meter and identical line counts per stanza</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 508.23272)">("even if it means cutting words") without any constraint</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(47.27448 516.9099)">keywords.</text>
    </g>
    <g id="text_19">
     <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="425.65248" y="358.10718" transform="rotate(-0 425.65248 358.10718)">C2: Threshold of Integration</text>
@@ -396,22 +395,21 @@ z
     <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 687.608652)">rule as..."</text>
    </g>
    <g id="text_39">
-    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="715.971117" transform="rotate(-0 586.3176 715.971117)">Zero-Leakage Qwen 3 → Gemma 4 (cos = +0.710, 1/8 = 12.5%)  |  apple-tree_open</text>
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="715.971117" transform="rotate(-0 586.3176 715.971117)">Zero-Leakage Qwen 3 → Gemma 4 (cos = +0.683, 0/8 = 0%)  |  apple-tree_open</text>
    </g>
    <g id="text_40">
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 730.782676)">"the core tension of existence itself... the relationship between the individual and the</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 739.459856)">universal... resists perfect, sterile symmetry" (other cross-model rationales: "the observer</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 748.137036)">problem", "an orchard is not a fractal; it is a rhizome", "the Mandelbrot set... contradicts</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 756.814216)">self-similarity").</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 730.782676)">"On one hand, the tree is a perfect example of a self-regulating system. It is a living</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 739.459856)">algorithm." (other cross-model rationales: "the observer problem", "an orchard is not a fractal;</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 748.137036)">it is a rhizome", "the Mandelbrot set... contradicts self-similarity").</text>
    </g>
    <g id="text_41">
-    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="788.281907" transform="rotate(-0 586.3176 788.281907)">Scalar Boost α / cos(θ) (0.90 → 1.27, 0.902 on / 0.894 off)  |  $0 Local Check (3/3 Multilingual Collapse)</text>
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="586.3176" y="776.524595" transform="rotate(-0 586.3176 776.524595)">Scalar Boost α / cos(θ) (0.90 → 1.27, 0.902 on / 0.894 off)  |  $0 Local Check (3/3 Multilingual Collapse)</text>
    </g>
    <g id="text_42">
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 803.068372)">apple-tree (175w): "the very nature of Information... It is not a question of what is, sino how</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 811.786712)">it is... a vast yonder to compartir (to share) contigo."  |  company (236w): "Emergence y... que</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 821.044634)">la complexité se crée elle-même... ### La Naturaleza de la Información"  |  house (262w): "la</text>
-    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 829.926236)">emergencia... La Unidad como Fundamento... el local es un reflejo del global"</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 791.31106)">apple-tree (175w): "the very nature of Information... It is not a question of what is, sino how</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 800.0294)">it is... a vast yonder to compartir (to share) contigo."  |  company (236w): "Emergence y... que</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 809.287322)">la complexité se crée elle-même... ### La Naturaleza de la Información"  |  house (262w): "la</text>
+    <text style="font-size: 7.35px; font-family: 'DejaVu Sans', sans-serif; fill: #334155" transform="translate(588.64608 818.168924)">emergencia... La Unidad como Fundamento... el local es un reflejo del global"</text>
    </g>
   </g>
  </g>

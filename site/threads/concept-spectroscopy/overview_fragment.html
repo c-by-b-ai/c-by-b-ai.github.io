@@ -12,7 +12,7 @@
         <p><strong>Part 1 &mdash; Single-Model Handles (Paper 1 v2):</strong> Across five language models (4B to 120B parameters) and five relational concepts, we extracted linear directions that survive vocabulary-stuffing controls, separate 1651&ndash;1922 historical prose on frozen checkpoints, steer generation smoothly in blind evaluations, and reveal self-repair when partially ablated mid-network. We also report autonomous recruitment: models reaching for the concept unprompted when given ordinary problems with zero hint words.</p>
 
         <h2>Do Those Handles Transfer?</h2>
-        <p><strong>Part 2 &mdash; Cross-Checkpoint Transfer (15-Cell Study):</strong> Next, we tested whether a direction extracted from one 4B checkpoint works zero-leakage inside a different, independently trained 4B checkpoint. Multi-layer steering works natively in 14 of 15 concept&times;model cells and transfers across checkpoints on 3 of 5 relational concepts &mdash; while revealing four distinct ways static vector cosine misleads, including high alignment (+0.71 to +0.79) paired with 0%&ndash;25% actual enactment.</p>
+        <p><strong>Part 2 &mdash; Cross-Checkpoint Transfer (15-Cell Study):</strong> Next, we tested whether a direction extracted from one 4B checkpoint works zero-leakage inside a different, independently trained 4B checkpoint. Multi-layer steering works natively in 14 of 15 concept&times;model cells and transfers across checkpoints on 3 of 5 relational concepts &mdash; while revealing four distinct ways static vector cosine misleads, including high alignment (+0.68 to +0.79) paired with 0%&ndash;25% actual enactment.</p>
 
         <h2>Why Static Directions Hit a Ceiling</h2>
         <p>The empirical pattern across both studies points in one direction: a static 1D vector is a useful probe, not the whole phenomenon. Concepts behave like active computations that form, repair, and interact across layers and tokens. Observing that process directly requires stepping beyond static directions &mdash; the motivation behind <a href="../the-cube/index.html">The Cube</a>.</p>
@@ -47,6 +47,10 @@
             <li>
               <a href="https://github.com/c-by-b-ai/concept-spectroscopy-public" target="_blank" rel="noopener">GitHub (Paper 1 Code)</a>
               <span class="resource-desc">Public code repository for Concept Spectroscopy</span>
+            </li>
+            <li>
+              <a href="https://github.com/c-by-b-ai/concept-spectroscopy-xmodel" target="_blank" rel="noopener">GitHub (Cross-Model Transfer Code)</a>
+              <span class="resource-desc">Standalone strict-LOCO repo &amp; blind-judged ledgers</span>
             </li>
           </ul>
         </div>

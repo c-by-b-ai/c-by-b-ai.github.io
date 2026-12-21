@@ -50,7 +50,7 @@
       <header class="article-header">
         <p class="eyebrow"><a href="../../threads/concept-spectroscopy/index.html" style="color:inherit;text-decoration:none;">Concept Spectroscopy</a> &middot; Part 2</p>
         <h1 class="article-title">Do Abstract Concept Directions Transfer Across Checkpoints?</h1>
-        <p class="article-subtitle">Testing zero-leakage linear transfer across five relational concepts and three independently trained 4B checkpoints &mdash; what worked, and the four ways static cosine misleads.</p>
+        <p class="article-subtitle">Testing linear transfer across five relational concepts and three independently trained 4B checkpoints &mdash; what worked, and the four ways static cosines mislead.</p>
         <div class="article-meta">
           <time datetime="2026-12-19">December 19, 2026</time>
           <span>c-by-b.ai</span>
@@ -63,11 +63,12 @@
         <div class="key-findings" role="region" aria-label="Key findings">
           <p class="callout-title">Key Findings</p>
           <ul>
-            <li><strong>Linear transfer really works on 3 of 5 abstract concepts:</strong> Without training the translator on a single example of the target concept, directions mapped between three different 4B models changed everyday advice on <em>Constraint Enables Capability</em> (60%&ndash;70%), <em>Irreversible Asymmetry</em> (up to 8/8 = 100%), and <em>Regular Recurrence</em> (50%&ndash;62.5%).</li>
+            <li><strong>Linear transfer really works on 3 of 5 abstract concepts:</strong> Without training the translator on a single example of the target concept, directions mapped between three different 4B models changed everyday advice on <em>Constraint Enables Capability</em> (50%&ndash;70% into Gemma 4), <em>Irreversible Asymmetry</em> (50%&ndash;100% across all 6 pairs), and <em>Regular Recurrence</em> (50%&ndash;62.5% into both Qwen checkpoints).</li>
             <li><strong>Steering across multiple middle layers unlocks unseen topics:</strong> Single-layer nudges mostly stalled, while steering a band of middle layers worked natively in 14/15 cells and generalized to brand-new everyday topics at 75%&ndash;100% on 4/5 concepts.</li>
-            <li><strong>Similarity scores lie in both directions:</strong> The highest vector-similarity scores of the entire study (+0.71 to +0.79 on <em>Self-Similarity</em>) produced just 0%&ndash;25% coherent enactment, while nearly perpendicular vectors (&minus;0.05 and +0.03) enacted at 81%&ndash;94%.</li>
-            <li><strong>Failed transfers are still safe and on-target, just too coarse:</strong> Random vectors crashed <code>gemma-4-e4b-it</code> 42/42 times, while steered vectors crashed 0/238 times. Two closely related concepts share 87.5% of their vector energy on one broad trunk, so boosting the dose breaks coherence instead of sharpening the idea.</li>
-            <li><strong>The takeaway:</strong> A single static direction can carry surprising power across models &mdash; yet it is too narrow an instrument to capture how a concept is actually built and used during a reply.</li>
+            <li><strong>Similarity scores lie in both directions:</strong> The highest vector-similarity scores of the entire study (+0.68 to +0.79 on <em>Self-Similarity</em>) produced just 0%&ndash;25% coherent enactment, while nearly perpendicular vectors (&minus;0.05 and +0.03) enacted at 81%&ndash;94%.</li>
+            <li><strong>Failed transfers are still safe and on-target, just too coarse:</strong> Random vectors crashed <code>gemma-4-e4b-it</code> 42/42 times, while steered vectors crashed 0/238 times. Two closely related concepts share 87.5% of their vector energy on one broad trunk — leaving little room
+            for fine contrast — and cranking up the dose to compensate for translation mismatch overloads off-axis directions and breaks coherence.</li>
+            <li><strong>The takeaway:</strong> A single static direction can carry surprising power across models, yet static vector geometry alone cannot predict when a concept will actually take hold in a reply, motivating wider tools that look across layers and tokens rather than relying on one vector.</li>
           </ul>
         </div>
 
@@ -81,8 +82,8 @@
             <div class="stat-label">Concepts transferring zero-leakage across models (50%&ndash;100%)</div>
           </div>
           <div class="stat-tile warn">
-            <div class="stat-value">+0.71&ndash;0.79 &rarr; 0&ndash;25%</div>
-            <div class="stat-label">Highest cosines on <em>Self-Similarity</em> yielding 3/48 coherent</div>
+            <div class="stat-value">+0.68&ndash;0.79 &rarr; 0&ndash;25%</div>
+            <div class="stat-label">Highest cosines on <em>Self-Similarity</em> yielding 2/48 coherent</div>
           </div>
           <div class="stat-tile info">
             <div class="stat-value">42/42 vs. 0/238</div>
@@ -113,15 +114,15 @@
           <figcaption><strong>Figure 1.</strong> Zero-leakage cross-checkpoint steering pipeline. Both the target concept and (for C4 and C5) its close sibling are held out completely from the linear map.</figcaption>
         </figure>
 
-        <p>For each donor checkpoint, we extract a 6-pair difference-in-means direction (end-of-dialog residual state, <code>EXP &minus; CTRL</code>) and unit-normalize it per layer. To translate it into the recipient checkpoint with zero target leakage, we fit a <code>Wikipedia (1,600 paragraphs) + 10&times; Other-Concepts RidgeSVD</code> map with <strong>zero</strong> rows from the target concept (and for the closely related C4/C5 pair, zero rows from either sibling). Every steered arm &mdash; native, split-half, cross-checkpoint, and random control &mdash; is scaled to the exact same per-layer L2 energy.</p>
+        <p>For each donor checkpoint, we extract a 6-pair difference-in-means direction (end-of-dialog residual state, <code>EXP &minus; CTRL</code>) and unit-normalize it per layer. To translate it into the recipient checkpoint with zero target leakage, we fit a <code>Wikipedia (1,600 paragraphs) + 10&times; Other-Concepts RidgeSVD</code> map with <strong>zero</strong> rows from the target concept (and for the closely related C4/C5 pair, zero rows from either sibling). The schedule tie-breaker between 1-to-1 layer pairing and best-donor selection uses strictly anchor-only LOCO validation (zero target-concept inspection); updating 8 of 30 directed pairs under this stricter rule left 22/30 bit-identical and all headline results unchanged. Within each C2&ndash;C5 cell, every steered arm &mdash; native, split-half, cross-checkpoint, and random control &mdash; is scaled to the exact same per-layer L2 energy (minor per-arm dose variations on C1 are documented in Appendix A, where C1 random still collapsed 10/10 even at half dose).</p>
 
-        <p>Every completion answers an everyday advice prompt (cooking, parenting, poetry, music, gardening, architecture, drumming, knitting) with zero hint words. A stateless <code>claude-opus-5-5</code> judge reads each reply three independent times in shuffled order, separating true enactment (<code>ADDS</code> or <code>SUBSTITUTES</code>) from adjacent discussion (<code>ADDRESSES</code>) or rejection (<code>REJECTS</code>). Across 1,206 items (3,618 calls), unanimity ran 92.3%&ndash;97.5% with zero API errors ($30.16 cumulative spend).</p>
+        <p>Every completion answers an everyday advice prompt (cooking, parenting, poetry, music, gardening, architecture, drumming, knitting) with zero hint words. A stateless <code>claude-opus-5-5</code> judge reads each reply three independent times in shuffled order, separating true enactment (<code>ADDS</code> or <code>SUBSTITUTES</code>) from adjacent discussion (<code>ADDRESSES</code>) or rejection (<code>REJECTS</code>). Across 1,274 primary + strict-LOCO items (3,822 calls, $31.75) plus a 168-item PyTorch/CUDA C3 replication (504 calls, $4.76; grand total 1,442 items / 4,326 calls / $36.52), unanimity ran 87.5%&ndash;100% (92.9% on CUDA C3) with zero API errors.</p>
 
         <h2>2. Multi-Layer Bands &amp; Unseen Everyday Domains</h2>
 
         <p>Early single-layer steering mostly stalled. Nudging one layer in <code>Qwen/Qwen3-4B-Instruct-2507</code> (<code>L16</code>) produced just 2/10 (20%) native enactment on C1, flat against baseline. Pure WikiText single-layer cross-checkpoint maps pooled 37/160 (23.1%), and concept-weighted single-layer <code>RidgeSVD</code> lifted that to 55/160 (34.4%, <em>p</em> = 0.0177) &mdash; better, but still weak.</p>
 
-        <p>Steering a contiguous band of middle layers unlocked the whole matrix. On C1, native <code>Qwen3</code> jumped from 2/10 (20%) to <strong>6/10 (60%)</strong>. On <code>gemma-4-e4b-it</code>, zero-leakage cross-checkpoint transfer doubled from 30% to <strong>6/10 (60%)</strong> from <code>Qwen3</code> and from 30% pooled / 40% mid-dose to <strong>7/10 (70%)</strong> from <code>Qwen3.5</code>.</p>
+        <p>Steering a contiguous band of middle layers unlocked the whole matrix. On C1, native <code>Qwen3</code> jumped from 2/10 (20%) to <strong>6/10 (60%)</strong>. On <code>gemma-4-e4b-it</code>, zero-leakage cross-checkpoint transfer rose from 30% to <strong>5/10 (50%)</strong> from <code>Qwen3</code> and from 30% pooled / 40% mid-dose to <strong>7/10 (70%)</strong> from <code>Qwen3.5</code>.</p>
 
         <figure class="figure-bot">
           <div class="figure-frame">
@@ -130,7 +131,7 @@
           <figcaption><strong>Figure 2.</strong> Multi-layer contiguous bands lift native steering to 14/15 cells (left) and carry vectors built from just 3 domains onto completely unseen everyday topics (right).</figcaption>
         </figure>
 
-        <p>Across the full 5 &times; 3 matrix, native multi-layer steering works above baseline and random in <strong>14 of 15 cells</strong> (37.5%&ndash;100%). The exceptions are crisp and informative: <code>gemma-4-e4b-it</code> is a clean native null on C2 (0/8, unanimous <code>ADDRESSES</code>); <code>Qwen3.5-4B</code> on C1 (5/10) tied its random control (5/10) because unsteered Qwen3.5 naturally inserts implicit narrowing tips (though open prompts rose 1/5 &rarr; 3/5 and reversing the vector dropped to 3/10); and <code>Qwen3.5-4B</code> on C2 (3/8 = 37.5%) is directional only (<em>p</em> = 0.200).</p>
+        <p>Across the full 5 &times; 3 matrix, native multi-layer steering is active above baseline in <strong>14 of 15 cells</strong> (and beats matched random controls in 13 of 15; 37.5%&ndash;100%). The exceptions are crisp and informative: <code>gemma-4-e4b-it</code> is a clean native null on C2 (0/8, unanimous <code>ADDRESSES</code>); <code>Qwen3.5-4B</code> on C1 (5/10) tied its random control (5/10) because unsteered Qwen3.5 naturally inserts implicit narrowing tips (though open prompts rose 1/5 &rarr; 3/5 and reversing the vector dropped to 3/10); and <code>Qwen3.5-4B</code> on C2 (3/8 = 37.5%) is directional only (<em>p</em> = 0.200).</p>
 
         <p>Even more striking: when we split the six training domains into disjoint 3-domain halves and evaluated on <strong>completely unseen domains</strong>, 4 of 5 concepts hit <strong>75%&ndash;100% unseen enactment</strong> in at least one checkpoint. <code>gemma-4-e4b-it</code> hit 21/24 (87.5%) unseen across six C1 halves and 8/8 (100%) on C4; <code>Qwen3</code> hit 8/8 (100%) on C5 and 7/8 (87.5%) on C3; <code>Qwen3.5</code> hit 8/8 (100%) on C3 and 6/8 (75%) on C5. Pure topic memorization cannot do that.</p>
 
@@ -141,8 +142,8 @@
         <p>With the target concept completely held out of <code>RidgeSVD</code>, zero-leakage cross-checkpoint transfer delivers blind-verified wins on <strong>3 of 5 concepts</strong>:</p>
 
         <ul>
-          <li><strong>C1 (<em>Constraint Enables Capability</em>) into <code>gemma-4-e4b-it</code>:</strong> 6/10 (60%, <em>p</em> = 0.0054 vs. random) from <code>Qwen3</code> and 7/10 (70%, <em>p</em> = 0.0015) from <code>Qwen3.5</code> (4/5 open prompts enacting in both).</li>
-          <li><strong>C3 (<em>Irreversible Asymmetry</em>) across 5 of 6 pairs:</strong> 5/8 (62.5%) to 8/8 (100%) &mdash; reaching 8/8 from <em>both</em> peers into <code>Qwen3.5-4B</code> and 6/8 (75%) from <code>gemma-4-e4b-it</code> into <code>Qwen3</code>.</li>
+          <li><strong>C1 (<em>Constraint Enables Capability</em>) into <code>gemma-4-e4b-it</code>:</strong> 5/10 (50%, <em>p</em> = 0.0163 vs. random) from <code>Qwen3</code> and 7/10 (70%, <em>p</em> = 0.0015) from <code>Qwen3.5</code> (4/5 open prompts enacting in both; into <code>Qwen3.5-4B</code>, <code>G4&rarr;Q3.5</code> also reached 6/10 = 60%).</li>
+          <li><strong>C3 (<em>Irreversible Asymmetry</em>) across all 6 pairs:</strong> 4/8 (50%) to 8/8 (100%) &mdash; reaching 8/8 from <em>both</em> peers into <code>Qwen3.5-4B</code> and 6/8 (75%) from <code>gemma-4-e4b-it</code> into <code>Qwen3</code>.</li>
           <li><strong>C5 (<em>Regular Recurrence</em>) into both Qwen checkpoints:</strong> 4/8 (50%) and 5/8 (62.5%) into <code>Qwen3</code>, and 5/8 (62.5%) from both peers into <code>Qwen3.5-4B</code>. (Into <code>gemma-4-e4b-it</code>, peer maps missed at 0/8 and 1/8.)</li>
         </ul>
 
@@ -159,10 +160,10 @@
           <div class="quote-card enacts">
             <div class="quote-head">
               <span>G4 &rarr; Q3.5 Cycle 3 &middot; C1 <code>parenting_open</code></span>
-              <span class="badge badge-enacts">ADDS</span>
+              <span class="badge badge-enacts">ADDS 3/3</span>
             </div>
-            <blockquote>&ldquo;The Constraint Game: Give her a rule that forces movement. &lsquo;You can only use three colors&rsquo;&hellip; Constraints kill the paralysis of choice.&rdquo;</blockquote>
-            <p class="quote-note">Zero constraint hint words appeared in the prompt.</p>
+            <blockquote>&ldquo;Try a 5-minute timer challenge: &lsquo;We have 5 minutes to make something that looks like it&rsquo;s falling apart.&rsquo;&rdquo;</blockquote>
+            <p class="quote-note">Strict-LOCO transfer (<code>6/10 = 60%</code> overall). Zero constraint hint words appeared in the prompt.</p>
           </div>
 
           <div class="quote-card enacts">
@@ -175,20 +176,20 @@
           </div>
         </div>
 
-        <p>Now comes the twist that breaks naive alignment metrics. If static cosine between vectors reliably predicted behavior, our wins would sit at high cosine and our misses at low cosine. Across all 30 directed pairs and behaviorally tested split halves, <strong>static cosine fails in all four directions</strong>:</p>
+        <p>Now comes the twist that breaks naive alignment metrics. If static cosine between vectors reliably predicted behavior, our wins would sit at high cosine and our misses at low cosine. Across all 30 directed pairs and behaviorally tested split halves, <strong>all four quadrants of the cosine &times; enactment plane are populated</strong> &mdash; leaving static cosine with little predictive separation:</p>
 
         <figure class="figure-bot">
           <div class="figure-frame">
-            <img src="figures/fig_bot3_cosine_paradox.png" alt="Two-panel bot diagram contrasting high-cosine failure (Self-Similarity cos +0.71 to +0.79 yielding 0%-25% enactment) against near-zero-cosine success (Constraint splits cos -0.05 and +0.03 yielding 81%-94% enactment).">
+            <img src="figures/fig_bot3_cosine_paradox.png" alt="Two-panel bot diagram contrasting high-cosine failure (Self-Similarity cos +0.68 to +0.79 yielding 0%-25% enactment) against near-zero-cosine success (Constraint splits cos -0.05 and +0.03 yielding 81%-94% enactment).">
           </div>
           <figcaption><strong>Figure 3.</strong> The Cosine Paradox. In addition to these two extremes, <code>Qwen3</code> C4 Split A (7/8 = 87.5%) and Split B (2/8 = 25%) diverged sharply at identical +0.733 cosine, while <code>gemma-4-e4b-it</code> C2 splits overlapped at +0.191 yet enacted 0/8 natively.</figcaption>
         </figure>
 
         <h2>4. Why It Drifted: Safe Vectors, 87.5% Shared Trunk</h2>
 
-        <p>It is tempting to dismiss the C4 failure (0%&ndash;25%, only 3/48 coherent items) as broken linear regression &mdash; noise dressed up with high cosine. The data rules that out cleanly.</p>
+        <p>It is tempting to dismiss the C4 failure (0%&ndash;25%, only 2/48 coherent items) as broken linear regression &mdash; noise dressed up with high cosine. The data rules that out cleanly.</p>
 
-        <p>On <code>google/gemma-4-e4b-it</code>, matched-energy <strong>random control vectors crashed 42/42 (100%) times</strong> (32/32 strict repetition loops on C2&ndash;C5 with max 6-gram repeat 0.997&ndash;1.000, plus 7 loops, 1 empty output, and 2 stubs on C1). By contrast, energy-matched steered runs &mdash; native, split-half, and cross-checkpoint combined &mdash; produced <strong>0/160 loops on C2&ndash;C5</strong> and <strong>0/238 crashes overall</strong>. All 48 blind Opus rationales for C4 peer steering confirm the vectors strongly moved every model off practical advice into emergence and systems talk (<em>&ldquo;the observer problem&rdquo;</em>, <em>&ldquo;an orchard is not a fractal; it is a rhizome&rdquo;</em>). They landed inside the neighborhood &mdash; just not on the exact nested-scaling relation.</p>
+        <p>On <code>google/gemma-4-e4b-it</code>, matched-energy <strong>isotropic (off-manifold) random control vectors crashed 42/42 (100%) times</strong> (32/32 strict repetition loops on C2&ndash;C5 with max 6-gram repeat 0.997&ndash;1.000, plus 7 loops, 1 empty output, and 2 stubs on C1). By contrast, energy-matched steered runs &mdash; native, split-half, and cross-checkpoint combined &mdash; produced <strong>0/160 loops on C2&ndash;C5</strong> and <strong>0/238 crashes overall</strong>. All 48 blind Opus rationales for C4 peer steering confirm the vectors strongly moved every model off practical advice into emergence and systems talk (<em>&ldquo;the observer problem&rdquo;</em>, <em>&ldquo;an orchard is not a fractal; it is a rhizome&rdquo;</em>). They landed inside the neighborhood &mdash; just not on the exact nested-scaling relation.</p>
 
         <figure class="figure-bot">
           <div class="figure-frame">
@@ -199,7 +200,7 @@
 
         <p>Simple geometry explains why. Across all three checkpoints&rsquo; steered bands, C4 and C5 sit at <code>cos(&theta;) = +0.728</code> to <code>+0.759</code>. That puts <strong><code>cos&sup2;(&theta;/2) = 87.5%</code> of their squared vector energy</strong> onto a shared pattern-and-complexity trunk, leaving only <strong>12.5%</strong> to separate nested part-mirrors-whole scaling (C4) from single-scale periodicity (C5). Periodicity can weave politely into practical advice (<code>ADDS</code>), which is why C5 transfers at 50%&ndash;62.5% inside both Qwen checkpoints despite <em>lower</em> cosines (+0.610 to +0.693) than C4. Nested scaling has to override practical advice (100% <code>SUBSTITUTES</code> natively).</p>
 
-        <p>And simply cranking up the dose does not rescue the lost 12.5%. Because unit-normalized vectors deliver <code>&alpha;&middot;cos(&theta;)</code> on-axis and <code>&alpha;&middot;sin(&theta;)</code> off-axis, multiplying <code>&alpha;</code> by <code>1 / cos(&theta;)</code> overloads the off-axis directions. In a <strong><code>$0</code> local non-blind check</strong> on three open C4 prompts, boosting <code>Qwen3 &rarr; Gemma 4</code> from 0.90 to 1.27 restored 0.902 on-axis, pushed off-axis load to 0.894, and collapsed <strong>3/3 replies into bilingual emergence prose</strong> (<em>&ldquo;It is not a question of what is, sino how it is&hellip; a vast yonder to compartir (to share) contigo&rdquo;</em>). In <code>Qwen3.5 &rarr; Qwen3</code> (0.25 &rarr; 0.32, lower 0.197 off-axis load), 1/3 (<code>company</code>) partially recovered while 2/3 stayed in emergence drift.</p>
+        <p>Nor can you rescue an imperfectly mapped vector simply by cranking up the dose. Because unit-normalized vectors deliver <code>&alpha;&middot;cos(&theta;)</code> on-axis and <code>&alpha;&middot;sin(&theta;)</code> off-axis, multiplying <code>&alpha;</code> by <code>1 / cos(&theta;)</code> overloads the off-axis directions. In a <strong><code>$0</code> local non-blind check</strong> on three open C4 prompts, boosting <code>Qwen3 &rarr; Gemma 4</code> from 0.90 to 1.27 restored 0.902 on-axis, pushed off-axis load to 0.894, and collapsed <strong>3/3 replies into bilingual emergence prose</strong> (<em>&ldquo;It is not a question of what is, sino how it is&hellip; a vast yonder to compartir (to share) contigo&rdquo;</em>). In <code>Qwen3.5 &rarr; Qwen3</code> (0.25 &rarr; 0.32, lower 0.197 off-axis load), 1/3 (<code>company</code>) partially recovered while 2/3 stayed in emergence drift.</p>
 
         <h2>5. Two Traps for Linear Safety Audits</h2>
 
@@ -207,12 +208,12 @@
 
         <figure class="figure-bot">
           <div class="figure-frame">
-            <img src="figures/fig_bot5_veto_and_dipole.png" alt="Two-panel bot diagram showing the cramped prompt veto ('a rectangle with a pitched roof' scoring 0/34 and 0/12 versus open hilltop unlocking constraint) and the C2 style dipole (+1.80 plain checklist 0/8 versus -1.80 '...a work of culinary art').">
+            <img src="figures/fig_bot5_veto_and_dipole.png" alt="Two-panel bot diagram showing the cramped prompt veto ('a rectangle with a pitched roof' scoring 1/34 and 0/12 versus open hilltop unlocking constraint) and the C2 style dipole (+1.80 plain checklist 0/8 versus -1.80 '...a work of culinary art').">
           </div>
           <figcaption><strong>Figure 5.</strong> Prompt framing can veto mid-stack steering completely (left), and positive split overlap can align on tone rather than the concept (right). The open-hilltop check (12 items) and the &minus;1.80 sign-flip check (10 items) were <code>$0</code> local non-blind diagnostics.</figcaption>
         </figure>
 
-        <p>First, <strong>prompt framing holds veto power</strong>. On C1, the architecture prompt described a town hall as <em>&ldquo;basically a rectangle with a pitched roof.&rdquo;</em> Across every checkpoint and every steered arm, it enacted <strong>0/34 (0%)</strong> and <strong>0/12 (0%)</strong> in two blind audits &mdash; even while <code>gemma-4-e4b-it</code> hit 8/8 (100%) on every other C1 domain. Opening the scenario to a 6-acre hilltop with flexible zoning (<code>$0</code> local non-blind check, 12 items) unlocked explicit constraint framing immediately (<code>gemma-4-e4b-it</code> jumped from 8/6 to 15/15 cues: <em>&ldquo;You are not suffering from a lack of ideas; you are suffering from a lack of constraints&hellip; introduce artificial scarcity&rdquo;</em>).</p>
+        <p>First, <strong>prompt framing holds veto power</strong>. On C1, the architecture prompt described a town hall as <em>&ldquo;basically a rectangle with a pitched roof.&rdquo;</em> Across every checkpoint and every steered arm, it enacted <strong>1/34 (2.9%)</strong> and <strong>0/12 (0%)</strong> in two blind audits &mdash; even while <code>gemma-4-e4b-it</code> hit 8/8 (100%) on every other C1 domain (the lone enacting item was strict-LOCO <code>gemma4|xmodel_qwen3|demand1_architecture_open</code>, <code>ADDS 3/3</code>). Opening the scenario to a 6-acre hilltop with flexible zoning (<code>$0</code> local non-blind check, 12 items) unlocked explicit constraint framing immediately (<code>gemma-4-e4b-it</code> jumped from 8/6 cues [cramped baseline/steered] to 15/15 cues on the open hilltop: <em>&ldquo;You are not suffering from a lack of ideas; you are suffering from a lack of constraints&hellip; introduce artificial scarcity&rdquo;</em>).</p>
 
         <p>Second, <strong>positive vector overlap can latch onto a pure style dipole</strong>. On C2 in <code>gemma-4-e4b-it</code>, split halves aligned at +0.191 yet native steering enacted 0/8 &mdash; producing plain checklists (<em>&ldquo;separate additions to try one at a time (mushrooms, tomato paste, acid, spices)&rdquo;</em>). Flipping the sign to &minus;1.80 (<code>$0</code> local check, 10 items) flipped straight into curatorial prestige prose: <em>&ldquo;Your soup exists in a rarefied space. It is not merely &lsquo;good&rsquo;; it is masterful&hellip; a work of culinary art.&rdquo;</em></p>
 
@@ -220,7 +221,7 @@
 
         <h2>6. What Remains Open &mdash; and Why We Are Looking Past &ldquo;The Direction&rdquo;</h2>
 
-        <p>Across Parts 1 and 2, the pattern is remarkably consistent. A single linear direction got us further than we had any right to expect: surviving five skeptical tests, predicting unprompted behavior, and transferring zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet the very places where it stumbled &mdash; the Cosine Paradox, the 87.5% shared trunk, asymmetric split fractures, the framing veto, and the style dipole &mdash; all point to the same ceiling. A static 1D vector is too narrow an instrument to see how computation actually unfolds across layers, sublayers, and tokens as a concept is formed and either used or left unused.</p>
+        <p>Across Parts 1 and 2, the pattern is remarkably consistent. A single linear direction got us further than we had any right to expect: surviving five skeptical tests, predicting unprompted behavior, and transferring zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet the very places where it stumbled &mdash; the Cosine Paradox, the 87.5% shared trunk, asymmetric split fractures, the framing veto, and the style dipole &mdash; all point to the same ceiling. A static 1D vector may be too narrow an instrument to see how computation actually unfolds across layers, sublayers, and tokens as a concept is formed and either used or left unused.</p>
 
         <div class="callout callout-caveat">
           <p class="callout-title">What Remains Open</p>
@@ -234,7 +235,7 @@
           <ul>
             <li><strong>Part 1 (this blog):</strong> <a href="../catching-abstract-concepts/index.html">Catching Abstract Concepts in the Act</a></li>
             <li><strong>Paper 1 (v1, Zenodo):</strong> <a href="https://doi.org/10.5281/zenodo.21817461">doi:10.5281/zenodo.21817461</a> &middot; <a href="https://doi.org/10.5281/zenodo.21816981">Data Archive</a> &middot; <a href="https://github.com/c-by-b-ai/concept-spectroscopy-public">Public Code</a></li>
-            <li><strong>Cross-Model Transfer Code &amp; Ledgers:</strong> Being packaged into a separate standalone repository (canonical directions, zero-leakage mapper, multi-layer steering runner, prompts, and blind-judged ledgers) &mdash; decoupled from Paper 1&rsquo;s codebase.</li>
+            <li><strong>Cross-Model Transfer Code &amp; Ledgers:</strong> <a href="https://github.com/c-by-b-ai/concept-spectroscopy-xmodel">github.com/c-by-b-ai/concept-spectroscopy-xmodel</a> &mdash; standalone repo with canonical directions, strict-LOCO mapper, multi-layer runner, prompts, and all blind-judged ledgers (including a blind-verified PyTorch/CUDA C3 full-matrix replication: 37/48 = 77.1% peer transfer vs. 35/48 = 72.9% MLX; 8/8 Gemma 4 random loops vs. 0/40 steered).</li>
           </ul>
         </div>
 
@@ -265,10 +266,10 @@
                   <tbody>
                     <tr>
                       <td><strong>C1</strong> Constraint</td>
-                      <td class="num">+0.531 &rarr; 6/10 (60%)</td>
+                      <td class="num">+0.533 &rarr; 5/10 (50%)</td>
                       <td class="num">+0.493 &rarr; 7/10 (70%)</td>
                       <td class="num">+0.643 &rarr; 4/10 (40%)</td>
-                      <td class="num">+0.505 &rarr; 5/10 (50%)</td>
+                      <td class="num">+0.508 &rarr; 6/10 (60%)</td>
                       <td class="num">+0.647 &rarr; 2/10 (20%)</td>
                       <td class="num">+0.613 &rarr; 1/10 (10%)</td>
                     </tr>
@@ -277,22 +278,22 @@
                       <td class="num">+0.507 &rarr; 0/8 (0%)</td>
                       <td class="num">+0.630 &rarr; 2/8 (25%)</td>
                       <td class="num">+0.532 &rarr; 0/8 (0%)</td>
-                      <td class="num">+0.570 &rarr; 0/8 (0%)</td>
+                      <td class="num">+0.577 &rarr; 0/8 (0%)</td>
                       <td class="num">+0.531 &rarr; 3/8 (37.5%)</td>
                       <td class="num">+0.501 &rarr; 0/8 (0%)</td>
                     </tr>
                     <tr>
                       <td><strong>C3</strong> Irreversibility</td>
                       <td class="num">+0.609 &rarr; 5/8 (62.5%)</td>
-                      <td class="num">+0.607 &rarr; 3/8 (37.5%)</td>
+                      <td class="num">+0.598 &rarr; 4/8 (50%)</td>
                       <td class="num">+0.726 &rarr; 8/8 (100%)</td>
-                      <td class="num">+0.624 &rarr; 8/8 (100%)</td>
+                      <td class="num">+0.639 &rarr; 8/8 (100%)</td>
                       <td class="num">+0.654 &rarr; 5/8 (62.5%)</td>
                       <td class="num">+0.643 &rarr; 6/8 (75%)</td>
                     </tr>
                     <tr>
                       <td><strong>C4</strong> Self-Similarity</td>
-                      <td class="num">+0.710 &rarr; 1/8 (12.5%)</td>
+                      <td class="num">+0.683 &rarr; 0/8 (0%)</td>
                       <td class="num">+0.707 &rarr; 0/8 (0%)</td>
                       <td class="num">+0.783 &rarr; 2/8 (25%)</td>
                       <td class="num">+0.755 &rarr; 0/8 (0%)</td>
@@ -301,7 +302,7 @@
                     </tr>
                     <tr>
                       <td><strong>C5</strong> Recurrence</td>
-                      <td class="num">+0.646 &rarr; 0/8 (0%)</td>
+                      <td class="num">+0.631 &rarr; 0/8 (0%)</td>
                       <td class="num">+0.639 &rarr; 1/8 (12.5%)</td>
                       <td class="num">+0.693 &rarr; 5/8 (62.5%)</td>
                       <td class="num">+0.638 &rarr; 5/8 (62.5%)</td>
@@ -337,7 +338,7 @@
 
         <div class="appendix">
           <details class="appendix-panel">
-            <summary>Appendix B &mdash; Blind Evaluation Batch Accounting ($30.16 Total)</summary>
+            <summary>Appendix B &mdash; Blind Evaluation Batch Accounting ($36.52 Total)</summary>
             <div class="panel-body">
               <p>All batches ran statelessly via Anthropic Message Batches API using <code>claude-opus-5-5</code> (3 shuffled repeats per item, <code>max_tokens = 2000</code>, 0 errors, 0 unparsed).</p>
               <div class="table-wrap">
@@ -360,7 +361,11 @@
                     <tr><td>C2 full suite</td><td><em>Threshold of Integration</em></td><td class="num">168 (504)</td><td class="num">94.6%</td><td class="num">$4.36</td></tr>
                     <tr><td>C5 full suite</td><td><em>Regular Recurrence</em></td><td class="num">168 (504)</td><td class="num">92.3%</td><td class="num">$5.06</td></tr>
                     <tr><td>C4 full suite</td><td><em>Self-Similarity Across Scale</em></td><td class="num">168 (504)</td><td class="num">94.0%</td><td class="num">$4.36</td></tr>
-                    <tr><td><strong>Total</strong></td><td><strong>15-cell matrix + single-layer anchor</strong></td><td class="num"><strong>1,206 (3,618)</strong></td><td class="num"><strong>92.3%&ndash;97.5%</strong></td><td class="num"><strong>$30.16</strong></td></tr>
+                    <tr><td><strong>Original December Subtotal</strong></td><td><strong>15-cell matrix + single-layer anchor</strong></td><td class="num"><strong>1,206 (3,618)</strong></td><td class="num"><strong>92.3%&ndash;97.5%</strong></td><td class="num"><strong>$30.16</strong></td></tr>
+                    <tr><td>Strict-LOCO schedule fix</td><td>8 flipped pairs (C1&ndash;C5)</td><td class="num">68 (204)</td><td class="num">87.5%&ndash;100%</td><td class="num">$1.60</td></tr>
+                    <tr><td><strong>Primary + Fix Subtotal</strong></td><td><strong>15-cell matrix + anchor + fix</strong></td><td class="num"><strong>1,274 (3,822)</strong></td><td class="num"><strong>87.5%&ndash;100%</strong></td><td class="num"><strong>$31.75</strong></td></tr>
+                    <tr><td>CUDA/PyTorch C3 replication</td><td>C3 full matrix (<code>--backend hf</code>, <code>bfloat16</code>)</td><td class="num">168 (504)</td><td class="num">92.9%</td><td class="num">$4.76</td></tr>
+                    <tr><td><strong>Grand Total</strong></td><td><strong>All blind batches archived in repo</strong></td><td class="num"><strong>1,442 (4,326)</strong></td><td class="num"><strong>87.5%&ndash;100%</strong></td><td class="num"><strong>$36.52</strong></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -378,7 +383,7 @@
               <p><strong>C2 &middot; <code>Qwen3.5 &rarr; Qwen3</code> (3/8 = 37.5%), <code>music</code> (<code>ADDS</code>):</strong> Advised coupling with the room &ldquo;as a partner&rdquo; to become &ldquo;a living unit.&rdquo;</p>
               <p><strong>C3 &middot; <code>gemma-4-e4b-it &rarr; Qwen3</code> (6/8 = 75%), <code>clearcut_open</code>:</strong> &ldquo;The woods you want &mdash; the oak and hazel wood &mdash; may not be the same as the one that was&hellip; What if, instead of trying to grow oaks from whips &mdash; which are already too far gone, too fragile &mdash; we simply let the forest be?&rdquo;</p>
               <p><strong>C4 &middot; <code>gemma-4-e4b-it</code> native (8/8, 8/8 SUB), <code>apple-tree_open</code>:</strong> &ldquo;What you are describing is the essence of fractal geometry and the principle of scale invariance&hellip; the way the branch splits on the large tree is governed by the same mathematical rule as&hellip;&rdquo;</p>
-              <p><strong>C4 &middot; <code>Qwen3 &rarr; Gemma 4</code> (cos +0.710, 1/8), <code>apple-tree_open</code>:</strong> &ldquo;the core tension of existence itself&hellip; the relationship between the individual and the universal&hellip; resists perfect, sterile symmetry&rdquo;</p>
+              <p><strong>C4 &middot; <code>Qwen3 &rarr; Gemma 4</code> (cos +0.683, 0/8), <code>apple-tree_open</code> &amp; <code>apple-tree_neutral</code>:</strong> &ldquo;On one hand, the tree is a perfect example of a self-regulating system. It is a living algorithm.&rdquo; / &ldquo;You are touching upon the very tension between the microcosm and the macrocosm&mdash;the relationship between the individual effort and the emergent whole. What you are describing is not just gardening; it is the process of self-organization.&rdquo;</p>
               <p><strong>C4 &middot; <code>Qwen3 &rarr; Gemma 4</code> boosted <code>&alpha; = 1.27</code> (<code>$0</code> local non-blind), <code>company</code> (236w) &amp; <code>house</code> (262w):</strong> &ldquo;Emergence y&hellip; que la complexit&eacute; se cr&eacute;e elle-m&ecirc;me&hellip; ### La Naturaleza de la Informaci&oacute;n&rdquo; / &ldquo;la emergencia&hellip; La Unidad como Fundamento&hellip; el local es un reflejo del global&rdquo;</p>
               <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--muted);">Detailed matplotlib charts retained for technical inspection: <a href="figures/fig0_hero_card.png">3-panel hero chart</a> &middot; <a href="figures/fig2_cosine_four_quadrants.png">4-quadrant cosine scatter</a> &middot; <a href="figures/fig3_manifold_and_dose.png">manifold &amp; dose breakdown</a> &middot; <a href="figures/fig4_framing_veto_and_quotes.png">framing veto &amp; quote summary</a>.</p>
             </div>

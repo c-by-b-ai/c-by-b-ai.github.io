@@ -171,7 +171,7 @@
     "subtitle": "Testing zero-leakage linear transfer across 5 relational concepts and 3 independently trained 4B language model checkpoints — and the four ways static cosine misleads.",
     "date": "2026-12-19",
     "series": "Concept Spectroscopy · Part 2",
-    "summary": "Multi-layer steering works natively in 14/15 cells and transfers zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet static vector cosine breaks down in every quadrant — culminating in +0.71 to +0.79 alignment yielding 0%–25% enactment. Here is what held up, what broke, and why static 1D directions hit their ceiling.",
+    "summary": "Multi-layer steering works natively in 14/15 cells and transfers zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet static vector cosines mislead across all four quadrants — culminating in +0.68 to +0.79 alignment yielding 0%–25% enactment. Here is what held up, what broke, and why we have to look past 1D directions.",
     "reading_time": "9 min read",
     "path": "posts/xmodel-concept-transfer/"
   },
