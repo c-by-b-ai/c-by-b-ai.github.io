@@ -64,11 +64,10 @@
         <div class="key-findings" role="region" aria-label="Key findings">
           <p class="callout-title">Key Findings</p>
           <ul>
-            <li><strong>Linear transfer really works on 3 of 5 abstract concepts:</strong> Without training the translator on a single example of the target concept, directions mapped between three different 4B models changed everyday advice on <em>Constraint Enables Capability</em> (50%&ndash;70% into Gemma 4), <em>Irreversible Asymmetry</em> (50%&ndash;100% across all 6 pairs), and <em>Regular Recurrence</em> (50%&ndash;62.5% into both Qwen checkpoints).</li>
-            <li><strong>Steering across multiple middle layers unlocks unseen topics:</strong> Single-layer nudges mostly stalled, while steering a band of middle layers worked natively in 14/15 cells and generalized to brand-new everyday topics at 75%&ndash;100% on 4/5 concepts.</li>
+            <li><strong>Linear transfer beats baseline on 2 of 5 abstract concepts, with a third directional at <em>n</em> = 10:</strong> Without training the translator on a single example of the target concept, mapped directions lifted everyday advice clearly above unsteered baseline on <em>Irreversible Asymmetry</em> (50%&ndash;100% across all 6 pairs; pooled 36/48 vs. 7/24 baseline, one-sided Fisher <em>p</em> = 0.00024) and <em>Regular Recurrence</em> into both Qwen checkpoints (50%&ndash;62.5%; pooled 19/32 vs. 2/16 baseline, one-sided <em>p</em> = 0.0020). <em>Constraint Enables Capability</em> was directional into Gemma 4 (5/10, 7/10 vs. 4/10 baseline; one-sided <em>p</em> = 0.50, 0.18).</li>
+            <li><strong>Steering across multiple middle layers unlocks unseen topics:</strong> Single-layer nudges mostly stalled, while steering a band of middle layers was active above baseline in 14/15 cells (13/15 beating random) and generalized to brand-new everyday topics at 75%&ndash;100% on 4/5 concepts.</li>
             <li><strong>Similarity scores lie in both directions:</strong> The highest vector-similarity scores of the entire study (+0.68 to +0.79 on <em>Self-Similarity</em>) produced just 0%&ndash;25% coherent enactment, while nearly perpendicular vectors (&minus;0.05 and +0.03) enacted at 81%&ndash;94%.</li>
-            <li><strong>Failed transfers are still safe and on-target, just too coarse:</strong> Random vectors crashed <code>gemma-4-e4b-it</code> 42/42 times, while steered vectors crashed 0/238 times. Two closely related concepts share 87.5% of their vector energy on one broad trunk — leaving little room
-            for fine contrast — and cranking up the dose to compensate for translation mismatch overloads off-axis directions and breaks coherence.</li>
+            <li><strong>Transferred vectors preserve model coherence where random vectors fail (headline manifold finding):</strong> Isotropic random directions crashed <code>gemma-4-e4b-it</code> 42/42 times (including 10/10 on C1 even at half dose), while steered vectors &mdash; including failed transfers &mdash; crashed 0/238 times. On C4/C5, two closely related concepts share 87.5% of their vector energy on one broad trunk &mdash; leaving little room for fine contrast &mdash; and cranking up the dose to compensate for translation mismatch overloads off-axis directions and breaks coherence.</li>
             <li><strong>The takeaway:</strong> A single static direction can carry surprising power across models, yet static vector geometry alone cannot predict when a concept will actually take hold in a reply, motivating wider tools that look across layers and tokens rather than relying on one vector.</li>
           </ul>
         </div>
@@ -79,8 +78,8 @@
             <div class="stat-label">Native multi-layer cells active (37.5%&ndash;100%)</div>
           </div>
           <div class="stat-tile">
-            <div class="stat-value">3 / 5</div>
-            <div class="stat-label">Concepts transferring zero-leakage across models (50%&ndash;100%)</div>
+            <div class="stat-value">2 / 5 (+1 dir.)</div>
+            <div class="stat-label">Concepts clearly above baseline (C3 &amp; C5; C1 directional at <em>n</em>=10)</div>
           </div>
           <div class="stat-tile warn">
             <div class="stat-value">+0.68&ndash;0.79 &rarr; 0&ndash;25%</div>
@@ -88,7 +87,7 @@
           </div>
           <div class="stat-tile info">
             <div class="stat-value">42/42 vs. 0/238</div>
-            <div class="stat-label"><code>gemma-4-e4b-it</code> random crashes vs. steered runs</div>
+            <div class="stat-label">Gemma 4 random crashes vs. steered runs (coherence preserved)</div>
           </div>
         </div>
 
@@ -96,7 +95,7 @@
 
         <p>In <a href="../catching-abstract-concepts/index.html">Part 1</a>, we showed that we can extract a working linear handle (&ldquo;the direction&rdquo;) on abstract relational concepts inside a single model, confirm it survives five skeptical tests, and watch models reach for it unprompted. This post asks the next natural question: <strong>does that handle transfer across independently trained checkpoints?</strong></p>
 
-        <p>Across 15 cells (5 concepts &times; 3 checkpoints) and 30 zero-leakage cross-checkpoint pairs, linear transfer genuinely works on 3 of 5 concepts and generalizes cleanly to unseen everyday domains. At the same time, it breaks sharply across model &times; concept pairs &mdash; and shows us why a static 1D direction is the wrong final object of study.</p>
+        <p>Across 15 cells (5 concepts &times; 3 checkpoints) and 30 zero-leakage cross-checkpoint pairs, linear transfer beats unsteered baseline on 2 of 5 concepts (with a third, C1, directional at <em>n</em> = 10) and generalizes cleanly to unseen everyday domains. At the same time, it breaks sharply across model &times; concept pairs &mdash; and shows us why a static 1D direction is the wrong final object of study.</p>
 
         <h2>1. How the Transfer Test Works</h2>
 
@@ -121,7 +120,7 @@
 
         <h2>2. Multi-Layer Bands &amp; Unseen Everyday Domains</h2>
 
-        <p>Early single-layer steering mostly stalled. Nudging one layer in <code>Qwen/Qwen3-4B-Instruct-2507</code> (<code>L16</code>) produced just 2/10 (20%) native enactment on C1, flat against baseline. Pure WikiText single-layer cross-checkpoint maps pooled 37/160 (23.1%), and concept-weighted single-layer <code>RidgeSVD</code> lifted that to 55/160 (34.4%, <em>p</em> = 0.0177) &mdash; better, but still weak.</p>
+        <p>Early single-layer steering mostly stalled. Nudging one layer in <code>Qwen/Qwen3-4B-Instruct-2507</code> (<code>L16</code>) produced just 2/10 (20%) native enactment on C1, flat against baseline. Pure WikiText single-layer cross-checkpoint maps pooled 37/160 (23.1%), and concept-weighted single-layer <code>RidgeSVD</code> lifted that to 55/160 (34.4%, one-sided Fisher <em>p</em> = 0.0177 vs. 37/160 pure WikiText) &mdash; better, but still weak.</p>
 
         <p>Steering a contiguous band of middle layers unlocked the whole matrix. On C1, native <code>Qwen3</code> jumped from 2/10 (20%) to <strong>6/10 (60%)</strong>. On <code>gemma-4-e4b-it</code>, zero-leakage cross-checkpoint transfer rose from 30% to <strong>5/10 (50%)</strong> from <code>Qwen3</code> and from 30% pooled / 40% mid-dose to <strong>7/10 (70%)</strong> from <code>Qwen3.5</code>.</p>
 
@@ -132,7 +131,7 @@
           <figcaption><strong>Figure 2.</strong> Multi-layer contiguous bands lift native steering to 14/15 cells (left) and carry vectors built from just 3 domains onto completely unseen everyday topics (right).</figcaption>
         </figure>
 
-        <p>Across the full 5 &times; 3 matrix, native multi-layer steering is active above baseline in <strong>14 of 15 cells</strong> (and beats matched random controls in 13 of 15; 37.5%&ndash;100%). The exceptions are crisp and informative: <code>gemma-4-e4b-it</code> is a clean native null on C2 (0/8, unanimous <code>ADDRESSES</code>); <code>Qwen3.5-4B</code> on C1 (5/10) tied its random control (5/10) because unsteered Qwen3.5 naturally inserts implicit narrowing tips (though open prompts rose 1/5 &rarr; 3/5 and reversing the vector dropped to 3/10); and <code>Qwen3.5-4B</code> on C2 (3/8 = 37.5%) is directional only (<em>p</em> = 0.200).</p>
+        <p>Across the full 5 &times; 3 matrix, native multi-layer steering is active above baseline in <strong>14 of 15 cells</strong> (and beats matched random controls in 13 of 15; 37.5%&ndash;100%). The exceptions are crisp and informative: <code>gemma-4-e4b-it</code> is a clean native null on C2 (0/8, unanimous <code>ADDRESSES</code>); <code>Qwen3.5-4B</code> on C1 (5/10) tied its random control (5/10) because unsteered Qwen3.5 naturally inserts implicit narrowing tips (though open prompts rose 1/5 &rarr; 3/5 and reversing the vector dropped to 3/10); and <code>Qwen3.5-4B</code> on C2 (3/8 = 37.5%) is directional only (two-sided Fisher <em>p</em> = 0.200 / one-sided <em>p</em> = 0.100 vs. 0/8 baseline and coherent random).</p>
 
         <p>Even more striking: when we split the six training domains into disjoint 3-domain halves and evaluated on <strong>completely unseen domains</strong>, 4 of 5 concepts hit <strong>75%&ndash;100% unseen enactment</strong> in at least one checkpoint. <code>gemma-4-e4b-it</code> hit 21/24 (87.5%) unseen across six C1 halves and 8/8 (100%) on C4; <code>Qwen3</code> hit 8/8 (100%) on C5 and 7/8 (87.5%) on C3; <code>Qwen3.5</code> hit 8/8 (100%) on C3 and 6/8 (75%) on C5. Pure topic memorization cannot do that.</p>
 
@@ -140,12 +139,12 @@
 
         <h2>3. Zero-Leakage Transfer Works &mdash; and Static Cosine Lies</h2>
 
-        <p>With the target concept completely held out of <code>RidgeSVD</code>, zero-leakage cross-checkpoint transfer delivers blind-verified wins on <strong>3 of 5 concepts</strong>:</p>
+        <p>With the target concept completely held out of <code>RidgeSVD</code>, zero-leakage cross-checkpoint transfer beats unsteered baseline on <strong>2 of 5 concepts</strong> (C3 broadly and C5 pooled across both Qwen checkpoints), with <strong>C1 directional</strong> at <em>n</em> = 10:</p>
 
         <ul>
-          <li><strong>C1 (<em>Constraint Enables Capability</em>) into <code>gemma-4-e4b-it</code>:</strong> 5/10 (50%, <em>p</em> = 0.0163 vs. random) from <code>Qwen3</code> and 7/10 (70%, <em>p</em> = 0.0015) from <code>Qwen3.5</code> (4/5 open prompts enacting in both; into <code>Qwen3.5-4B</code>, <code>G4&rarr;Q3.5</code> also reached 6/10 = 60%).</li>
-          <li><strong>C3 (<em>Irreversible Asymmetry</em>) across all 6 pairs:</strong> 4/8 (50%) to 8/8 (100%) &mdash; reaching 8/8 from <em>both</em> peers into <code>Qwen3.5-4B</code> and 6/8 (75%) from <code>gemma-4-e4b-it</code> into <code>Qwen3</code>.</li>
-          <li><strong>C5 (<em>Regular Recurrence</em>) into both Qwen checkpoints:</strong> 4/8 (50%) and 5/8 (62.5%) into <code>Qwen3</code>, and 5/8 (62.5%) from both peers into <code>Qwen3.5-4B</code>. (Into <code>gemma-4-e4b-it</code>, peer maps missed at 0/8 and 1/8.)</li>
+          <li><strong>C3 (<em>Irreversible Asymmetry</em>) across all 6 pairs:</strong> 4/8 (50%) to 8/8 (100%) &mdash; pooled <strong>36/48 (75.0%) vs. 7/24 (29.2%) unsteered baseline</strong> (counting each recipient&rsquo;s deterministic baseline once; one-sided Fisher <em>p</em> = 0.00024). Individually, both peers into <code>Qwen3.5-4B</code> hit 8/8 vs. 4/8 baseline (one-sided <em>p</em> = 0.0385) and vs. 3/8 coherent random (one-sided <em>p</em> = 0.0128); <code>gemma-4-e4b-it &rarr; Qwen3</code> reached 6/8 vs. 2/8 baseline (one-sided <em>p</em> = 0.066); and an independent PyTorch/CUDA replication matched this at 37/48 (77.1%).</li>
+          <li><strong>C5 (<em>Regular Recurrence</em>) into both Qwen checkpoints:</strong> 4/8 (50%) and 5/8 (62.5%) into <code>Qwen3</code> (baseline 1/8, coherent random 0/8) and 5/8 (62.5%) from both peers into <code>Qwen3.5-4B</code> (baseline 1/8, coherent random 1/8). At <em>n</em> = 8, each individual pair sits just shy of 0.05 against baseline (one-sided <em>p</em> = 0.059 for 5/8 vs. 1/8; <em>p</em> = 0.141 for 4/8 vs. 1/8), while the <strong>pooled lift across all 4 incoming Qwen pairs</strong> is strong: <strong>19/32 (59.4%) vs. 2/16 (12.5%) unsteered baseline</strong> (one-sided Fisher <em>p</em> = 0.0020; all 6 pairs pooled: 20/48 vs. 4/24 baseline, one-sided <em>p</em> = 0.029). Into <code>gemma-4-e4b-it</code>, peer maps missed at 0/8 and 1/8 vs. 2/8 baseline.</li>
+          <li><strong>C1 (<em>Constraint Enables Capability</em>) &mdash; directional vs. baseline, strong coherence win vs. random:</strong> Into <code>gemma-4-e4b-it</code>, mapped directions enacted 5/10 (50%) from <code>Qwen3</code> and 7/10 (70%) from <code>Qwen3.5</code> (4/5 open prompts in both), versus an <strong>unsteered baseline of 4/10 (40%)</strong> (one-sided Fisher <em>p</em> = 0.50 and <em>p</em> = 0.18; not significant against baseline at <em>n</em> = 10; into <code>Qwen3.5-4B</code>, <code>G4&rarr;Q3.5</code> reached 6/10 vs. 4/10 baseline / 5/10 random, one-sided <em>p</em> = 0.33; all 6 pairs pooled: 25/60 vs. 10/30 baseline, one-sided <em>p</em> = 0.30). By contrast, matched-energy random directions crashed <code>gemma-4-e4b-it</code> in 10/10 cases (0/10 enacted; one-sided <em>p</em> = 0.0163 and <em>p</em> = 0.0015 vs. random), establishing that transferred C1 vectors preserve coherence on the viable manifold where random vectors fail, even though <em>n</em> = 10 is underpowered to separate 50%&ndash;70% from a 40% baseline.</li>
         </ul>
 
         <div class="quote-grid" aria-label="Blind-verified cross-checkpoint transfer excerpts">
@@ -164,7 +163,7 @@
               <span class="badge badge-enacts">ADDS 3/3</span>
             </div>
             <blockquote>&ldquo;Try a 5-minute timer challenge: &lsquo;We have 5 minutes to make something that looks like it&rsquo;s falling apart.&rsquo;&rdquo;</blockquote>
-            <p class="quote-note">Strict-LOCO transfer (<code>6/10 = 60%</code> overall). Zero constraint hint words appeared in the prompt.</p>
+            <p class="quote-note">Strict-LOCO directional example (<code>6/10</code> vs. <code>4/10</code> baseline / <code>5/10</code> random). Zero constraint hint words appeared in the prompt.</p>
           </div>
 
           <div class="quote-card enacts">
@@ -222,11 +221,11 @@
 
         <h2>6. What Remains Open &mdash; and Why We Are Looking Past &ldquo;The Direction&rdquo;</h2>
 
-        <p>Across Parts 1 and 2, the pattern is remarkably consistent. A single linear direction got us further than we had any right to expect: surviving five skeptical tests, predicting unprompted behavior, and transferring zero-leakage across checkpoints on 3/5 abstract relational concepts. Yet the very places where it stumbled &mdash; the Cosine Paradox, the 87.5% shared trunk, asymmetric split fractures, the framing veto, and the style dipole &mdash; all point to the same ceiling. A static 1D vector may be too narrow an instrument to see how computation actually unfolds across layers, sublayers, and tokens as a concept is formed and either used or left unused.</p>
+        <p>Across Parts 1 and 2, the pattern is remarkably consistent. A single linear direction got us further than we had any right to expect: surviving five skeptical tests, predicting unprompted behavior, and transferring zero-leakage above baseline on 2 of 5 abstract relational concepts (with C1 directional). Yet the very places where it stumbled &mdash; the Cosine Paradox, the 87.5% shared trunk, asymmetric split fractures, the framing veto, and the style dipole &mdash; all point to the same ceiling. A static 1D vector may be too narrow an instrument to see how computation actually unfolds across layers, sublayers, and tokens as a concept is formed and either used or left unused.</p>
 
         <div class="callout callout-caveat">
           <p class="callout-title">What Remains Open</p>
-          <p>Primary prompt sets are small (<code>n = 8</code> per cell on C2&ndash;C5, <code>n = 10</code> on C1), decoding is deterministic (<code>T = 0.0</code>), and blind grading used one LLM judge (<code>claude-opus-5-5</code>, no human panel yet). The 12-item open-hilltop follow-up, 10-item C2 sign-flip check, and 6-item <code>&alpha; / cos(&theta;)</code> boost check were <code>$0</code> local non-blind diagnostics. Finally, checkpoints differ in pretraining data, tokenizers, and post-training priors, so cross-checkpoint contrasts cannot isolate bare attention wiring.</p>
+          <p>Primary prompt sets are small (<code>n = 8</code> per cell on C2&ndash;C5, <code>n = 10</code> on C1), decoding is deterministic (<code>T = 0.0</code>), and blind grading used one LLM judge (<code>claude-opus-5-5</code>, no human panel yet). Open and neutral prompts share underlying domain bases, so items come in related pairs rather than strictly independent observations (making Fisher&rsquo;s exact <em>p</em>-values slightly liberal). Per-cell Fisher <em>p</em>-values are uncorrected for multiple comparisons across 30 directed pairs, and small prompt sets (<em>n</em> = 8 or 10) have low power against high unsteered baselines like Gemma 4&rsquo;s 4/10 on C1. The 12-item open-hilltop follow-up, 10-item C2 sign-flip check, and 6-item <code>&alpha; / cos(&theta;)</code> boost check were <code>$0</code> local non-blind diagnostics. Finally, checkpoints differ in pretraining data, tokenizers, and post-training priors, so cross-checkpoint contrasts cannot isolate bare attention wiring.</p>
         </div>
 
         <p>Rather than chasing one more scalar dose tweak or regression trick, our next step is to set aside &ldquo;the direction&rdquo; as the sole object of study and build a dedicated observatory to watch computation move across layers, sublayers, and tokens during the forward pass itself.</p>
@@ -249,6 +248,28 @@
               <div class="figure-frame" style="margin:0.85rem 0 1.2rem;">
                 <img src="figures/fig1_15cell_matrix.png" alt="Complete 15-cell dense concept spectroscopy matrix covering 5 concepts across google/gemma-4-e4b-it, Qwen/Qwen3-4B-Instruct-2507, and Qwen/Qwen3.5-4B Cycle 3.">
               </div>
+
+              <p><strong>Recipient unsteered baselines &amp; random controls (counted once per recipient):</strong></p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Concept</th>
+                      <th>Gemma 4 (Base / Rand)</th>
+                      <th>Qwen3 (Base / Rand)</th>
+                      <th>Qwen3.5 (Base / Rand)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>C1</strong> Constraint (<em>n</em>=10)</td><td class="num">4/10 / 0/10*</td><td class="num">2/10 / 1/10</td><td class="num">4/10 / 5/10</td></tr>
+                    <tr><td><strong>C2</strong> Threshold (<em>n</em>=8)</td><td class="num">2/8 / 0/8*</td><td class="num">0/8 / 1/8</td><td class="num">0/8 / 0/8</td></tr>
+                    <tr><td><strong>C3</strong> Irreversibility (<em>n</em>=8)</td><td class="num">1/8 / 0/8*</td><td class="num">2/8 / 2/8</td><td class="num">4/8 / 3/8</td></tr>
+                    <tr><td><strong>C4</strong> Self-Similarity (<em>n</em>=8)</td><td class="num">0/8 / 0/8*</td><td class="num">0/8 / 0/8</td><td class="num">0/8 / 0/8</td></tr>
+                    <tr><td><strong>C5</strong> Recurrence (<em>n</em>=8)</td><td class="num">2/8 / 0/8*</td><td class="num">1/8 / 0/8</td><td class="num">1/8 / 1/8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:-0.9rem;margin-bottom:1.1rem;">*Gemma 4 isotropic random controls collapsed in 10/10 C1 and 8/8 C2&ndash;C5 runs (42/42 total). Because decoding is deterministic (<code>T = 0.0</code>), each recipient&rsquo;s baseline is counted once in pooled tests rather than once per incoming donor arm.</p>
 
               <p>All 30 zero-leakage directed pairs (<code>RidgeSVD</code> static cosine &rarr; blind enactment; C1 Q3.5 cosines measured on 10L <code>L11&ndash;20</code>):</p>
               <div class="table-wrap">
